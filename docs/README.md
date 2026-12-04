@@ -10,6 +10,7 @@ pins its own export, which can be older.
 - [Review casebook](review-cases/README.md): captured review output, cleared false alarms, and preserved corrections.
 - [Finish existing work](finish-existing-work.md): recover, repair, verify and maintain a draft.
 - [Feature development](feature-development-workflow.md): step-by-step and fast-path prompts.
+- [Architecture-aware engineering (proposed)](architecture-aware-engineering.md): scoped maps, change preparation, scenario traces, and review.
 - [Complete catalog](skill-catalog-reader-guide.md): specialist details and former names.
 - [Migration](migration-0.19.md): stage a focused profile, check identities, and roll back.
 - [Acceptance](acceptance-0.19.md): prepared human tasks and the separately authorized trial.
