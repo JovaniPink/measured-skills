@@ -37,11 +37,11 @@ Related authority work belongs with review-data-authority; cross-team ownership
 belongs with map-capability-dependencies. Historical intent belongs with
 investigate-design-rationale and trace-decisions. Do not duplicate these skills.
 
-Two possible future workflow names are model-software-architecture and
-review-architecture-conformance. These are research questions, not approved
-skill identifiers or roadmap commitments. First test the existing skills and
-copyable requests. Only consider a separate candidate if distinct routing and
-failure evidence justify it. No candidate is distributed by this proposal.
+The maintainer requested authoring both candidate workflows on December 4.
+The [incubator drafts](../incubator/architecture-candidates/README.md) contain
+complete proposed instructions, focused references, and routing and output
+cases. Test them against existing skills before canonical promotion. They are
+not distributed or qualified by this proposal.
 
 ## A minimal information contract
 
