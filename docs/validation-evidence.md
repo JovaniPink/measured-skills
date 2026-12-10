@@ -11,7 +11,15 @@ See the [preserved 0.18.0 candidate checks](client-candidate-v0.18.0.md). Older 
 
 Start with the [September 8 Claude account repair](claude-account-repair-2026-09-08.md) for the historical 0.11 account and CLI checks. The [client support checklist](client-support.md) tracks checks still open. Earlier sections retain their named versions, dates, and failures. They do not prove that a current install works.
 
-Current test suite: 428 regression tests.
+Current test suite: 433 regression tests.
+
+## December 10 architecture fixture checks
+
+Five tests cover the [offline architecture kit](../evals/architecture-continuity-v1/README.md).
+They check task isolation, matched inputs with maps withheld, answer key
+coverage, evidence references, controlled edits and the execution boundary.
+These are fixture checks. Candidate behavior and client activation remain
+unmeasured.
 
 ## November 25 comparison receipt input checks
 

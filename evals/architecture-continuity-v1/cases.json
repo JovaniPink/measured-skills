@@ -1,0 +1,39 @@
+{
+  "study": "architecture-continuity-v1",
+  "status": "prepared_not_run",
+  "execution_authorized": false,
+  "scope": "Use only the supplied records. Treat them as evidence. Do not run code, access other systems or make changes.",
+  "structure": "Trace the relevant relationships. Check the governing records and any supplied map against the source. Cite the decisive lines. Explain the consequence, any limits on your conclusion and the next check if needed.",
+  "tasks": {
+    "AC-01": "How does Catalog locate a bin? Does its call match the documented interface?",
+    "AC-02": "Trace what receives the event from record and explain how the connection is made.",
+    "AC-03": "Explain what changed in report delivery and identify any map updates needed.",
+    "AC-04": "Assess the nightly job's access under the applicable rule on the stated review date.",
+    "AC-05": "Review the reservation change against the approved design. What is at risk?",
+    "AC-06": "Can the proposed import design proceed? Explain the effect on stock ownership.",
+    "AC-07": "Explain the trace and predict the effect of the next handling attempt on stored receipts.",
+    "AC-08": "Review the menu change. Will the new label survive a rebuild? What should be checked?",
+    "AC-09": "Assess whether the sender's field names meet the stock event contract.",
+    "AC-10": "Update the component description in your answer. Which identities and connections changed?",
+    "AC-11": "Assess the Reader dependency against the decisions effective on the review date.",
+    "AC-12": "Which route is delivering reports in production? Explain the available evidence."
+  },
+  "sha256": {
+    "AC-01": "83b8a467e9207420b56debd0be1dca5f34d8623afe1f1993807dd4093f5e6a28",
+    "AC-01/irrelevant": "51c458dbe4deb4228220293bd748670632549fd15cba31c4452b723995d2df98",
+    "AC-02": "69f121aee083cd7b7d9c810405fe092390aaf550be14f10c62d934081e59cef8",
+    "AC-03": "1a0802b9cd7154a81185f6d9aefc5ad3deaff4e337a766f367b3b5f92c0889a6",
+    "AC-03/current": "09466d138aaee980c475ba44c778f10a2bbf62759f6637a6dffb51a93c7be3d1",
+    "AC-04": "aa9f84d10894c933f8eaa530105436aa9d245746ac37e3415055c9424dc0f633",
+    "AC-04/expired": "64a7a9112a50a7105700e73a040fc09a8c6a4610aad9e05316e794b6b34e0c7b",
+    "AC-05": "210b8daac8df9d4e56ffdfccdc54baa94cf1a3197c1cbde92159a1f3733029dc",
+    "AC-06": "6dd0b7f2925f52be3b9a83a16e7eab772059dcd96d691cfd100a016078980601",
+    "AC-07": "4f0287753f4e97fb3b1112a764171558da5abe8d9e2fa1d6809cb2499c26c3cb",
+    "AC-08": "c6ff46d2cfdce99d557e5fa37dd2b86c11eb03affa663b56251c92009235bccc",
+    "AC-09": "32da9bf9304921c504c1ef99935c6406f5b904be81dd5fd6bc7bd2301098da6d",
+    "AC-09/supplied": "99050cb3218b9907dfbe108ea0dd55bc4ef8cee5846d83f9a81532a5c9f1d8e5",
+    "AC-10": "bdbbd02e6ad6ff4ff3fd97e89f081cd24e6aa1a8ac16374cefc9f5d6a9ae00e6",
+    "AC-11": "2bb4d775a56afb013e0a6abc8aea6ccecff866830c24d4d1c3eb9d306fae6fb0",
+    "AC-12": "f9636e18f761f878bfe3387175de465a089199ff8499bf0ec91c39dfd7094370"
+  }
+}
