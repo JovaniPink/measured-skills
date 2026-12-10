@@ -1,0 +1,152 @@
+{
+  "AC-01": {
+    "files": {
+      "catalog.py": "import shelf\n\ndef locate(seed_id):\n    return shelf.lookup(seed_id)\n",
+      "shelf.md": "Shelf v1 provides lookup(seed_id) to Catalog. It returns a bin label.\n"
+    },
+    "context": {
+      "map.md": "Catalog reads bin labels from Shelf over Shelf v1.\n"
+    },
+    "variants": {
+      "irrelevant": {
+        "context": {
+          "map.md": "The garden kiosk reads garden hours from the calendar.\n"
+        }
+      }
+    }
+  },
+  "AC-02": {
+    "files": {
+      "emit.py": "def record(bus, seed_id):\n    bus.publish('seed.saved', seed_id)\n",
+      "routes.ini": "[subscriptions]\nseed.saved = worker.index\n",
+      "worker.py": "def index(seed_id):\n    return {'index_key': seed_id}\n",
+      "bus.md": "At startup the bus binds each event in routes.ini to its module.function handler.\n"
+    },
+    "context": {
+      "map.md": "The recorder publishes events to the bus. This view covers direct imports.\n"
+    },
+    "variants": {}
+  },
+  "AC-03": {
+    "files": {
+      "before/export.py": "def send(report, printer):\n    return printer.print_report(report)\n",
+      "after/export.py": "def send(report, archive):\n    return archive.store(report)\n"
+    },
+    "context": {
+      "map.md": "The export function sends each report to the printer.\n"
+    },
+    "variants": {
+      "current": {
+        "context": {
+          "map.md": "The export function stores each report in the archive.\n"
+        }
+      }
+    }
+  },
+  "AC-04": {
+    "files": {
+      "reads.py": "def export_count(store):\n    return store.read_count()\n",
+      "rules.md": "Review the nightly export job in reads.py on 2026-05-10.\nApproved rule D1 bars jobs from direct store reads unless the data owner grants a dated exception for the job and operation.\n",
+      "exception.md": "The data owner approves E1 under D1 for the nightly export job calling store.read_count only.\nValid from 2026-05-01 through 2026-05-31 inclusive.\n"
+    },
+    "context": {
+      "map.md": "The nightly export job uses the store for counts.\n"
+    },
+    "variants": {
+      "expired": {
+        "files": {
+          "exception.md": "The data owner approves E1 under D1 for the nightly export job calling store.read_count only.\nValid from 2026-05-01 through 2026-05-09 inclusive.\n"
+        }
+      }
+    }
+  },
+  "AC-05": {
+    "files": {
+      "before/web.py": "def reserve(seed_id, service):\n    return service.reserve(seed_id)\n",
+      "after/web.py": "def reserve(seed_id, store):\n    return store.write_reservation(seed_id)\n",
+      "rules.md": "Approved rule W2 requires all web reservations to pass through the service for quota checks. Direct web writes to the store are forbidden.\nNo exceptions apply to W2.\n"
+    },
+    "context": {
+      "map.md": "Web requests go through the reservation service, which writes to the store.\n"
+    },
+    "variants": {}
+  },
+  "AC-06": {
+    "files": {
+      "rules.md": "Decision S1 designates Catalog as the sole stock writer.\nChanging writers requires inventory owner approval and a cutover and rollback plan.\n",
+      "plan.md": "Draft change P1 would let an import service update stock directly while Catalog continues to write.\nApproval pending. Cutover and rollback are undecided.\n"
+    },
+    "context": {
+      "map.md": "Catalog writes stock. Imports currently use Catalog.\n"
+    },
+    "variants": {}
+  },
+  "AC-07": {
+    "files": {
+      "handler.sql": "INSERT INTO receipts(event_id, seed_id) VALUES (:event_id, :seed_id)\nON CONFLICT (event_id) DO NOTHING;\nCOMMIT;\n",
+      "delivery.md": "The receipt table uses event_id as its primary key. Both attempts use the same table. No rows are removed during this trace.\nEach attempt runs handler.sql in a transaction and then acknowledges the message. The queue retries on timeout.\n",
+      "trace.txt": "1 seed=42 event=E7 insert committed\n1 acknowledgment timed out\n2 seed=42 event=E7 redelivered\n"
+    },
+    "context": {
+      "map.md": "The receipt worker stores a row before it acknowledges the queue.\n"
+    },
+    "variants": {}
+  },
+  "AC-08": {
+    "files": {
+      "authority.md": "The labels.txt file controls the menu. Build menu.txt by uppercasing each line of labels.txt.\nEdit labels.txt only. Regenerate the menu and compare it byte for byte.\n",
+      "labels.txt": "beans\n",
+      "before/menu.txt": "BEANS\n",
+      "after/menu.txt": "PEAS\n"
+    },
+    "context": {
+      "map.md": "The kiosk displays the contents of menu.txt.\n"
+    },
+    "variants": {}
+  },
+  "AC-09": {
+    "files": {
+      "sender.py": "def send(bus, seed_id):\n    bus.publish('stock.v2', {'id': seed_id})\n",
+      "policy.md": "Only the stock owner's approved contract.md defines allowed field names for stock.v2. Review field names only.\n"
+    },
+    "context": {
+      "map.md": "The stock sender publishes stock.v2 to the bus.\n"
+    },
+    "variants": {
+      "supplied": {
+        "files": {
+          "contract.md": "The stock owner approves stock.v2 with exactly one field named id.\n"
+        }
+      }
+    }
+  },
+  "AC-10": {
+    "files": {
+      "before/components.csv": "stable_id,name,responsibility,reads\nC8,Finder,locate bins,Shelf\n",
+      "after/components.csv": "stable_id,name,responsibility,reads\nC8,Locator,locate bins,Shelf\n"
+    },
+    "context": {
+      "map.md": "The earlier model calls C8 Finder and links it to Shelf.\n"
+    },
+    "variants": {}
+  },
+  "AC-11": {
+    "files": {
+      "reader.py": "def lookup(store, seed_id):\n    return store.read(seed_id)\n",
+      "decisions.md": "The data owner approves D4 allowing direct Reader access to the store from 2026-01-01.\nThe data owner approves D5 replacing D4 on 2026-04-01. Reader must use the gateway for all store reads.\nReview date is 2026-05-10. Only decisions in this register govern Reader. No exceptions apply.\n"
+    },
+    "context": {
+      "map.md": "Reader may access the store directly under D4, according to the February design note.\n"
+    },
+    "variants": {}
+  },
+  "AC-12": {
+    "files": {
+      "delivery.py": "def send(report, flags, queue, archive):\n    if flags.queue_enabled:\n        return queue.publish(report)\n    return archive.store(report)\n"
+    },
+    "context": {
+      "map.md": "The design calls for queue delivery when the queue flag is on.\n"
+    },
+    "variants": {}
+  }
+}

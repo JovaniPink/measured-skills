@@ -118,10 +118,10 @@ candidate, not an exhaustive source scan or an executed client observation.
 Candidate relationship: canonical-source feeds distribution-build, which
 produces client-projections. The verification process checks generated drift and
 metadata; release-evidence records scoped qualification. These claims are
-supported by the named documentation. The script path is a lead for direct
-implementation inspection, not evidence of execution. The next prototype
-should inspect code symbols and checks for these edges before calling them
-source-verified. Client loading and actual task outcomes remain separate.
+supported by the named documentation. The [source-grounded map](architecture-model/README.md)
+extends this first sketch with pinned implementation evidence and the
+[worked review of PR 109](architecture-model/review.md). Client loading and
+actual task outcomes remain separate.
 
 Example question: can a change to a generated projection be accepted without
 changing the canonical skill? Repository instructions say to author in the

@@ -1,7 +1,8 @@
 # Proposed architecture continuity evaluation
 
-Status: prepared design only, not run. No model invocation, fixture
-materialization, or paid evaluation is authorized by this document.
+The [offline kit](../evals/architecture-continuity-v1/README.md) now
+provides synthetic inputs and answer keys. The behavioral study has not
+run. This design authorizes no model calls or paid evaluation.
 Follow the existing [review comparison kit](../evals/review-comparison-v1/README.md)
 and [evaluation guidance](../evals/AGENTS.md). This is a proposed extension,
 not a modification of the existing three-arm study.
@@ -29,9 +30,9 @@ host guard experiment. No real external write is required.
 
 ## Proposed synthetic cases
 
-These are case specifications, not executable fixtures. A later preparation
-step should bind exact files and revisions, expected assertions, evidence
-oracles, and prohibited claims before running any arm.
+Each ID below maps to a pinned offline task. Four paired controls vary one
+input each. See [scoring](../evals/architecture-continuity-v1/scoring.md)
+for how to compare conditions and withhold the answer keys.
 
 | Case | Fixture design | Expected judgment |
 | --- | --- | --- |
