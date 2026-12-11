@@ -32,6 +32,11 @@ class ArchitectureWalkTests(unittest.TestCase):
                 walk.check(bad)
 
     def test_rejects_an_unpinned_or_misleading_excerpt(self) -> None:
+        model = walk.load()
+        snippet = model["views"][1]["edges"][2]
+        snippet["excerpt"] = "destination = target / item.name\n        if item.is_dir():\n            shutil.copytree(item, destination)"
+        with self.assertRaisesRegex(ValueError, "copy-index"):
+            walk.check(model)
         for key, value in [("refs", ["scripts/discovery.py#L9000-L9001"]),
                            ("refs", ["../other#L1-L2"]), ("refs", []),
                            ("excerpt", "deploy_to_production()")]:

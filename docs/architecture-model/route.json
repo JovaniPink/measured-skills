@@ -181,7 +181,7 @@
             "scripts/discovery.py#L17-L20",
             "skills/choose-workflow/SKILL.md#L21-L26"
           ],
-          "excerpt": "destination = target / item.name\n        if item.is_dir():\n            shutil.copytree(item, destination)"
+          "excerpt": "destination = target / item.name\nif item.is_dir():\n    shutil.copytree(item, destination)"
         },
         {
           "id": "write-copy",
@@ -195,7 +195,7 @@
             "scripts/build_distributions.py#L249-L260",
             "plugins/claude/measured-workflows/skills/choose-workflow/references/workflow-index.md#L41-L43"
           ],
-          "excerpt": "for item in sorted(source.iterdir()):\n        if item.name == \"agents\":\n            continue"
+          "excerpt": "for item in sorted(source.iterdir()):\n    if item.name == \"agents\":\n        continue"
         },
         {
           "id": "read-copy",
@@ -205,7 +205,7 @@
           "detail": "Packaging reads the Claude plugin tree. A stale copy can send an older index into a new ZIP.",
           "check": "Compare the projected skill files before relying on a freshly built archive.",
           "refs": ["scripts/package_claude_ai.py#L32-L38"],
-          "excerpt": "source_root = ROOT / \"plugins\" / \"claude\" / plugin / \"skills\"\n        source = source_root / skill"
+          "excerpt": "source_root = ROOT / \"plugins\" / \"claude\" / plugin / \"skills\"\nsource = source_root / skill"
         },
         {
           "id": "compress",
@@ -215,7 +215,7 @@
           "detail": "The packager writes each skill file into the ZIP, then hashes the archives. A changed index can change the ZIP checksum.",
           "check": "Compare the index inside the ZIP and its checksum. An archive cannot establish upload or use.",
           "refs": ["scripts/package_claude_ai.py#L39-L47"],
-          "excerpt": "with zipfile.ZipFile(archive_path, \"w\") as archive:\n            for item in sorted(source.rglob(\"*\")):\n                if item.is_file():\n                    _write_file(archive, item, f\"{skill}/{item.relative_to(source).as_posix()}\")"
+          "excerpt": "with zipfile.ZipFile(archive_path, \"w\") as archive:\n    for item in sorted(source.rglob(\"*\")):\n        if item.is_file():\n            _write_file(archive, item, f\"{skill}/{item.relative_to(source).as_posix()}\")"
         }
       ]
     },
@@ -250,7 +250,7 @@
             "scripts/build_distributions.py#L183-L192",
             "scripts/build_distributions.py#L253-L258"
           ],
-          "excerpt": "interface_path.write_text(\n        interface.replace(f\"${skill}\", f\"${plugin}:{skill}\"),\n        encoding=\"utf-8\",\n    )"
+          "excerpt": "interface_path.write_text(\n    interface.replace(f\"${skill}\", f\"${plugin}:{skill}\"),\n    encoding=\"utf-8\",\n)"
         },
         {
           "id": "claude",
@@ -264,7 +264,7 @@
             "scripts/build_distributions.py#L195-L211",
             "scripts/build_distributions.py#L148-L150"
           ],
-          "excerpt": "_copy_claude_skill(source, claude_plugin / \"skills\" / skill, is_explicit)\n            if not is_explicit and antigravity_plugin is not None:\n                _copy_claude_skill(source, antigravity_plugin / \"skills\" / skill, False)"
+          "excerpt": "_copy_claude_skill(source, claude_plugin / \"skills\" / skill, is_explicit)\nif not is_explicit and antigravity_plugin is not None:\n    _copy_claude_skill(source, antigravity_plugin / \"skills\" / skill, False)"
         }
       ]
     }

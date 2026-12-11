@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+from textwrap import dedent
 from typing import Any
 from zipfile import ZipFile
 
@@ -63,6 +64,16 @@ def check_proof(rev: str, proof: Model) -> None:
         raise ValueError("stale archive proof")
 
 
+def supports(ref: str, section: str, excerpt: str) -> bool:
+    if not ref.partition("#")[0].endswith(".py"):
+        return excerpt in section
+    # Drop only the common margin of a whole source block. Stripping just
+    # the first line can turn peers into a misleading nested statement.
+    lines = section.splitlines()
+    size = len(excerpt.splitlines())
+    return any(dedent("\n".join(lines[i:i + size])) == excerpt for i in range(len(lines) - size + 1))
+
+
 def check(model: Model) -> None:
     rev = model["revision"]
     if not re.fullmatch("[a-f0-9]{40}", rev):
@@ -87,7 +98,7 @@ def check(model: Model) -> None:
             if not re.fullmatch(r"[a-z][a-z-]*", edge["id"]) or not re.fullmatch(r"[A-Za-z ]+", edge["verb"]) or not edge["detail"] or not edge["check"]:
                 raise ValueError("incomplete relationship")
             records = [citation(rev, ref) for ref in edge["refs"]]
-            if not records or not edge["excerpt"].strip() or edge["excerpt"] not in records[0]:
+            if not records or not edge["excerpt"].strip() or not supports(edge["refs"][0], records[0], edge["excerpt"]):
                 raise ValueError(f"check the evidence for {edge['id']}")
     if set(model["nodes"]) != set(kinds):
         raise ValueError("unmapped node")
