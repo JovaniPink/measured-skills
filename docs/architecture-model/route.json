@@ -1,0 +1,278 @@
+{
+  "revision": "8f13c329e2f36e4fa8270d1803cee1b6daa13f1f",
+  "nodes": {
+    "maintainer": {
+      "kind": "Person",
+      "label": "Maintainer",
+      "tech": "",
+      "role": "Authors workflows"
+    },
+    "measured-skills": {
+      "kind": "System",
+      "label": "Measured Skills",
+      "tech": "",
+      "role": "Builds reusable skill packs"
+    },
+    "client": {
+      "kind": "External system",
+      "label": "Assistant client",
+      "tech": "",
+      "role": "Loads installed packs"
+    },
+    "engineer": {
+      "kind": "Person",
+      "label": "Engineer",
+      "tech": "",
+      "role": "Chooses a workflow"
+    },
+    "registries": {
+      "kind": "Container",
+      "label": "Route registry",
+      "tech": "JSON files",
+      "role": "Defines tasks and routes"
+    },
+    "discovery": {
+      "kind": "Container",
+      "label": "Discovery",
+      "tech": "Python CLI",
+      "role": "Builds the chooser"
+    },
+    "discovery-outputs": {
+      "kind": "Container",
+      "label": "Workflow index",
+      "tech": "Markdown file",
+      "role": "Lists routes inside a skill"
+    },
+    "distribution-build": {
+      "kind": "Container",
+      "label": "Plugin builder",
+      "tech": "Python CLI",
+      "role": "Applies client rules"
+    },
+    "client-projections": {
+      "kind": "Container",
+      "label": "Claude copy",
+      "tech": "Local files",
+      "role": "Holds packaged skill files"
+    },
+    "archive-packaging": {
+      "kind": "Container",
+      "label": "ZIP builder",
+      "tech": "Python CLI",
+      "role": "Packs each active skill"
+    },
+    "archives": {
+      "kind": "Container",
+      "label": "Skill archives",
+      "tech": "ZIP files",
+      "role": "Stores one ZIP per skill"
+    },
+    "dispatch": {
+      "kind": "Component",
+      "label": "Build loop",
+      "tech": "Python",
+      "role": "Routes each skill by client"
+    },
+    "catalog": {
+      "kind": "Component",
+      "label": "Pack selector",
+      "tech": "Python",
+      "role": "Groups active skills"
+    },
+    "codex-copy": {
+      "kind": "Component",
+      "label": "Codex writer",
+      "tech": "Python",
+      "role": "Namespaces prompts"
+    },
+    "claude-copy": {
+      "kind": "Component",
+      "label": "Claude writer",
+      "tech": "Python",
+      "role": "Applies invocation rules"
+    }
+  },
+  "views": [
+    {
+      "label": "System context",
+      "scope": "measured-skills",
+      "question": "Who supplies the workflow?",
+      "summary": "The repository produces packs. Engineers decide which entries to use in their own clients.",
+      "edges": [
+        {
+          "id": "author",
+          "from": "maintainer",
+          "to": "measured-skills",
+          "verb": "Authors skills",
+          "detail": "Maintainers edit the original skill and regenerate its client copies. A change to a generated file alone can disappear on the next build.",
+          "check": "Find the input that owns the change before editing a plugin.",
+          "refs": ["CONTRIBUTING.md#L3-L14"],
+          "excerpt": "Write skills in `skills/`. The `plugins/` folders are generated, so do not edit them by hand."
+        },
+        {
+          "id": "supply",
+          "from": "measured-skills",
+          "to": "client",
+          "verb": "Supplies packs",
+          "detail": "The project prepares separate plugin trees. Codex and Claude Code get the full set. Antigravity excludes explicit-only entries at this revision.",
+          "check": "Check the target client and the invocation policy before reporting a missing skill.",
+          "refs": ["README.md#L73-L83", "scripts/build_distributions.py#L254-L260"],
+          "excerpt": "Codex and Claude Code projections contain 91 skills."
+        },
+        {
+          "id": "choose",
+          "from": "engineer",
+          "to": "client",
+          "verb": "Selects a skill",
+          "detail": "The engineer checks the installed entry and asks the client to use it. A copied request also works without installation.",
+          "check": "Confirm the selected entry and the reference it read. A package alone cannot prove either.",
+          "refs": ["README.md#L81-L87", "README.md#L3-L6"],
+          "excerpt": "Check\nactual selection, loading, reference reads, and results separately."
+        }
+      ]
+    },
+    {
+      "label": "Containers",
+      "scope": "measured-skills",
+      "question": "How can a route edit reach a ZIP?",
+      "summary": "Follow a route label through three Python command-line programs and four file stores. Each arrow follows data. Each program runs separately.",
+      "edges": [
+        {
+          "id": "read-route",
+          "from": "registries",
+          "to": "discovery",
+          "verb": "Feeds routes",
+          "detail": "Discovery reads the workflow registry. The first route label, Finish existing work, becomes a heading in the bundled guide.",
+          "check": "Check the pinned workflow registry and the heading in the rendered index.",
+          "refs": [
+            "scripts/discovery.py#L258-L271",
+            "scripts/discovery.py#L17-L20",
+            "scripts/discovery.py#L310-L314",
+            "catalog/workflows.json#L55-L57"
+          ],
+          "excerpt": "registry = json.loads((root / REGISTRY).read_text())"
+        },
+        {
+          "id": "generate",
+          "from": "discovery",
+          "to": "discovery-outputs",
+          "verb": "Writes index",
+          "detail": "Discovery generates workflow-index.md inside the choose-workflow skill. It excludes that one output from its own input hashes.",
+          "check": "Regenerate from the reviewed inputs. A manual edit to the index can disappear.",
+          "refs": [
+            "scripts/discovery.py#L381-L385",
+            "scripts/discovery.py#L17-L20",
+            "scripts/discovery.py#L194-L199",
+            "scripts/discovery.py#L410-L414",
+            "skills/choose-workflow/references/workflow-index.md#L41-L43"
+          ],
+          "excerpt": "'dist/discovery/index.html': offline_html(data, root).encode(), GENERATED_INDEX: markdown(data, bundled=True).encode(),"
+        },
+        {
+          "id": "copy-index",
+          "from": "discovery-outputs",
+          "to": "distribution-build",
+          "verb": "Feeds index",
+          "detail": "The generated index sits under references. The plugin builder copies that folder with the skill even when the authored instructions stay the same.",
+          "check": "Compare the bundled index with its copy in the Claude plugin.",
+          "refs": [
+            "scripts/build_distributions.py#L195-L211",
+            "scripts/build_distributions.py#L253-L260",
+            "scripts/discovery.py#L17-L20",
+            "skills/choose-workflow/SKILL.md#L21-L26"
+          ],
+          "excerpt": "destination = target / item.name\n        if item.is_dir():\n            shutil.copytree(item, destination)"
+        },
+        {
+          "id": "write-copy",
+          "from": "distribution-build",
+          "to": "client-projections",
+          "verb": "Writes copy",
+          "detail": "The Claude writer skips the agents folder. It copies the references folder and applies an invocation control to explicit-only instructions.",
+          "check": "Check the emitted files for this client. A different client can have different contents.",
+          "refs": [
+            "scripts/build_distributions.py#L195-L211",
+            "scripts/build_distributions.py#L249-L260",
+            "plugins/claude/measured-workflows/skills/choose-workflow/references/workflow-index.md#L41-L43"
+          ],
+          "excerpt": "for item in sorted(source.iterdir()):\n        if item.name == \"agents\":\n            continue"
+        },
+        {
+          "id": "read-copy",
+          "from": "client-projections",
+          "to": "archive-packaging",
+          "verb": "Feeds files",
+          "detail": "Packaging reads the Claude plugin tree. A stale copy can send an older index into a new ZIP.",
+          "check": "Compare the projected skill files before relying on a freshly built archive.",
+          "refs": ["scripts/package_claude_ai.py#L32-L38"],
+          "excerpt": "source_root = ROOT / \"plugins\" / \"claude\" / plugin / \"skills\"\n        source = source_root / skill"
+        },
+        {
+          "id": "compress",
+          "from": "archive-packaging",
+          "to": "archives",
+          "verb": "Writes ZIP",
+          "detail": "The packager writes each skill file into the ZIP, then hashes the archives. A changed index can change the ZIP checksum.",
+          "check": "Compare the index inside the ZIP and its checksum. An archive cannot establish upload or use.",
+          "refs": ["scripts/package_claude_ai.py#L39-L47"],
+          "excerpt": "with zipfile.ZipFile(archive_path, \"w\") as archive:\n            for item in sorted(source.rglob(\"*\")):\n                if item.is_file():\n                    _write_file(archive, item, f\"{skill}/{item.relative_to(source).as_posix()}\")"
+        }
+      ]
+    },
+    {
+      "label": "Components",
+      "scope": "distribution-build",
+      "question": "Which part decides what gets copied?",
+      "summary": "Inside the Python plugin builder, the build loop calls three helpers. These arrows show calls. The two writers are separate branches.",
+      "edges": [
+        {
+          "id": "group",
+          "from": "dispatch",
+          "to": "catalog",
+          "verb": "Groups skills",
+          "detail": "The build loop requests the active skills grouped by pack. The catalog helper gets the pack from skill metadata.",
+          "check": "Check the active list and the declared pack if an entry is missing.",
+          "refs": [
+            "scripts/build_distributions.py#L233-L238",
+            "scripts/cataloglib.py#L101-L106",
+            "scripts/cataloglib.py#L119-L123"
+          ],
+          "excerpt": "grouped = skills_by_plugin()"
+        },
+        {
+          "id": "codex",
+          "from": "dispatch",
+          "to": "codex-copy",
+          "verb": "Calls Codex writer",
+          "detail": "The Codex writer copies the skill and qualifies its prompt with the pack name.",
+          "check": "Compare agents/openai.yaml in the source and the Codex copy.",
+          "refs": [
+            "scripts/build_distributions.py#L183-L192",
+            "scripts/build_distributions.py#L253-L258"
+          ],
+          "excerpt": "interface_path.write_text(\n        interface.replace(f\"${skill}\", f\"${plugin}:{skill}\"),\n        encoding=\"utf-8\",\n    )"
+        },
+        {
+          "id": "claude",
+          "from": "dispatch",
+          "to": "claude-copy",
+          "verb": "Calls Claude writer",
+          "detail": "The build loop passes the invocation policy to the Claude writer. It reuses that helper for eligible Antigravity entries.",
+          "check": "Check the explicit-only condition before treating an omitted Antigravity entry as a defect.",
+          "refs": [
+            "scripts/build_distributions.py#L253-L260",
+            "scripts/build_distributions.py#L195-L211",
+            "scripts/build_distributions.py#L148-L150"
+          ],
+          "excerpt": "_copy_claude_skill(source, claude_plugin / \"skills\" / skill, is_explicit)\n            if not is_explicit and antigravity_plugin is not None:\n                _copy_claude_skill(source, antigravity_plugin / \"skills\" / skill, False)"
+        }
+      ]
+    }
+  ],
+  "proof": {
+    "indexBytes": 93011,
+    "indexSha256": "1966e6f055a6e5d2785c3d88c0a42be471cb245acb8bdd92385bbd95601c45eb",
+    "zipSha256": "106f94182231d99ff62d980b9cda0cd85739073b0b88b7d6e39e86881f8402bb",
+    "checksum": "dist/claude-ai/SHA256SUMS#L9-L9"
+  }
+}

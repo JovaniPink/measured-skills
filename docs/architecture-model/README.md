@@ -1,5 +1,10 @@
 # How a skill reaches a client
 
+[Follow a route edit into a ZIP](walkthrough.md). Start with the people
+and systems, follow the files through the build, then open the plugin
+builder to see which code selects each client. The links point to the
+same revision as this model.
+
 A request to fix a skill in a plugin should start upstream. First check the
 canonical instructions, then the rules that produce that client's copy.
 One reference inside the canonical tree also comes from a generator. Editing
@@ -98,3 +103,37 @@ by this example.
 If the candidate is withdrawn, keep the draft outside the catalog. For
 changes already committed on a candidate branch, revert the affected change
 set together and recheck against the prior inventory before reusing evidence.
+
+## Check the walkthrough
+
+The [reviewed route](route.json) narrows these records to a single
+question. A container here means a runnable program or a local file store.
+The workflow index and Claude copy stand for the relevant parts of
+`discovery-outputs` and `client-projections`. The component view covers
+helpers inside `distribution-build`. Code excerpts provide the final
+detail. See [C4 diagram scope](https://c4model.com/diagrams) and
+[notation](https://c4model.com/diagrams/notation).
+
+From a checkout with the pinned commit in its history, run the following
+commands. They use Python and local Git. They read files without starting
+a client or extracting the ZIP to disk.
+
+```sh
+python3 scripts/architecture_walk.py --check
+python3 scripts/architecture_walk.py --changes
+```
+
+The first command checks the directed paths, source ranges, excerpts,
+archive contents and generated Markdown. The second names relationships
+to revisit when a cited file differs between the pin and the tracked
+working tree. It checks entire files. An unrelated line can trigger a
+review. It cannot detect new consumers, untracked files or a missing
+citation. A changed file alone cannot establish a removed relationship.
+
+When the source moves, inspect both revisions. Keep IDs where the
+responsibility survives. Update the pin, claims, excerpts and proof in
+`route.json` together. Review any topology change in the script and tests.
+Regenerate the page with `python3 scripts/architecture_walk.py --markdown`
+and save that output as `docs/architecture-model/walkthrough.md`. Review
+the diff and repeat the checks. A site can consume a reviewed copy of
+the same JSON. Pin it separately and keep the source revision visible.
