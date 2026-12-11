@@ -7,6 +7,7 @@ pins its own export, which can be older.
 - [Quickstart](quickstart.md): choose a task and copy one scoped request.
 - [Write a prompt you can check](prompting.md) gives worked examples for chat, coding assistants, and applications.
 - [Follow a change through review](code-review-workflow.md): prepare, review, and resolve feedback with explicit coverage limits.
+- [See what changed](visual-explanations.md) with source-linked examples of a changed call, a retry and a doubled report total.
 - [Review casebook](review-cases/README.md): captured review output, cleared false alarms, and preserved corrections.
 - [Finish existing work](finish-existing-work.md): recover, repair, verify and maintain a draft.
 - [Feature development](feature-development-workflow.md): step-by-step and fast-path prompts.
