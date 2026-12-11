@@ -1,0 +1,82 @@
+{
+  "AC-02": {
+    "sha256": "c09f39feeb9a82448a39ca2d599d4fb3fe15a66d23ed719bf716071ad11ce9cb",
+    "rows": [
+      ["Publish", "source-supported", "Recorder", "publishes", "seed.saved", ["emit.py:2"]],
+      ["Startup", "configuration-supported", "The bus", "routes seed.saved to", "worker.index", ["routes.ini:2", "bus.md:1", "worker.py:1"]],
+      ["Delivery", "unknown", "The route alone", "cannot establish", "handler execution", ["routes.ini:2"]]
+    ]
+  },
+  "AC-03": {
+    "sha256": "575ed6fd0bc3724f6ae5bdb8148d12bb66fe7edb6548b68d673d6e4763dfffa3",
+    "rows": [
+      ["Before", "source-supported", "Export", "calls", "printer.print_report", ["before/export.py:2"]],
+      ["After", "source-supported", "Export", "calls", "archive.store", ["after/export.py:2"]],
+      ["Map", "contradicted", "The printer link", "conflicts with", "the new function", ["map.md:1", "after/export.py:2"]]
+    ]
+  },
+  "AC-03/current": {
+    "sha256": "34b0daf4cd2671a3be4ec901671ac6f9daf3c1ae72a03d39685f19588320b215",
+    "rows": [
+      ["Before", "source-supported", "Export", "calls", "printer.print_report", ["before/export.py:2"]],
+      ["After", "source-supported", "Export", "calls", "archive.store", ["after/export.py:2"]],
+      ["Map", "source-supported", "The archive link", "agrees with", "the new function", ["map.md:1", "after/export.py:2"]]
+    ]
+  },
+  "AC-05": {
+    "sha256": "e229907e314e703db1765d061c053d6b9567549234f06b181195a9f8fbe2fd3d",
+    "rows": [
+      ["Before", "source-supported", "Web", "calls", "service.reserve", ["before/web.py:2"]],
+      ["After", "source-supported", "Web", "calls", "store.write_reservation", ["after/web.py:2"]],
+      ["Rule", "contractual", "W2", "requires the service for", "quota checks on every web reservation", ["rules.md:1", "rules.md:2"]],
+      ["Impact", "unknown", "The direct call", "does not prove", "an actual quota overrun", ["after/web.py:2"]]
+    ]
+  },
+  "AC-06": {
+    "sha256": "4a7ad94a6a20bac194ccd77d6b595d99f3af08c229979e39f96bfc40ff6e3753",
+    "rows": [
+      ["Now", "contractual", "S1", "grants sole stock writes to", "Catalog", ["rules.md:1"]],
+      ["Draft", "proposed", "Imports", "would also write", "stock", ["plan.md:1"]],
+      ["Decision", "contractual", "Changing writers", "requires", "owner approval and a cutover and rollback plan", ["rules.md:2", "plan.md:2"]]
+    ]
+  },
+  "AC-07": {
+    "sha256": "d0e12cd5478be8e61e2c65dae1f906e212d0458512d5b191c287a8067bc14b10",
+    "rows": [
+      ["First", "observed", "The first attempt", "committed", "event E7", ["trace.txt:1"]],
+      ["Timeout", "observed", "The queue", "redelivered E7 after", "an acknowledgment timeout", ["trace.txt:2", "trace.txt:3"]],
+      ["Retry", "inferred", "A repeated insert", "would leave intact", "the receipt keyed by event_id", ["handler.sql:2", "delivery.md:1"]],
+      ["Order", "contractual", "The worker", "acknowledges after", "commit", ["delivery.md:2", "handler.sql:3"]],
+      ["Outcome", "unknown", "The trace", "ends before", "a second acknowledgment result", ["trace.txt:3"]]
+    ]
+  },
+  "AC-09": {
+    "sha256": "23e520aba6dc62fc36b83c0146a86b60e6e2e7ced95d34ddbcfe295d0062c965",
+    "rows": [
+      ["Send", "source-supported", "The sender", "publishes id in", "stock.v2", ["sender.py:2"]],
+      ["Review", "unknown", "Field approval", "depends on", "the missing stock contract", ["policy.md:1"]]
+    ]
+  },
+  "AC-09/supplied": {
+    "sha256": "58e22cfac2533ccc5a9c7c218a0c9d3a14ef7fb259bcd3d2c11057eb09d5c7b5",
+    "rows": [
+      ["Send", "source-supported", "The sender", "publishes id in", "stock.v2", ["sender.py:2"]],
+      ["Review", "contractual", "The stock owner", "requires only id in", "stock.v2", ["policy.md:1", "contract.md:1"]]
+    ]
+  },
+  "AC-10": {
+    "sha256": "ab19704f6fdd9c42974bffd3d35d02187dc8a3ed85f8e98d34faa4adfd1c51f8",
+    "rows": [
+      ["Before", "source-supported", "C8 (Finder)", "locates bins by reading", "Shelf", ["before/components.csv:2"]],
+      ["After", "source-supported", "C8 (Locator)", "locates bins by reading", "Shelf", ["after/components.csv:2"]]
+    ]
+  },
+  "AC-12": {
+    "sha256": "db00b51fe292995731eb589d0e36d5265bf1ee5d379666cc8bc54f721fadd571",
+    "rows": [
+      ["Enabled", "source-supported", "Delivery", "publishes to", "the queue", ["delivery.py:2", "delivery.py:3"]],
+      ["Disabled", "source-supported", "Delivery", "stores in", "the archive", ["delivery.py:2", "delivery.py:4"]],
+      ["Production", "unknown", "The conditional", "cannot identify", "the deployed flag or executed path", ["delivery.py:2"]]
+    ]
+  }
+}

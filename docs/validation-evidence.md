@@ -11,7 +11,14 @@ See the [preserved 0.18.0 candidate checks](client-candidate-v0.18.0.md). Older 
 
 Start with the [September 8 Claude account repair](claude-account-repair-2026-09-08.md) for the historical 0.11 account and CLI checks. The [client support checklist](client-support.md) tracks checks still open. Earlier sections retain their named versions, dates, and failures. They do not prove that a current install works.
 
-Current test suite: 433 regression tests.
+Current test suite: 438 regression tests.
+
+## December 11 visual review fixture checks
+
+Five tests cover the [visual review kit](../evals/visual-review-v1/README.md).
+They check matched inputs, citation and claim integrity, separation of
+participant and grading materials, text equivalents in expandable views and
+escaping of untrusted text. Neither study has run.
 
 ## December 10 architecture fixture checks
 

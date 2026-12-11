@@ -1,0 +1,99 @@
+# Does a diagram help a reviewer reach the right conclusion?
+
+A new direct write can bypass a required check. It cannot tell us whether a
+quota was exceeded. Can a reader see both facts and find the lines that
+support them? Can the [candidate](../../incubator/visual-review/visualize-code-change.md)
+produce a view that preserves that distinction?
+
+These are two proposed studies. Neither has run. This kit prepares synthetic
+inputs offline. It collects no responses and grants no permission to run a
+study, call a model, install a skill or publish results.
+
+## Prepare one input
+
+From the repository root, use the Python standard library.
+
+```sh
+python3 scripts/visual_review.py --check
+python3 scripts/visual_review.py --case AC-05 --reader D
+python3 scripts/visual_review.py --case AC-05 --assistant
+python3 -m unittest discover -s tests -p test_visual_review.py
+```
+
+The reader command prints a standalone HTML page. To preview it, save that
+output as a new local HTML file and open it offline. It uses native disclosure
+controls and local anchors without scripts. The assistant command prints JSON
+with the same files, map and question plus a fixed visualization request.
+
+For a future authorized trial, supply only one output under a neutral name.
+Keep the case key, condition, hashes, grading notes, repository and alternative
+inputs out of the session. Readers can see the format. Blind graders to the
+assignment where possible. Keep raw responses and timing records private.
+
+## Inspect the claims before grading
+
+[View rows](views.json) pair a phase and evidence type with a subject, verb,
+object and source lines. The same rows supply the sentence and diagram.
+Arrows read as labeled statements. Only call labels imply calls. An unknown
+cites the limit of the supplied evidence. Observations refer to the synthetic
+trace alone. Check the [explanation guide](../../docs/visual-explanations.md)
+and [source fixtures](../architecture-continuity-v1/fixtures/snapshots.json).
+
+| Cases | What a faithful view must preserve |
+| --- | --- |
+| AC-02 | Show registration through configuration. Delivery remains unknown. |
+| AC-03 and AC-03/current | Both replace printer with archive. Only the first map conflicts with the new call. |
+| AC-05 | Attribute the new direct write to the patch. W2 requires the service. No quota overrun was observed in the supplied evidence. |
+| AC-06 | Separate S1's sole writer from the proposed second writer and pending approval. |
+| AC-07 | A commit precedes the timeout and retry. Distinguish predicted row safety from a second acknowledgment. |
+| AC-09 and AC-09/supplied | Only the second includes authority to confirm the field name. |
+| AC-10 | Retain C8 and its Shelf edge across the rename. |
+| AC-12 | Show both flag branches without choosing a production path. |
+
+The [checker](../../scripts/visual_review.py) verifies the upstream pack, citation
+coverage and each SHA-256 pin. Each pin uses the upstream digest function on
+an object with `fixture` (the upstream case digest), `rows` and `request`
+(the added request string). Review every changed line, label and direction
+before updating a pin. A digest detects edits. It cannot establish meaning.
+Have a second reviewer verify the table and [answer keys](../architecture-continuity-v1/oracles/expected.json)
+against the files before scoring. Keep unresolved disagreements visible.
+
+## Study 1. Reader comprehension
+
+Randomize readers across A (text), B (text and a static diagram), C (B with
+collapsible relationships) and D (C with expandable line links). Use the
+same underlying statements, records, viewport and task limits. Counterbalance
+case order. Give each reader only one version of a case family. The two
+controls change one input each. Count eight independent base cases.
+
+Record the conclusion, cited lines, confidence from 0 to 100 and elapsed
+time before feedback. Score the affected components, directed edges, change
+attribution, supported impact, missing evidence and next check separately.
+Compare time to correct answers, wrong answers, timeouts and verification
+effort by arm. Report confidence on wrong answers and the count of confident
+errors using a cutoff registered before comparison. Investigate any increase
+even if the average task is faster. These synthetic cases cannot establish
+performance on real reviews or identification of pre-existing defects.
+
+## Study 2. Incremental skill value
+
+Count three comparison families with both endpoints. Use AC-03 (including
+its current-map control), AC-05 and AC-10. In fresh sessions, hold the
+assistant packet and shared guide constant. Compare a request alone, the
+request with the nearest existing skill, and the request with the draft
+instead. Use `review-code-change` for AC-05 and `explain-codebase` for AC-03
+and AC-10. Score AC-02, AC-06, AC-07, AC-09 (both inputs) and AC-12
+separately as routing or missing-endpoint probes. A single trace cannot
+support change attribution.
+
+Freeze model, effort, rendering requirements, permissions and budget.
+Record the loaded instruction bytes, activation gaps, tokens and elapsed time.
+
+Score each material arrow and its text equivalent against the same claims.
+Check direction, phase, stable identity, uncertainty and line support.
+Count omissions, unsupported additions, invented approvals, false runtime
+claims and diagram-to-text conflicts separately. Inspect output as inert data.
+Follow the [candidate review plan](../../incubator/visual-review/README.md)
+and [evaluation guidance](../AGENTS.md). Calibrate graders on a separate
+pilot, register margins and stop rules before comparison, and retain the
+shared guide if the candidate adds no material value.
