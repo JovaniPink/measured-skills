@@ -1072,8 +1072,8 @@
     },
     "docs/README.md": {
       "before_sha256": "b6ca8c42b28dc8334de281948eb1821721f7b8b2d3d9e45ae1d2fcc72a980d15",
-      "after_sha256": "d77887594328ab532f31a6e373edd69b0507f5704619fae544e1eae605571014",
-      "expression_and_license_review": "Original repository-authored guidance, casebook, evaluation fixture, deterministic script, or regenerated output; ASCII-checked, MIT-licensed, no third-party implementation or private data imported. November 24, 2026. Added an original navigation line for the prompting guide. November 24 prompt drafting addition. Reviewed original skill text and synthetic cases, catalog membership, routing boundaries, documentation, and inventory assertions. Existing license and client behavior evidence retain their scope. November 27 release preparation: original project wording describes the verified packaging scope and migration, with no third-party text or account identifiers."
+      "after_sha256": "fd6658b2c87b848f6655b08f688272d1fc74a4801ce2284f5baa6a0a56737204",
+      "expression_and_license_review": "Original repository-authored guidance, casebook, evaluation fixture, deterministic script, or regenerated output; ASCII-checked, MIT-licensed, no third-party implementation or private data imported. November 24, 2026. Added an original navigation line for the prompting guide. November 24 prompt drafting addition. Reviewed original skill text and synthetic cases, catalog membership, routing boundaries, documentation, and inventory assertions. Existing license and client behavior evidence retain their scope. November 27 release preparation: original project wording describes the verified packaging scope and migration, with no third-party text or account identifiers. December 12, 2026. Records file identity for the PR #109 draft so its checks can run on their own. The expression and license review for these files is the December 10 entry recorded with PR #110. No new review, acceptance or release claim."
     },
     "docs/acceptance-0.19-participant.md": {
       "before_sha256": null,
@@ -13419,6 +13419,56 @@
       "before_sha256": null,
       "expression_and_license_review": "November 27 release preparation: original project wording describes the verified packaging scope and migration, with no third-party text or account identifiers.",
       "after_sha256": "b733089f8719747276955320ef9228e3b40230d726c6178da5731c7d2c5b8fda"
+    },
+    "docs/architecture-aware-engineering.md": {
+      "before_sha256": null,
+      "after_sha256": "47a82f2f714500eff5901dc42cb0f83def664403b2ddb6a982b1e2ddb5a34af4",
+      "expression_and_license_review": "December 12, 2026. Records file identity for the PR #109 draft so its checks can run on their own. The expression and license review for these files is the December 10 entry recorded with PR #110. No new review, acceptance or release claim."
+    },
+    "docs/architecture-continuity-evaluation.md": {
+      "before_sha256": null,
+      "after_sha256": "a9ab07867e76a7aaf4b97bad8f87fd5168db6f7ea404481a10ed90ba853d2bad",
+      "expression_and_license_review": "December 12, 2026. Records file identity for the PR #109 draft so its checks can run on their own. The expression and license review for these files is the December 10 entry recorded with PR #110. No new review, acceptance or release claim."
+    },
+    "docs/architecture-continuity-proposal.md": {
+      "before_sha256": null,
+      "after_sha256": "d18b570c73610e0cbcfd5b04626f2f730810a7c19304c9609ff6f6be10d053a4",
+      "expression_and_license_review": "December 12, 2026. Records file identity for the PR #109 draft so its checks can run on their own. The expression and license review for these files is the December 10 entry recorded with PR #110. No new review, acceptance or release claim."
+    },
+    "incubator/README.md": {
+      "before_sha256": "218e146906df33b4290ba5e51e383af7346f84681ebc0615f76089e60cb1f04b",
+      "after_sha256": "a9e186fa8ee2d932870b06ee169a2e2c2d20c1a480c0b04a5372a40465c4b17c",
+      "expression_and_license_review": "December 12, 2026. Records file identity for the PR #109 draft so its checks can run on their own. The expression and license review for these files is the December 10 entry recorded with PR #110. No new review, acceptance or release claim."
+    },
+    "incubator/architecture-candidates/README.md": {
+      "before_sha256": null,
+      "after_sha256": "6a19d760d4dbe7db96dc1077702764d106995c9734155fa330539c6e03e001eb",
+      "expression_and_license_review": "December 12, 2026. Records file identity for the PR #109 draft so its checks can run on their own. The expression and license review for these files is the December 10 entry recorded with PR #110. No new review, acceptance or release claim."
+    },
+    "incubator/architecture-candidates/conformance-reference.md": {
+      "before_sha256": null,
+      "after_sha256": "26f6e3eab9ecf15d200c4dca69c47f48a80409b1c54304778d5b9e4207c0d555",
+      "expression_and_license_review": "December 12, 2026. Records file identity for the PR #109 draft so its checks can run on their own. The expression and license review for these files is the December 10 entry recorded with PR #110. No new review, acceptance or release claim."
+    },
+    "incubator/architecture-candidates/evaluation.md": {
+      "before_sha256": null,
+      "after_sha256": "4c752f9b95e4ae94db53a872cb789b6fb532c7571d0dae2b37dee0dc77110969",
+      "expression_and_license_review": "December 12, 2026. Records file identity for the PR #109 draft so its checks can run on their own. The expression and license review for these files is the December 10 entry recorded with PR #110. No new review, acceptance or release claim."
+    },
+    "incubator/architecture-candidates/model-software-architecture.md": {
+      "before_sha256": null,
+      "after_sha256": "fe7cd7eb2752d9c0a5c3f2db63a2d266da669c9e68f92601f087650fa0ccc6c8",
+      "expression_and_license_review": "December 12, 2026. Records file identity for the PR #109 draft so its checks can run on their own. The expression and license review for these files is the December 10 entry recorded with PR #110. No new review, acceptance or release claim."
+    },
+    "incubator/architecture-candidates/modeling-reference.md": {
+      "before_sha256": null,
+      "after_sha256": "0b088ad97177ea0203399c28e63dfb00eddf7a76dd4949a23e65ebb54db5e448",
+      "expression_and_license_review": "December 12, 2026. Records file identity for the PR #109 draft so its checks can run on their own. The expression and license review for these files is the December 10 entry recorded with PR #110. No new review, acceptance or release claim."
+    },
+    "incubator/architecture-candidates/review-architecture-conformance.md": {
+      "before_sha256": null,
+      "after_sha256": "1f3c597ccbeb369902e324b52beab214818feffc3b98821750c175be133f6ffa",
+      "expression_and_license_review": "December 12, 2026. Records file identity for the PR #109 draft so its checks can run on their own. The expression and license review for these files is the December 10 entry recorded with PR #110. No new review, acceptance or release claim."
     }
   },
   "additional_payload_exclusions": [
