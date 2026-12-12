@@ -2,5 +2,13 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "packageRules": [
+    {
+      "description": "Keep the CI Python version with the hash-locked wheels in requirements-ci-linux.txt and provenance/ci-tools.json. Approve a Python update only in a reviewed change that relocks those wheels.",
+      "matchManagers": ["github-actions"],
+      "matchDepNames": ["python"],
+      "dependencyDashboardApproval": true
+    }
   ]
 }

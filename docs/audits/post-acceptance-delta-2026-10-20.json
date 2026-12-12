@@ -10192,8 +10192,8 @@
     },
     "renovate.json": {
       "before_sha256": null,
-      "after_sha256": "e80b4e42a3043bc12fa0640db4bac392d2bf770acf841360d7c8ceeeac2ec1a9",
-      "expression_and_license_review": "Exact six-line configuration from upstream main commit 6b3b9cbd4bcde23a2f19d6f3268ff5020f70a498, authored by the Renovate bot and merged in PR 69. Official schema URL and config:recommended preset only; no bundled implementation, secrets, or license change."
+      "after_sha256": "b3194b0c3e79632f4c850f224ff01e650f0f1653fb1e4978b03a4058d7015dfc",
+      "expression_and_license_review": "Exact six-line configuration from upstream main commit 6b3b9cbd4bcde23a2f19d6f3268ff5020f70a498, authored by the Renovate bot and merged in PR 69. Official schema URL and config:recommended preset only; no bundled implementation, secrets, or license change. December 12, 2026: added one original package rule that holds Renovate updates of the CI Python version for Dependency Dashboard approval, after PR 73 moved CI to Python 3.15 outside the reviewed Python 3.12 wheel hashes. No preset, schedule, automerge, hash policy, workflow, lock or provenance change."
     },
     "scripts/build_antigravity.py": {
       "before_sha256": "dcd771f375212eb9d370f4d39e50e6baf976a151c2b6063ac1dc08d4fb3d85f7",
