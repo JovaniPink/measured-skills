@@ -4,8 +4,9 @@ The [visualize-code-change draft](visualize-code-change/SKILL.md) answers a
 specific request to see a difference between two snapshots. The [worked
 examples](../../docs/visual-explanations.md) also support execution flow
 and field lineage as ordinary requests. This draft is outside the catalog.
-It has no installed command, release assignment or measured benefit.
+It has no installed command or measured benefit.
 On December 12 the maintainer chose it as a 0.20 candidate. The
+[roadmap](../roadmap.json) tracks it as `visual-change-review`. The
 incremental-value study decides whether it is promoted.
 
 ## Proposed interface

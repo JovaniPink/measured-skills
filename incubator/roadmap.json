@@ -1,7 +1,7 @@
 {
   "$schema": "./roadmap-schema.json",
   "roadmap_version": 1,
-  "updated_on": "2026-10-28",
+  "updated_on": "2026-12-12",
   "tracks": [
     {
       "id": "engineering-lifecycle",
@@ -287,6 +287,22 @@
         "review the explicitly selected learning proposal and overlap with explanation, planning, handoff and evaluation",
         "use independently authored fictional cases and distinguish completion from demonstrated understanding",
         "preserve autonomous delivery outside the selected workflow and require independent learner transfer evidence before adoption"
+      ]
+    },
+    {
+      "id": "visual-change-review",
+      "target_release": "v0.20",
+      "plugin": "measured-workflows",
+      "status": "incubating",
+      "skills": [
+        "visualize-code-change"
+      ],
+      "entry_criteria": [
+        "run the incremental-value study in evals/visual-review-v1 from the frozen draft text, and keep the shared guide alone if existing workflows perform as well",
+        "rebuild the run inputs and repeat the study after any change to the draft text",
+        "recheck the measured-workflows discovery budget with the added skill before registration",
+        "review independence, license and primary authorities, then register provenance, taxonomy and tests",
+        "check links, safety, generated files and client behavior on Codex CLI, Claude Code and Antigravity CLI under a separate release decision"
       ]
     }
   ]
