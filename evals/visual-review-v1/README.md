@@ -2,7 +2,7 @@
 
 A new direct write can bypass a required check. It cannot tell us whether a
 quota was exceeded. Can a reader see both facts and find the lines that
-support them? Can the [candidate](../../incubator/visual-review/visualize-code-change.md)
+support them? Can the [candidate](../../incubator/visual-review/visualize-code-change/SKILL.md)
 produce a view that preserves that distinction?
 
 These are two proposed studies. Neither has run. This kit prepares synthetic

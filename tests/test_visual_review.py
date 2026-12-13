@@ -69,3 +69,27 @@ class VisualReviewTests(unittest.TestCase):
         self.assertNotRegex(page, re.compile(r"<(img|script)\b"))
         self.assertIn("&lt;script&gt;", page)
         self.assertIn("&lt;img&gt;", page)
+
+
+class CandidateTextTests(unittest.TestCase):
+    ROOT = Path(__file__).resolve().parents[1]
+    SKILL = ROOT / "incubator/visual-review/visualize-code-change"
+
+    def test_reference_repeats_the_shared_guide(self) -> None:
+        guide = (self.ROOT / "docs/visual-explanations.md").read_text()
+        text = (self.SKILL / "references/checkable-views.md").read_text()
+        blocks = [b for b in re.split(r"\n\s*\n(?!   )", text) if not b.startswith("#")]
+        self.assertGreaterEqual(len(blocks), 5)
+        for block in blocks:
+            with self.subTest(block=block[:40]):
+                self.assertIn(block.strip("\n"), guide)
+
+    def test_skill_links_stay_inside_its_folder(self) -> None:
+        for path in sorted(self.SKILL.rglob("*.md")):
+            for target in re.findall(r"\]\(([^)#]+)", path.read_text()):
+                with self.subTest(path=path.name, target=target):
+                    if target.startswith("https://"):
+                        continue
+                    resolved = (path.parent / target).resolve()
+                    self.assertTrue(resolved.is_relative_to(self.SKILL), target)
+                    self.assertTrue(resolved.is_file(), target)

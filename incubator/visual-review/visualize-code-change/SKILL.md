@@ -4,7 +4,7 @@ description: "Draws a source-linked comparison when asked to visualize a pull re
 license: MIT
 metadata:
   author: "Measured Studios"
-  version: "0.19.0"
+  version: "0.20.0"
   plugin: "measured-workflows"
   invocation: "implicit"
   provenance: "original"
@@ -14,7 +14,7 @@ metadata:
 # Visualize a code change
 
 Help a reader check one consequential difference between two versions.
-Use the [visual explanation guide](../../docs/visual-explanations.md) for
+Use the [checkable view reference](references/checkable-views.md) for
 evidence labels, text equivalents and optional sequence or field views.
 
 ## Compare the same question on both sides

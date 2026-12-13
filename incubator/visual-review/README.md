@@ -1,10 +1,12 @@
 # Visual change review candidate
 
-The [visualize-code-change draft](visualize-code-change.md) answers a
+The [visualize-code-change draft](visualize-code-change/SKILL.md) answers a
 specific request to see a difference between two snapshots. The [worked
 examples](../../docs/visual-explanations.md) also support execution flow
 and field lineage as ordinary requests. This draft is outside the catalog.
 It has no installed command, release assignment or measured benefit.
+On December 12 the maintainer chose it as a 0.20 candidate. The
+incremental-value study decides whether it is promoted.
 
 ## Proposed interface
 
@@ -41,6 +43,22 @@ See the [architecture candidates](../architecture-candidates/README.md)
 for the two proposed routes. For a single map of dependencies or trust
 boundaries, first try a view within the relevant impact or security review.
 
+## Text under study
+
+The comparison must test the text that would ship. The draft folder holds
+that text: `SKILL.md` and one reference. The
+[checkable view reference](visualize-code-change/references/checkable-views.md)
+repeats the method, basis table, safety rule and two request patterns from
+the [shared guide](../../docs/visual-explanations.md) word for word. It
+omits the worked examples, which use study cases. A test fails if the
+reference stops matching the guide. No relative link leaves the skill
+folder.
+
+The synthetic example in `SKILL.md` matches no study case. An earlier
+version restated AC-10 and was replaced on December 12. Rebuild the study
+inputs from the commit that freezes this text. Any later edit to either
+file means running the comparison again.
+
 ## Output and promotion checks
 
 - Preserve the exact comparison, stable identities and direction. Verify
@@ -63,8 +81,8 @@ Original draft after external exposure. The method draws on the owned
 [impact workflow](../../skills/assess-change-impact/SKILL.md) and synthetic
 cases at `5c33daca1d6de37e0d317a7dca5414cea4f2fa3e`. No external
 implementation is included. Before promotion, review independence, license
-and applicable primary authorities, package the needed reference inside the
-skill, register provenance, taxonomy and tests, then check links, safety,
-generated files and client behavior under a separate release decision.
+and applicable primary authorities, register provenance, taxonomy and tests,
+then check links, safety, generated files and client behavior under a
+separate release decision.
 Revisit routing when companion scopes change. Withdraw the draft if its
 evidence, permission boundaries or authorship cannot be supported.
