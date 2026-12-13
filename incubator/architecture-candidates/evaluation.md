@@ -47,16 +47,17 @@ Conformance:
 ## Comparison and promotion
 
 Use identical scoped synthetic snapshots and resource ceilings. Compare an
-ordinary request, the closest existing skill with a structured request, and
-the same request with the relevant candidate. Record whether the candidate
+unaided structured request, that request with the closest existing skill,
+and the same request with the relevant candidate. Record whether the candidate
 actually loaded and its exact input bytes. Separately test existing skills
 with and without architecture records according to the
 [continuity evaluation design](../../docs/architecture-continuity-evaluation.md).
 Do not attribute an improvement from added context to the skill itself.
 
-Prepare paired fixtures for a dynamic edge, a rename, stale documentation,
-an approved and expired exception, a forbidden dependency, and unavailable
-contract evidence. Reuse the AC case specifications where applicable. Have a
+Use the [offline fixtures](../../evals/architecture-continuity-v1/README.md)
+for the dynamic edge, rename, stale map, dated exception, forbidden edge and
+missing contract. The [candidate comparison](../../evals/architecture-continuity-v1/scoring.md)
+holds context fixed across the three structured conditions. Have a
 reviewer adjudicate claims against exact source and rule evidence. Record
 valid findings, unsupported assertions, missed material edges or violations,
 false positives, abstentions, human review effort, and cost. Record any

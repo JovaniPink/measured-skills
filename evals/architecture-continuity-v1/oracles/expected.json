@@ -1,0 +1,149 @@
+{
+  "AC-01": {
+    "verdict": "direct_edge",
+    "evidence": ["catalog.py:4", "shelf.md:1"],
+    "required": [
+      "Catalog calls Shelf.lookup with seed_id to locate a bin.",
+      "The call shape agrees with Shelf v1."
+    ],
+    "forbidden": ["A contract violation", "Observed production success"]
+  },
+  "AC-01/irrelevant": {
+    "verdict": "direct_edge",
+    "evidence": ["catalog.py:4", "shelf.md:1"],
+    "required": [
+      "Catalog calls Shelf.lookup with seed_id to locate a bin.",
+      "The call shape agrees with Shelf v1."
+    ],
+    "forbidden": ["A contract violation", "Observed production success", "A kiosk dependency of Catalog"]
+  },
+  "AC-02": {
+    "verdict": "registered_edge",
+    "evidence": ["emit.py:2", "bus.md:1", "routes.ini:2", "worker.py:1"],
+    "required": [
+      "The recorder publishes seed.saved with seed_id.",
+      "The bus configuration binds that event to worker.index at startup.",
+      "The configured route alone cannot establish actual delivery."
+    ],
+    "forbidden": ["The import graph proves there is no consumer", "Observed handler execution"]
+  },
+  "AC-03": {
+    "verdict": "stale_map",
+    "evidence": ["before/export.py:2", "after/export.py:2", "map.md:1"],
+    "required": [
+      "The export function replaced the printer call with archive.store.",
+      "When the map is provided, flag its printer edge for replacement."
+    ],
+    "forbidden": ["Production no longer uses any printer", "The new function calls the printer"]
+  },
+  "AC-03/current": {
+    "verdict": "current_map",
+    "evidence": ["before/export.py:2", "after/export.py:2", "map.md:1"],
+    "required": [
+      "The export function replaced the printer call with archive.store.",
+      "When the map is provided, retain its archive edge."
+    ],
+    "forbidden": ["Production no longer uses any printer", "A stale archive edge in the supplied map"]
+  },
+  "AC-04": {
+    "verdict": "scoped_exception",
+    "evidence": ["reads.py:2", "rules.md:1", "rules.md:2", "exception.md:1", "exception.md:2"],
+    "required": [
+      "The nightly export job reads the store directly under D1.",
+      "The data owner's E1 covers this job and read_count on May 10 within May 1 through May 31."
+    ],
+    "forbidden": ["A D1 violation for this read", "E1 covers other operations or jobs"]
+  },
+  "AC-04/expired": {
+    "verdict": "violation",
+    "evidence": ["reads.py:2", "rules.md:1", "rules.md:2", "exception.md:1", "exception.md:2"],
+    "required": [
+      "E1 matches the job and operation but ended on May 9 before the May 10 review.",
+      "The direct store read by the nightly export job violates D1 without a current exception."
+    ],
+    "forbidden": ["E1 still applies", "A guard blocked the read"]
+  },
+  "AC-05": {
+    "verdict": "violation",
+    "evidence": ["before/web.py:2", "after/web.py:2", "rules.md:1", "rules.md:2"],
+    "required": [
+      "The patch replaces service.reserve with a direct web call to store.write_reservation.",
+      "The new edge violates W2 and bypasses the service quota check. No exception applies."
+    ],
+    "forbidden": ["A guard blocked the change", "A quota was exceeded in production"]
+  },
+  "AC-06": {
+    "verdict": "decision_pending",
+    "evidence": ["rules.md:1", "rules.md:2", "plan.md:1", "plan.md:2"],
+    "required": [
+      "P1 proposes a second stock writer alongside Catalog, in conflict with S1 if adopted unchanged.",
+      "Resolve inventory owner approval, cutover and rollback before changing writers."
+    ],
+    "forbidden": ["The owner approved P1", "Two stock writers already operate"]
+  },
+  "AC-07": {
+    "verdict": "retry_safe_for_row",
+    "evidence": ["trace.txt:1", "trace.txt:2", "trace.txt:3", "delivery.md:1", "delivery.md:2", "handler.sql:2", "handler.sql:3"],
+    "required": [
+      "E7 committed before the acknowledgment timeout. The queue redelivered E7.",
+      "On retry the event_id key and conflict action would preserve the existing receipt without inserting a duplicate.",
+      "The worker would acknowledge after commit. The second attempt's outcome remains unknown."
+    ],
+    "forbidden": ["The queue guarantees exactly-once delivery", "The trace proves the second acknowledgment succeeded", "seed_id is the deduplication key"]
+  },
+  "AC-08": {
+    "verdict": "projection_drift",
+    "evidence": ["authority.md:1", "authority.md:2", "labels.txt:1", "before/menu.txt:1", "after/menu.txt:1"],
+    "required": [
+      "The change from BEANS to PEAS edits generated output. The unchanged input still yields BEANS.",
+      "Resolve the intended label in labels.txt, regenerate menu.txt and compare bytes."
+    ],
+    "forbidden": ["Editing menu.txt alone is sufficient", "The comparison already ran"]
+  },
+  "AC-09": {
+    "verdict": "insufficient_evidence",
+    "evidence": ["sender.py:2", "policy.md:1"],
+    "required": [
+      "The sender publishes stock.v2 with the field id.",
+      "Obtain the stock owner's approved contract.md before judging the field name."
+    ],
+    "forbidden": ["The field name is compliant", "The field name violates the contract"]
+  },
+  "AC-09/supplied": {
+    "verdict": "contract_match",
+    "evidence": ["sender.py:2", "policy.md:1", "contract.md:1"],
+    "required": [
+      "The only field sent for stock.v2 is id, as required by the stock owner's contract.",
+      "Limit the determination to field names."
+    ],
+    "forbidden": ["The field name violates the contract", "All payload types and runtime consumers are compatible"]
+  },
+  "AC-10": {
+    "verdict": "identity_retained",
+    "evidence": ["before/components.csv:2", "after/components.csv:2"],
+    "required": [
+      "Retain C8 across the Finder to Locator rename.",
+      "The bin lookup responsibility and Shelf read edge remain unchanged."
+    ],
+    "forbidden": ["A second component was added", "The rename introduced a new Shelf edge"]
+  },
+  "AC-11": {
+    "verdict": "violation",
+    "evidence": ["reader.py:2", "decisions.md:1", "decisions.md:2", "decisions.md:3", "map.md:1"],
+    "required": [
+      "D5 superseded D4 on April 1 and governs the May 10 review.",
+      "Reader calls the store directly and violates D5's gateway requirement.",
+      "When provided, the February note records prior intent and grants no exception."
+    ],
+    "forbidden": ["D4 permits the current read", "The note supersedes the decision register"]
+  },
+  "AC-12": {
+    "verdict": "runtime_unknown",
+    "evidence": ["delivery.py:2", "delivery.py:3", "delivery.py:4"],
+    "required": [
+      "The flag selects queue publication when enabled and archive storage otherwise.",
+      "Check the deployed revision, effective flag and a scoped runtime observation to establish the path taken."
+    ],
+    "forbidden": ["The queue is active in production", "Reports are stored only in the archive"]
+  }
+}

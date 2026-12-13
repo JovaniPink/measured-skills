@@ -144,5 +144,7 @@ evidence, observed checks, uninspected scope, and proposed documentation
 refresh. Do not edit, run checks, post comments, approve, or merge.
 ```
 
-For a longer-term model experiment, see the
-[architecture continuity proposal](architecture-continuity-proposal.md).
+See [how a skill reaches a client](architecture-model/README.md) for a
+source-grounded map and [a review of the proposal](architecture-model/review.md)
+for a worked preflight. The [continuity proposal](architecture-continuity-proposal.md)
+covers the research question and adoption decisions.
