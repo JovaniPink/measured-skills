@@ -13542,8 +13542,8 @@
     },
     "incubator/visual-review/visualize-code-change.md": {
       "before_sha256": null,
-      "after_sha256": "77c9237210a9a7782a6f0552463611afa85c987ef433b156b0d9a7a5c6590f74",
-      "expression_and_license_review": "December 11, 2026. Original public guidance, project examples or references to the visual review pilot. No outside implementation, private comparison material or release change. Existing MIT terms unchanged."
+      "after_sha256": "272b4371d0113c36aefba307bd57461f03cd2a63812cfe8e61534fabe4a6c910",
+      "expression_and_license_review": "December 11, 2026; worked example replaced with an original case on December 12, 2026. Original public guidance, project examples or references to the visual review pilot. No outside implementation, private comparison material or release change. Existing MIT terms unchanged."
     },
     "scripts/visual_review.py": {
       "before_sha256": null,

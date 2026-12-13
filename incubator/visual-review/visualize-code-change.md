@@ -69,17 +69,16 @@ request, approve or merge. A rendered view proves no runtime outcome.
 
 ## Synthetic example
 
-Input: Compare two snapshots. Component C8 changes from Finder to Locator.
-Both records give it the same bin lookup responsibility and Shelf read.
+Input: Compare two snapshots. Module M4 changes from Badge to Pass. Both
+records give it the same door-access check and the same Roster read.
 
-Output: C8 changed its display name. Both snapshots show the same read.
+Output: M4 changed its display name. Both snapshots show the same read.
 
 ```mermaid
 flowchart LR
-  C["C8 - Finder before, Locator after"] -->|"Reads in both snapshots"| S["Shelf"]
+  M["M4 - Badge before, Pass after"] -->|"Reads in both snapshots"| R["Roster"]
 ```
 
-The paired records in [AC-10](https://github.com/JovaniPink/measured-skills/blob/5c33daca1d6de37e0d317a7dca5414cea4f2fa3e/evals/architecture-continuity-v1/fixtures/snapshots.json#L123-L130)
-support one reader, with no new dependency in scope. If callers use the
-display name as a key, compatibility could change. Check name-based lookups.
-Caller behavior remains unverified.
+Both snapshots record the same check and Roster read, so the rename adds no
+dependency in scope. If callers use the display name as a key, compatibility
+could change. Check name-based lookups. Caller behavior remains unverified.
