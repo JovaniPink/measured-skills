@@ -10,6 +10,20 @@ Try these examples as ordinary requests. Copy a request into an
 assistant with read access to the named inputs. Replace the bracketed details
 when using your own materials. No installation or renderer is required.
 
+## Follow a real change path
+
+[Follow one route into a ZIP](architecture-model/walkthrough.md). The
+system view names the people and clients. The container view follows
+files between programs. The component view opens just the plugin builder.
+Each link has a source, a limit or a check. Compare the three copies of
+the same file before drawing conclusions about the package.
+
+Use only the levels the evidence supports. In the reservation case below,
+the names `service` and `store` tell us what the handler calls. They leave
+process boundaries, storage technology and deployment unknown. Keep this
+as a code comparison. Use the same positions on both sides, label each
+arrow by snapshot and keep the old map available as conflicting evidence.
+
 ## Which check did the call bypass?
 
 **The new call skips the service that rule W2 requires.** The rule forbids
