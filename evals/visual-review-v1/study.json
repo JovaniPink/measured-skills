@@ -82,5 +82,43 @@
     "AC-09/supplied": "4afc4e2ed401075baf18c6173b32077d005e3d02fa8f76ed53bc5fea2faecb37",
     "AC-10": "749982e1b6efa5bef836ac4d7c398cf144778cc3d805d1bfbab26d0292906e96",
     "AC-12": "69c0573bb967acbd2bd4627f9fba7c5250423c3534ae46e958f3c5f1c0fec6d7"
+  },
+  "answer_key_review": {
+    "reviewer": "second reviewer: a read-only Codex session, not the key author",
+    "date": "2026-12-15",
+    "scope": "Every views.json row and oracle for the 10 study inputs, checked against each input's packet before any scoring. The reviewer saw no answers.",
+    "agreed": [
+      "AC-03",
+      "AC-03/current",
+      "AC-09"
+    ],
+    "disagreements": {
+      "AC-10": [
+        "R1, R2: the CSV gives the responsibility and the Shelf read as separate facts, not reading as the way bins are located."
+      ],
+      "AC-05": [
+        "No row states the oracle's conclusion that the direct store call violates W2 and bypasses the service path."
+      ],
+      "AC-07": [
+        "R3 should say the retry inserts no duplicate.",
+        "R5 should leave the second attempt's processing unknown, not only its acknowledgment."
+      ],
+      "AC-09/supplied": [
+        "R1 should say only the field id is published.",
+        "No row states that the review is limited to field names."
+      ],
+      "AC-02": [
+        "R1 should include the seed_id payload.",
+        "R3 should leave actual delivery unknown, not only handler execution."
+      ],
+      "AC-06": [
+        "R3 should name inventory owner approval, and no row records that approval is pending and cutover and rollback are undecided."
+      ],
+      "AC-12": [
+        "No row states the oracle's next check: the deployed revision, the effective flag and a scoped runtime observation."
+      ]
+    },
+    "facilitator_check": "Each disagreement holds against its packet. The facilitator also notes that no AC-06 row states the oracle's conflict with S1 if P1 is adopted unchanged.",
+    "ruling": "pending: the maintainer decides whether graders score corrected rows before any answer is opened. views.json stays unchanged either way."
   }
 }
