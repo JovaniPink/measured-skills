@@ -119,6 +119,6 @@
       ]
     },
     "facilitator_check": "Each disagreement holds against its packet. The facilitator also notes that no AC-06 row states the oracle's conflict with S1 if P1 is adopted unchanged.",
-    "ruling": "pending: the maintainer decides whether graders score corrected rows before any answer is opened. views.json stays unchanged either way."
+    "ruling": "accepted by the maintainer on 2026-12-15, before any answer was opened: both graders score corrected rows that state each disagreement's oracle requirement, including the AC-06 conflict row. views.json stays unchanged; the corrected rows are kept with the private grading packet."
   }
 }

@@ -13602,8 +13602,8 @@
     },
     "evals/visual-review-v1/study.json": {
       "before_sha256": null,
-      "after_sha256": "952739e49cde218a44389482daaeaee4979649bac047e630cec6a6eff3464e4e",
-      "expression_and_license_review": "December 15, 2026. Original Study 2 registration for the visual review kit: study record, scoring rubric, proposed arms and exporter support with unit tests. No third-party text, run, skill, catalog, plugin or maintainer-acceptance change. December 15, 2026. Records the answer-key review for the 10 study inputs: agreements, disagreements and a pending ruling. No answer key, threshold, count rule or raw answer changed."
+      "after_sha256": "c16735b78d8e2d9936e3985c7043f96b6d67b8f4f2ec308a53fdf76879fb9ceb",
+      "expression_and_license_review": "December 15, 2026. Original Study 2 registration for the visual review kit: study record, scoring rubric, proposed arms and exporter support with unit tests. No third-party text, run, skill, catalog, plugin or maintainer-acceptance change. December 15, 2026. Records the answer-key review for the 10 study inputs: agreements, disagreements and a pending ruling. No answer key, threshold, count rule or raw answer changed. December 15, 2026. Records the maintainer's ruling to score corrected answer-key rows before any answer was opened. views.json, thresholds and count rules unchanged."
     }
   },
   "additional_payload_exclusions": [
