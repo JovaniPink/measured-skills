@@ -151,3 +151,10 @@ Antigravity grades the Claude Code wave, and Claude Code grades the
 Antigravity wave. The study record's `graders` entry holds this assignment,
 how new graders calibrate on the pilot, and how disagreements settle. It was
 recorded before any grader 1 score existed.
+
+### Wave 1 result
+
+The [Wave 1 results](results-wave-1.md) hold the aggregate counts. On Claude
+Code the registered gate did not pass: the draft tied the request alone at
+two critical errors. Under the rubric, the shared guide stays alone. Two
+probe findings on the draft must be addressed before any promotion.
