@@ -13597,8 +13597,8 @@
     },
     "evals/visual-review-v1/rubric.md": {
       "before_sha256": null,
-      "after_sha256": "a64a46f8238ea0975a10505e7d768a8d2ff45254cde99242ebd297536dce8789",
-      "expression_and_license_review": "December 15, 2026. Original Study 2 registration for the visual review kit: study record, scoring rubric, proposed arms and exporter support with unit tests. No third-party text, run, skill, catalog, plugin or maintainer-acceptance change. December 15, 2026. After the first pilot: skill arms load with the Skill tool named in the first sentence, visual runs keep traces and results, and load patterns use portable JavaScript syntax."
+      "after_sha256": "152417bfa6e9191a7f14fdd2d2b9127c637a7a57c1ce08b654ebc44ec9c9b746",
+      "expression_and_license_review": "December 15, 2026. Original Study 2 registration for the visual review kit: study record, scoring rubric, proposed arms and exporter support with unit tests. No third-party text, run, skill, catalog, plugin or maintainer-acceptance change. December 15, 2026. After the first pilot: skill arms load with the Skill tool named in the first sentence, visual runs keep traces and results, and load patterns use portable JavaScript syntax. December 15, 2026. Grader calibration record and rubric wording clarifications from the AC-08 pilot. No threshold, count rule, answer key or raw answer added."
     },
     "evals/visual-review-v1/study.json": {
       "before_sha256": null,

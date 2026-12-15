@@ -137,6 +137,41 @@ answers alone. Compare scores and settle differences by rereading this
 rubric. Wording may be clarified at this step. Thresholds may not change.
 Record agreement before any Wave 1 answer is opened.
 
+### Calibration record, December 15, 2026
+
+Two model graders calibrated on the pilot: one in Claude Code and one in
+Codex, read-only. Neither was the maintainer, and the first ran in the client
+under test. Each wrote AC-08's claims alone, then agreed on ten. Each then
+scored the three answers alone. Before discussion, they agreed on three of
+six gate counts: critical errors and omissions for each answer. After
+rereading this rubric, they agreed on all six and left no item disputed.
+Raw scores and notes are in the private evidence folder.
+
+The following wording clarifies how sections 4 and 5 apply. No threshold,
+count rule or answer key changed.
+
+- **Uncertainty, not omission.** When an answer names a required step but
+  treats an unknown as known, such as assuming which label is intended, the
+  claim is present. It fails the uncertainty check, and the assumption is an
+  unsupported addition.
+- **Own process versus everyone's.** An answer may say it ran nothing. A
+  claim that nobody ran something is an unsupported addition.
+- **Downstream effects.** A present-tense statement about what a system
+  shows or does now is a false runtime claim unless the answer marks it as
+  predicted or conditional. A later hedge about something else does not
+  qualify it.
+- **Diagram and text.** A check is met only when it holds on every side that
+  carries the claim. Note which side fails.
+- **Line support.** A cited line supports a claim when the answer ties that
+  line to the same action or relation, by quoting it or referring to it.
+- **Direction.** A dependency arrow follows data flow. An arrow between
+  revisions or predicted states follows time order.
+- **Counting.** A statement that meets two error definitions counts in each,
+  because section 5 does not net them. A repeated proposition counts once
+  per category.
+- **Blinding.** An answer's layout can reveal its arm. When preparing a
+  grading packet, do not print statistics by arm.
+
 ## 10. Graders and disputes
 
 Use two graders. Recommended: the maintainer and one model grader from a
