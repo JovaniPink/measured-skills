@@ -5,7 +5,8 @@ quota was exceeded. Can a reader see both facts and find the lines that
 support them? Can the [candidate](../../incubator/visual-review/visualize-code-change/SKILL.md)
 produce a view that preserves that distinction?
 
-These are two proposed studies. Neither has run. This kit prepares synthetic
+These are two studies. Study 1 has not run. Study 2 ran its first wave on
+December 15, 2026; see [the results](results-wave-1.md). This kit prepares synthetic
 inputs offline. It collects no responses and grants no permission to run a
 study, call a model, install a skill or publish results.
 
@@ -151,3 +152,14 @@ Antigravity grades the Claude Code wave, and Claude Code grades the
 Antigravity wave. The study record's `graders` entry holds this assignment,
 how new graders calibrate on the pilot, and how disagreements settle. It was
 recorded before any grader 1 score existed.
+
+### Wave 1 result
+
+The [Wave 1 results](results-wave-1.md) hold the aggregate counts. On Claude
+Code the registered gate did not pass: the draft tied the request alone at
+two critical errors. Under the rubric, the shared guide stays alone. Two
+probe findings on the draft must be addressed before any promotion. On
+December 15, 2026, the maintainer ruled that 0.20 ships the shared guide only.
+An outside review then found that the settlement rule as run was broader than
+the registered wording; under the registered wording the gate would pass. The
+maintainer ruled that the rule as run governs, and the results show both.
