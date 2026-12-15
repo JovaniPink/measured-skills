@@ -97,3 +97,57 @@ Follow the [candidate review plan](../../incubator/visual-review/README.md)
 and [evaluation guidance](../AGENTS.md). Calibrate graders on a separate
 pilot, register margins and stop rules before comparison, and retain the
 shared guide if the candidate adds no material value.
+
+## Study 2 registration
+
+Study 2 was registered before any run. The [study record](study.json) pins
+the frozen text, each packet's SHA-256, the arms, families, probes and the
+calibration pilot. The [scoring rubric](rubric.md) holds the gate, the error
+counts and the stop rules. Both were committed before any run.
+
+Every arm gets the same packet and the same shared guide: the method
+sections that the draft's reference repeats word for word. The guide's
+worked examples answer study cases, so no arm sees them. A skill arm's
+prompt adds one first sentence that asks for the Skill tool by skill name.
+
+The first pilot, on December 15, loaded skills with a slash command. The
+plugin eval runner sends a case prompt as written, so neither skill loaded,
+and it deleted each run's trace at exit, so no answer survived. That pilot
+is not graded. The runner now names the Skill tool and keeps every run's
+sandbox and full result.
+
+[arms.json](arms.json) proposes one envelope for Claude Code: client,
+model, effort and withheld tools. Ceilings are hard stops for one pass.
+Each arm needs the maintainer's own yes, and so does any change to the
+envelope.
+
+| Arm | Cases | Runs each | Ceiling |
+| --- | --- | --- | --- |
+| `visual-pilot` | 3: AC-08 in each arm, outside the comparison | 1 | $2.00 |
+| `visual-wave-1` | 18: 12 matched cells and 6 probes with the draft | 1 | $10.00 |
+
+Export an arm from a clean commit to a new folder outside the checkout.
+The exporter refuses to run if the frozen text or a packet has changed. It
+runs no client.
+
+```sh
+python3 scripts/export_plugin_evals.py --suite evals/visual-review-v1 --arm visual-pilot --output /private/tmp/measured-visual-pilot
+```
+
+Keep raw answers and traces in the private evidence folder. Commit only
+aggregate scores and the gate result.
+
+### Antigravity wave and graders
+
+The maintainer also ran the same 21 cells in Antigravity CLI 1.5.24 with
+Gemini 4 Neon. Each cell ran in a workspace holding only its arm's skill,
+and a skill arm's prompt opened with the skill's slash command. The study
+record's `client_runs` lists that envelope and its load checks. That wave is
+evidence for that client only. It does not join the Claude Code gate.
+
+The maintainer did not grade. Each wave therefore has two model graders,
+each from a harness other than the one under test. Codex grades both waves.
+Antigravity grades the Claude Code wave, and Claude Code grades the
+Antigravity wave. The study record's `graders` entry holds this assignment,
+how new graders calibrate on the pilot, and how disagreements settle. It was
+recorded before any grader 1 score existed.

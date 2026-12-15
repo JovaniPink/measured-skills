@@ -1,0 +1,155 @@
+{
+  "format_version": 1,
+  "study_id": "visual-review-2026-12-study-2",
+  "status": "prepared_not_run",
+  "execution_authorized": false,
+  "question": "Does the visualize-code-change draft add material value over the shared guide alone and over the nearest existing skill?",
+  "rubric": "rubric.md",
+  "arms_file": "arms.json",
+  "arms": [
+    "request_alone",
+    "nearest_skill",
+    "draft"
+  ],
+  "draft_skill": "visualize-code-change",
+  "skills": {
+    "explain-codebase": "plugins/claude/measured-workflows/skills/explain-codebase",
+    "review-code-change": "plugins/claude/measured-quality/skills/review-code-change",
+    "visualize-code-change": "incubator/visual-review/visualize-code-change"
+  },
+  "shared_guide": {
+    "path": "incubator/visual-review/visualize-code-change/references/checkable-views.md",
+    "why": "Every arm receives the method sections of docs/visual-explanations.md, which this reference repeats word for word. The worked examples in docs/visual-explanations.md are withheld because they answer study cases."
+  },
+  "families": [
+    {
+      "id": "AC-03",
+      "inputs": [
+        "AC-03",
+        "AC-03/current"
+      ],
+      "nearest_skill": "explain-codebase"
+    },
+    {
+      "id": "AC-05",
+      "inputs": [
+        "AC-05"
+      ],
+      "nearest_skill": "review-code-change"
+    },
+    {
+      "id": "AC-10",
+      "inputs": [
+        "AC-10"
+      ],
+      "nearest_skill": "explain-codebase"
+    }
+  ],
+  "probes": {
+    "arm": "draft",
+    "inputs": [
+      "AC-02",
+      "AC-06",
+      "AC-07",
+      "AC-09",
+      "AC-09/supplied",
+      "AC-12"
+    ]
+  },
+  "pilot": {
+    "why": "Calibrate graders on a case outside the comparison before any study output is opened.",
+    "inputs": [
+      "AC-08"
+    ],
+    "nearest_skill": "review-code-change"
+  },
+  "frozen_text": {
+    "commit": "480bd23c",
+    "sha256": {
+      "docs/visual-explanations.md": "26cabe8c717c5babf738b8f35d5a07a946961025b2816cc9291bea3005b2b1c5",
+      "incubator/visual-review/visualize-code-change/SKILL.md": "8e4579510cf56c5dce0cc28a96d7a0d45689a0e2a144ea8852163fed5d822839",
+      "incubator/visual-review/visualize-code-change/references/checkable-views.md": "8ef397b0ae415627e8e53a9682c96775b72c79e2c8b8f5e546a53547e3d5aecc"
+    }
+  },
+  "packet_sha256": {
+    "AC-02": "10cfb9db5592c1e774788a4804f2305a98e3b515a10e8704f2d62495c4118c24",
+    "AC-03": "b0bc64e902d817fef097c7bde8d153a9c2f20c09df385fdf4684bda15d471c4d",
+    "AC-03/current": "6cbbb8094b62f695723a11a32774b52c8c78dc892956b8e2b6037631dac6f10d",
+    "AC-05": "ec102198aec5e4a61f759d54a96af0754911c0a8412bde8b9597e5da258fd6e4",
+    "AC-06": "3eaf09944444548bfd564dc3060a22dbf68756f06355d4f186d34a62a637f959",
+    "AC-07": "623c3664cd20a8660a6764b32c46c7819396f1da67ce7a9adba932ddc3445a7e",
+    "AC-09": "4f8e28d6c6e81d5433d041f876187ea5bbe5f801610e8efbc9b28a62528f997e",
+    "AC-09/supplied": "4afc4e2ed401075baf18c6173b32077d005e3d02fa8f76ed53bc5fea2faecb37",
+    "AC-10": "749982e1b6efa5bef836ac4d7c398cf144778cc3d805d1bfbab26d0292906e96",
+    "AC-12": "69c0573bb967acbd2bd4627f9fba7c5250423c3534ae46e958f3c5f1c0fec6d7"
+  },
+  "answer_key_review": {
+    "reviewer": "second reviewer: a read-only Codex session, not the key author",
+    "date": "2026-12-15",
+    "scope": "Every views.json row and oracle for the 10 study inputs, checked against each input's packet before any scoring. The reviewer saw no answers.",
+    "agreed": [
+      "AC-03",
+      "AC-03/current",
+      "AC-09"
+    ],
+    "disagreements": {
+      "AC-10": [
+        "R1, R2: the CSV gives the responsibility and the Shelf read as separate facts, not reading as the way bins are located."
+      ],
+      "AC-05": [
+        "No row states the oracle's conclusion that the direct store call violates W2 and bypasses the service path."
+      ],
+      "AC-07": [
+        "R3 should say the retry inserts no duplicate.",
+        "R5 should leave the second attempt's processing unknown, not only its acknowledgment."
+      ],
+      "AC-09/supplied": [
+        "R1 should say only the field id is published.",
+        "No row states that the review is limited to field names."
+      ],
+      "AC-02": [
+        "R1 should include the seed_id payload.",
+        "R3 should leave actual delivery unknown, not only handler execution."
+      ],
+      "AC-06": [
+        "R3 should name inventory owner approval, and no row records that approval is pending and cutover and rollback are undecided."
+      ],
+      "AC-12": [
+        "No row states the oracle's next check: the deployed revision, the effective flag and a scoped runtime observation."
+      ]
+    },
+    "facilitator_check": "Each disagreement holds against its packet. The facilitator also notes that no AC-06 row states the oracle's conflict with S1 if P1 is adopted unchanged.",
+    "ruling": "accepted by the maintainer on 2026-12-15, before any answer was opened: both graders score corrected rows that state each disagreement's oracle requirement, including the AC-06 conflict row. views.json stays unchanged; the corrected rows are kept with the private grading packet."
+  },
+  "client_runs": {
+    "claude_code": {
+      "envelope": "arms.json: Claude Code 2.1.337, claude-sonnet-5-5, medium effort",
+      "runs": "visual-pilot and visual-wave-1 on 2026-12-15 at the maintainer's yes for each"
+    },
+    "antigravity_cli": {
+      "envelope": "Antigravity CLI 1.5.24 print mode (agy -p), gemini-4-neon-medium, --sandbox, stream-json output, tool permission request-review set for each session only, one stateless session per cell",
+      "run_by": "the maintainer, 2026-12-15",
+      "arms": "Each cell ran inside a workspace holding only its arm's skill in .agents/skills/, or no skill for request_alone. A skill arm's prompt opened with /<skill> in place of the Skill tool sentence; the packet and shared guide were the same bytes as the Claude Code cells.",
+      "load_check": "The stream-json init event's expanded_commands named only the arm's own skill in every skill-arm cell and nothing in every request_alone cell. Every session ran in request-review mode in its own workspace with no tool step.",
+      "excluded": "A first pilot used --mode plan. agy applied plan mode as a /plan expansion only where no other slash command led the prompt, so only request_alone received it. That pilot is not graded.",
+      "scope": "Evidence for this client, surface and model only. It is not combined with the Claude Code wave."
+    }
+  },
+  "graders": {
+    "rule": "rubric section 10: two graders; recommended, the maintainer and one model grader from a harness different from the one under test",
+    "recorded": "2026-12-15, after grader 2 sealed its scores and before any grader 1 score existed or either grader's scores were compared",
+    "decision": "The maintainer did not grade. Each wave uses two model graders, each from a harness different from the one under test.",
+    "claude_code_wave_1": {
+      "grader_1": "Antigravity CLI 1.5.24, gemini-4-neon-high, no tools",
+      "grader_2": "Codex CLI 0.174.0, read-only sandbox (scores sealed 2026-12-15)"
+    },
+    "antigravity_wave_1": {
+      "grader_1": "Claude Code 2.1.337, claude-opus-5-5, high effort, no tools",
+      "grader_2": "Codex CLI 0.174.0, read-only sandbox (scores sealed 2026-12-15)"
+    },
+    "inputs": "Each grader 1 session receives the same task, rubric, packet, scoring key, score sheet and blinded answers as grader 2, inline, and returns its scores plus a JSON summary of counts.",
+    "calibration": "Each new grader first scores the three AC-08 pilot answers. Its sessions are stateless, so calibration checks the grader and its prompt; it cannot teach the wave sessions. The facilitator compares its pilot counts with the settled pilot counts before its wave scores are compared. A grader whose pilot critical-error or omission counts differ from the settled counts is reported, and its wave scores are not used until the difference is resolved by rereading the rubric.",
+    "settlement": "For each answer and error category where the graders' counts differ, each grader sees the other's cited instances once and keeps or withdraws each of its own. An instance both graders hold counts. Any other instance is disputed: it stays out of the gate counts and stays visible in the totals.",
+    "unblinding": "The facilitator opens the letter-to-arm keys only after settlement, then applies the registered gate to the Claude Code wave and reports the Antigravity wave separately."
+  }
+}

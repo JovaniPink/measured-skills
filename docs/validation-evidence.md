@@ -11,7 +11,20 @@ See the [preserved 0.18.0 candidate checks](client-candidate-v0.18.0.md). Older 
 
 Start with the [September 8 Claude account repair](claude-account-repair-2026-09-08.md) for the historical 0.11 account and CLI checks. The [client support checklist](client-support.md) tracks checks still open. Earlier sections retain their named versions, dates, and failures. They do not prove that a current install works.
 
-Current test suite: 449 regression tests.
+Current test suite: 464 regression tests.
+
+## December 15 visual study registration checks
+
+Fifteen tests cover the [Study 2 registration](../evals/visual-review-v1/README.md#study-2-registration)
+and its arms in [the plugin eval exporter](../scripts/export_plugin_evals.py).
+They check the case count for each arm, which skill each family uses, that the
+request-alone arm loads no pack and each skill arm loads exactly one, that
+arms differ only by the sentence that loads a skill, packet bytes against the
+generator and the registered hashes, withheld worked examples, copied skill
+bytes, the frozen text, refusals when text or a packet moves or the pilot
+overlaps the comparison, write and command boundaries, load indicators written
+as portable JavaScript patterns, kept traces, and ceilings. They run no client
+and record no study result.
 
 ## December 15 delta-ledger automation checks
 
