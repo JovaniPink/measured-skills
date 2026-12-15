@@ -157,6 +157,7 @@
     "recorded": "2026-12-15, after both graders settled",
     "claude_code_gate": "not passed: the draft and request_alone each had 2 critical errors on the matched inputs, so condition 1 failed",
     "probe_findings": "draft: one false runtime claim on AC-07 and one omission on AC-12",
-    "antigravity_cli": "reported separately; not gated"
+    "antigravity_cli": "reported separately; not gated",
+    "scope_ruling": "2026-12-15, maintainer: 0.20 ships the shared guide only; visualize-code-change stays in the incubator"
   }
 }

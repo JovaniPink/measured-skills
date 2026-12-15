@@ -18,6 +18,10 @@ must be addressed before any promotion (section 7).
 The Antigravity wave is reported separately below. It is not part of the
 gate.
 
+**Ruling.** On December 15, 2026, the maintainer accepted this result: 0.20
+ships the shared guide only, and `visualize-code-change` stays in the
+incubator.
+
 ## What ran
 
 | Client | Model | Cells | Load checks |

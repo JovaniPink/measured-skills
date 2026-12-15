@@ -157,4 +157,5 @@ recorded before any grader 1 score existed.
 The [Wave 1 results](results-wave-1.md) hold the aggregate counts. On Claude
 Code the registered gate did not pass: the draft tied the request alone at
 two critical errors. Under the rubric, the shared guide stays alone. Two
-probe findings on the draft must be addressed before any promotion.
+probe findings on the draft must be addressed before any promotion. On
+December 15, 2026, the maintainer ruled that 0.20 ships the shared guide only.
