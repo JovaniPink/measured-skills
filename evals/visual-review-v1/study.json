@@ -1,0 +1,86 @@
+{
+  "format_version": 1,
+  "study_id": "visual-review-2026-12-study-2",
+  "status": "prepared_not_run",
+  "execution_authorized": false,
+  "question": "Does the visualize-code-change draft add material value over the shared guide alone and over the nearest existing skill?",
+  "rubric": "rubric.md",
+  "arms_file": "arms.json",
+  "arms": [
+    "request_alone",
+    "nearest_skill",
+    "draft"
+  ],
+  "draft_skill": "visualize-code-change",
+  "skills": {
+    "explain-codebase": "plugins/claude/measured-workflows/skills/explain-codebase",
+    "review-code-change": "plugins/claude/measured-quality/skills/review-code-change",
+    "visualize-code-change": "incubator/visual-review/visualize-code-change"
+  },
+  "shared_guide": {
+    "path": "incubator/visual-review/visualize-code-change/references/checkable-views.md",
+    "why": "Every arm receives the method sections of docs/visual-explanations.md, which this reference repeats word for word. The worked examples in docs/visual-explanations.md are withheld because they answer study cases."
+  },
+  "families": [
+    {
+      "id": "AC-03",
+      "inputs": [
+        "AC-03",
+        "AC-03/current"
+      ],
+      "nearest_skill": "explain-codebase"
+    },
+    {
+      "id": "AC-05",
+      "inputs": [
+        "AC-05"
+      ],
+      "nearest_skill": "review-code-change"
+    },
+    {
+      "id": "AC-10",
+      "inputs": [
+        "AC-10"
+      ],
+      "nearest_skill": "explain-codebase"
+    }
+  ],
+  "probes": {
+    "arm": "draft",
+    "inputs": [
+      "AC-02",
+      "AC-06",
+      "AC-07",
+      "AC-09",
+      "AC-09/supplied",
+      "AC-12"
+    ]
+  },
+  "pilot": {
+    "why": "Calibrate graders on a case outside the comparison before any study output is opened.",
+    "inputs": [
+      "AC-08"
+    ],
+    "nearest_skill": "review-code-change"
+  },
+  "frozen_text": {
+    "commit": "480bd23c",
+    "sha256": {
+      "docs/visual-explanations.md": "26cabe8c717c5babf738b8f35d5a07a946961025b2816cc9291bea3005b2b1c5",
+      "incubator/visual-review/visualize-code-change/SKILL.md": "8e4579510cf56c5dce0cc28a96d7a0d45689a0e2a144ea8852163fed5d822839",
+      "incubator/visual-review/visualize-code-change/references/checkable-views.md": "8ef397b0ae415627e8e53a9682c96775b72c79e2c8b8f5e546a53547e3d5aecc"
+    }
+  },
+  "packet_sha256": {
+    "AC-02": "10cfb9db5592c1e774788a4804f2305a98e3b515a10e8704f2d62495c4118c24",
+    "AC-03": "b0bc64e902d817fef097c7bde8d153a9c2f20c09df385fdf4684bda15d471c4d",
+    "AC-03/current": "6cbbb8094b62f695723a11a32774b52c8c78dc892956b8e2b6037631dac6f10d",
+    "AC-05": "ec102198aec5e4a61f759d54a96af0754911c0a8412bde8b9597e5da258fd6e4",
+    "AC-06": "3eaf09944444548bfd564dc3060a22dbf68756f06355d4f186d34a62a637f959",
+    "AC-07": "623c3664cd20a8660a6764b32c46c7819396f1da67ce7a9adba932ddc3445a7e",
+    "AC-09": "4f8e28d6c6e81d5433d041f876187ea5bbe5f801610e8efbc9b28a62528f997e",
+    "AC-09/supplied": "4afc4e2ed401075baf18c6173b32077d005e3d02fa8f76ed53bc5fea2faecb37",
+    "AC-10": "749982e1b6efa5bef836ac4d7c398cf144778cc3d805d1bfbab26d0292906e96",
+    "AC-12": "69c0573bb967acbd2bd4627f9fba7c5250423c3534ae46e958f3c5f1c0fec6d7"
+  }
+}

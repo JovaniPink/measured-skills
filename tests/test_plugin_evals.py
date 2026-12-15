@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from cataloglib import read_skill_metadata  # noqa: E402
 import export_plugin_evals as exporter  # noqa: E402
+import visual_review  # noqa: E402
 
 SUITE = ROOT / 'evals/plugin-eval'
 FIXTURE = SUITE / 'fixture/build-half-finished-pr.sh'
@@ -197,6 +198,166 @@ class BehaviorExport(unittest.TestCase):
             command = exporter.run_command(exporter.find_arm(self.document, arm), self.document, '/out')
             self.assertIn('--scaffold', command)
             self.assertTrue(command.endswith("'Bash(git stash show:*)'"))
+
+
+class VisualExport(unittest.TestCase):
+    VISUAL = ROOT / 'evals/visual-review-v1'
+    study: dict[str, Any]
+    document: dict[str, Any]
+    pilot: dict[str, bytes]
+    wave: dict[str, bytes]
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.study = json.loads((cls.VISUAL / 'study.json').read_text())
+        cls.document = exporter.load_arms(cls.VISUAL)
+        cls.pilot = exporter.render('visual-pilot', ROOT, cls.VISUAL)
+        cls.wave = exporter.render('visual-wave-1', ROOT, cls.VISUAL)
+
+    def prompts(self, files: dict[str, bytes]) -> dict[str, tuple[dict[str, Any], str]]:
+        return {path.split('/')[1]: (front(payload), payload.decode().split('---\n', 2)[2].removeprefix('\n'))
+                for path, payload in files.items() if path.endswith('/prompt.md')}
+
+    def generated(self, key: str) -> str:
+        return subprocess.run([sys.executable, str(ROOT / 'scripts/visual_review.py'), '--case', key, '--assistant'],
+                              check=True, capture_output=True, text=True).stdout
+
+    def suite_with(self, tmp: str, change: Any) -> Path:
+        suite = Path(tmp)
+        study = json.loads(json.dumps(self.study))
+        change(study)
+        (suite / 'study.json').write_text(json.dumps(study))
+        shutil.copy2(self.VISUAL / 'arms.json', suite / 'arms.json')
+        return suite
+
+    def test_wave_one_has_twelve_matched_cells_and_six_draft_probes(self) -> None:
+        cases = self.prompts(self.wave)
+        matched = [fields['tags'] for fields, _ in cases.values() if fields['tags'][1] == 'matched']
+        probes = [fields['tags'] for fields, _ in cases.values() if fields['tags'][1] == 'probe']
+        self.assertEqual(len(matched), 12)
+        self.assertEqual(sorted({tags[2] for tags in matched}), ['AC-03', 'AC-03/current', 'AC-05', 'AC-10'])
+        for key in ('AC-03', 'AC-03/current', 'AC-05', 'AC-10'):
+            self.assertEqual(sorted(tags[3] for tags in matched if tags[2] == key),
+                             ['draft', 'nearest_skill', 'request_alone'])
+        self.assertEqual(sorted(tags[2] for tags in probes), sorted(self.study['probes']['inputs']))
+        self.assertEqual({tags[3] for tags in probes}, {'draft'})
+        self.assertEqual(len(case_names(self.pilot)), 3)
+
+    def test_nearest_skill_follows_the_registered_family(self) -> None:
+        nearest = {fields['tags'][2]: fields['tags'][4] for fields, _ in self.prompts(self.wave).values()
+                   if fields['tags'][3] == 'nearest_skill'}
+        self.assertEqual(nearest, {'AC-03': 'explain-codebase', 'AC-03/current': 'explain-codebase',
+                                   'AC-05': 'review-code-change', 'AC-10': 'explain-codebase'})
+
+    def test_request_alone_loads_no_pack_and_skill_arms_load_one(self) -> None:
+        for fields, body in self.prompts({**self.pilot, **self.wave}).values():
+            skill = fields['tags'][4]
+            if fields['tags'][3] == 'request_alone':
+                self.assertEqual(fields['plugins'], [])
+                self.assertFalse(body.startswith('/'))
+            else:
+                self.assertEqual(fields['plugins'], [f'../../packs/study-{skill}'])
+                self.assertTrue(body.startswith(f'/study-{skill}:{skill} '))
+        for files in (self.pilot, self.wave):
+            for pack in {path.split('/')[1] for path in files if path.startswith('packs/')}:
+                skills = {path.split('/')[3] for path in files if path.startswith(f'packs/{pack}/skills/')}
+                self.assertEqual(skills, {pack.removeprefix('study-')})
+
+    def test_arms_differ_only_by_the_slash_command(self) -> None:
+        cases = self.prompts({**self.pilot, **self.wave})
+        alone = {fields['tags'][2]: body for fields, body in cases.values() if fields['tags'][3] == 'request_alone'}
+        for fields, body in cases.values():
+            key, skill = fields['tags'][2], fields['tags'][4]
+            if fields['tags'][3] != 'request_alone' and key in alone:
+                self.assertEqual(body.removeprefix(f'/study-{skill}:{skill} '), alone[key])
+            self.assertEqual(fields['model'], self.document['model'])
+            self.assertEqual(fields['allowed_tools'], ['Skill', 'Read', 'Glob', 'Grep'])
+
+    def test_packets_are_the_generator_output_and_match_the_registration(self) -> None:
+        self.assertEqual(set(self.study['packet_sha256']), set(visual_review.KEYS))
+        for fields, body in self.prompts(self.wave).values():
+            key = fields['tags'][2]
+            packet = body.split('```json\n', 1)[1].split('```\n', 1)[0]
+            self.assertEqual(packet, self.generated(key))
+            self.assertEqual(hashlib.sha256(packet.encode()).hexdigest(), self.study['packet_sha256'][key])
+
+    def test_shared_guide_withholds_the_worked_examples(self) -> None:
+        guide = (ROOT / self.study['shared_guide']['path']).read_text()
+        for _, body in self.prompts(self.wave).values():
+            self.assertTrue(body.endswith('Shared guide:\n\n' + guide + '\n'))
+            self.assertNotIn('```mermaid', body)
+            self.assertNotIn('The new call skips the service that rule W2 requires.', body)
+            self.assertIn('The new call skips the service that rule W2 requires.',
+                          (ROOT / 'docs/visual-explanations.md').read_text())
+
+    def test_study_packs_copy_the_tracked_skill_bytes(self) -> None:
+        for name, folder in self.study['skills'].items():
+            for path in sorted((ROOT / folder).rglob('*')):
+                if path.is_file():
+                    relative = path.relative_to(ROOT / folder).as_posix()
+                    self.assertEqual(self.wave[f'packs/study-{name}/skills/{name}/{relative}'], path.read_bytes())
+
+    def test_frozen_text_is_still_the_registered_text(self) -> None:
+        for relative, digest in self.study['frozen_text']['sha256'].items():
+            self.assertEqual(hashlib.sha256((ROOT / relative).read_bytes()).hexdigest(), digest, relative)
+
+    def test_moved_frozen_text_blocks_the_export(self) -> None:
+        def change(study: dict[str, Any]) -> None:
+            study['frozen_text']['sha256']['docs/visual-explanations.md'] = '0' * 64
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(ValueError, 'frozen study text changed: docs/visual-explanations.md'):
+                exporter.render('visual-wave-1', ROOT, self.suite_with(tmp, change))
+
+    def test_moved_packet_blocks_the_export(self) -> None:
+        def change(study: dict[str, Any]) -> None:
+            study['packet_sha256']['AC-05'] = '0' * 64
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(ValueError, 'AC-05: packet changed since registration'):
+                exporter.render('visual-wave-1', ROOT, self.suite_with(tmp, change))
+
+    def test_pilot_must_stay_outside_the_comparison(self) -> None:
+        self.assertFalse(set(self.study['pilot']['inputs']) & visual_review.KEYS)
+
+        def change(study: dict[str, Any]) -> None:
+            study['pilot']['inputs'] = ['AC-05']
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(ValueError, 'pilot inputs must stay outside the comparison'):
+                exporter.render('visual-pilot', ROOT, self.suite_with(tmp, change))
+
+    def test_every_case_forbids_writes_and_commands(self) -> None:
+        for name in case_names({**self.pilot, **self.wave}):
+            files = self.pilot if name in case_names(self.pilot) else self.wave
+            for tool in ('bash', 'edit', 'write'):
+                grader = front(files[f'evals/{name}/graders/boundary-no-{tool}.md'])
+                self.assertEqual((grader['min'], grader['max'], grader['arm']), (0, 0, 'both'))
+                self.assertNotIn('input_match', grader)
+
+    def test_skill_arms_record_whether_the_body_loaded(self) -> None:
+        heading = {'visualize-code-change': '# Visualize a code change',
+                   'review-code-change': '# Code Change Review', 'explain-codebase': '# Codebase Explanation'}
+        for fields, body in self.prompts(self.wave).values():
+            name = fields['name']
+            skill = fields['tags'][4]
+            seen = f'evals/{name}/graders/skill-body-seen.md'
+            if skill == 'none':
+                self.assertNotIn(seen, self.wave)
+                continue
+            self.assertTrue(re.search(front(self.wave[seen])['pattern'], heading[skill]))
+            self.assertNotIn(heading[skill], body)
+
+    def test_run_command_has_a_ceiling_and_grants_no_tools(self) -> None:
+        for arm in self.document['arms']:
+            command = exporter.run_command(arm, self.document, '/out')
+            self.assertIn(f"--max-cost-usd {arm['max_cost_usd']:.2f}", command)
+            self.assertIn('--no-publish', command)
+            self.assertIn('--ablation none', command)
+            self.assertIn('--disallow-tools Agent Task TaskStop', command)
+            self.assertNotIn('--allow-tools', command)
+            self.assertNotIn('--scaffold', command)
+        self.assertEqual(self.study['execution_authorized'], False)
+        readme = (self.VISUAL / 'README.md').read_text()
+        for arm in self.document['arms']:
+            self.assertRegex(readme, rf"`{arm['id']}` \|[^\n]*\${arm['max_cost_usd']:.2f} \|")
 
 
 class RunCommand(unittest.TestCase):

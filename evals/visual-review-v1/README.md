@@ -97,3 +97,35 @@ Follow the [candidate review plan](../../incubator/visual-review/README.md)
 and [evaluation guidance](../AGENTS.md). Calibrate graders on a separate
 pilot, register margins and stop rules before comparison, and retain the
 shared guide if the candidate adds no material value.
+
+## Study 2 registration
+
+Study 2 is registered but has not run. The [study record](study.json) pins
+the frozen text, each packet's SHA-256, the arms, families, probes and the
+calibration pilot. The [scoring rubric](rubric.md) holds the gate, the error
+counts and the stop rules. Both were committed before any run.
+
+Every arm gets the same packet and the same shared guide: the method
+sections that the draft's reference repeats word for word. The guide's
+worked examples answer study cases, so no arm sees them.
+
+[arms.json](arms.json) proposes one envelope for Claude Code: client,
+model, effort and withheld tools. Ceilings are hard stops for one pass.
+Each arm needs the maintainer's own yes, and so does any change to the
+envelope.
+
+| Arm | Cases | Runs each | Ceiling |
+| --- | --- | --- | --- |
+| `visual-pilot` | 3: AC-08 in each arm, outside the comparison | 1 | $2.00 |
+| `visual-wave-1` | 18: 12 matched cells and 6 probes with the draft | 1 | $10.00 |
+
+Export an arm from a clean commit to a new folder outside the checkout.
+The exporter refuses to run if the frozen text or a packet has changed. It
+runs no client.
+
+```sh
+python3 scripts/export_plugin_evals.py --suite evals/visual-review-v1 --arm visual-pilot --output /private/tmp/measured-visual-pilot
+```
+
+Keep raw answers and traces in the private evidence folder. Commit only
+aggregate scores and the gate result.
