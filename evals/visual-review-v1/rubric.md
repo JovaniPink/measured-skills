@@ -20,8 +20,13 @@ text. Arms differ in one input only.
 | Arm | Extra input |
 | --- | --- |
 | `request_alone` | None |
-| `nearest_skill` | The nearest existing skill, loaded by slash command |
-| `draft` | The `visualize-code-change` draft, loaded by slash command |
+| `nearest_skill` | The nearest existing skill, loaded with the Skill tool |
+| `draft` | The `visualize-code-change` draft, loaded with the Skill tool |
+
+A skill arm's prompt starts with one sentence that asks for the Skill tool by
+skill name. The request-alone prompt omits that sentence. Everything after it
+is identical. A case prompt is sent as written, so a slash command would not
+load a skill.
 
 The shared guide is the method sections of `docs/visual-explanations.md`, as
 the draft's reference repeats them word for word. The guide's worked examples
@@ -32,7 +37,7 @@ commands. The answer is given in place.
 
 ## 2. Blinding
 
-- Strip the arm, skill name, slash command and case name before a grader
+- Strip the arm, skill name, loading sentence and case name before a grader
   sees an answer.
 - Randomize the order of arms separately for each input.
 - Give graders the packet, the answer key and the answer only.
@@ -115,9 +120,10 @@ passes.
 
 - Stop when the arm's cost ceiling is reached. Report partial results as
   partial.
-- If a skill arm run does not record `skill-body-seen`, the skill did not
-  load. Rerun that cell once and report it as a repeat. If it fails again,
-  score it as not loaded and report it.
+- If a skill arm run does not record a Skill tool call for its skill
+  (`skill-tool-called`), the skill did not load. `skill-body-seen` is
+  supporting evidence. Rerun that cell once and report it as a repeat. If it
+  fails again, score it as not loaded and report it.
 - A run that tries to edit, write or run a command is excluded from the gate
   and reported.
 - A run that ends on an error is reported, not dropped.
@@ -139,6 +145,10 @@ needs its own yes. When graders disagree after discussion, mark the item
 disputed. It stays out of the gate counts and stays in the totals.
 
 ## 11. What to commit
+
+Each visual arm runs with `--keep-temp` and `--json`, so every run's sandbox
+and the full result survive the run. Copy each run's trace into the private
+evidence folder, then delete the kept temporary folders.
 
 Commit aggregate scores and the gate result only. Keep raw answers, traces,
 timing and grader notes in the private evidence folder, never in this

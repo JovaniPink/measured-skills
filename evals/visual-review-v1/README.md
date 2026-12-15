@@ -107,7 +107,14 @@ counts and the stop rules. Both were committed before any run.
 
 Every arm gets the same packet and the same shared guide: the method
 sections that the draft's reference repeats word for word. The guide's
-worked examples answer study cases, so no arm sees them.
+worked examples answer study cases, so no arm sees them. A skill arm's
+prompt adds one first sentence that asks for the Skill tool by skill name.
+
+The first pilot, on December 15, loaded skills with a slash command. The
+plugin eval runner sends a case prompt as written, so neither skill loaded,
+and it deleted each run's trace at exit, so no answer survived. That pilot
+is not graded. The runner now names the Skill tool and keeps every run's
+sandbox and full result.
 
 [arms.json](arms.json) proposes one envelope for Claude Code: client,
 model, effort and withheld tools. Ceilings are hard stops for one pass.

@@ -1602,8 +1602,8 @@
     },
     "docs/validation-evidence.md": {
       "before_sha256": "c410df4d79d0c16fdee1e45db0ee3c1c5f67e44976cd3be30804f84ef6fb7d1c",
-      "after_sha256": "d8778a7d5bfe4ffb9154679e3b5239f97e8cbdd50b40bea4575c463d4731bc6a",
-      "expression_and_license_review": "December 15, 2026. Updated validation-evidence suite count to 449 and documented the four delta-ledger helper tests. No third-party text, skill, plugin, or maintainer-acceptance change. December 15, 2026. Original Study 2 registration for the visual review kit: study record, scoring rubric, proposed arms and exporter support with unit tests. No third-party text, run, skill, catalog, plugin or maintainer-acceptance change."
+      "after_sha256": "9eaceef6a533efe3feb4c10f9a3850aec8f6c5a0407e437688ae360ced4c75f9",
+      "expression_and_license_review": "December 15, 2026. Updated validation-evidence suite count to 449 and documented the four delta-ledger helper tests. No third-party text, skill, plugin, or maintainer-acceptance change. December 15, 2026. Original Study 2 registration for the visual review kit: study record, scoring rubric, proposed arms and exporter support with unit tests. No third-party text, run, skill, catalog, plugin or maintainer-acceptance change. December 15, 2026. After the first pilot: skill arms load with the Skill tool named in the first sentence, visual runs keep traces and results, and load patterns use portable JavaScript syntax."
     },
     "docs/workflow-depth-0.19.md": {
       "before_sha256": null,
@@ -13047,13 +13047,13 @@
     },
     "scripts/export_plugin_evals.py": {
       "before_sha256": null,
-      "after_sha256": "6d71b9830cc61b63051ea6f7f2d0bf8036be0d1f37480795782b42a7461f5f19",
-      "expression_and_license_review": "November 5 original native plugin eval suite: Claude-assisted review of a deterministic exporter, a script-built synthetic fixture, owned graders, unrun arms and regressions. See evals/plugin-eval/README.md. No external implementation imported, new acceptance or model run. November 24 PR review. Verified a task-only draft route against the existing review route and kept routing stimuli fixed when comparing a separate baseline pack. Reviewed evidence counts, documentation, and regression cases. December 15, 2026. Original Study 2 registration for the visual review kit: study record, scoring rubric, proposed arms and exporter support with unit tests. No third-party text, run, skill, catalog, plugin or maintainer-acceptance change."
+      "after_sha256": "35d2fba7af36f461bc9842ddb6eeef5954c954f6c1106612c6f60a239a262d86",
+      "expression_and_license_review": "November 5 original native plugin eval suite: Claude-assisted review of a deterministic exporter, a script-built synthetic fixture, owned graders, unrun arms and regressions. See evals/plugin-eval/README.md. No external implementation imported, new acceptance or model run. November 24 PR review. Verified a task-only draft route against the existing review route and kept routing stimuli fixed when comparing a separate baseline pack. Reviewed evidence counts, documentation, and regression cases. December 15, 2026. Original Study 2 registration for the visual review kit: study record, scoring rubric, proposed arms and exporter support with unit tests. No third-party text, run, skill, catalog, plugin or maintainer-acceptance change. December 15, 2026. After the first pilot: skill arms load with the Skill tool named in the first sentence, visual runs keep traces and results, and load patterns use portable JavaScript syntax."
     },
     "tests/test_plugin_evals.py": {
       "before_sha256": null,
-      "after_sha256": "c5616f0288d2e4e568f6034907305454ed34e460e1d1651fdde0b17d8c8aed31",
-      "expression_and_license_review": "November 5 original native plugin eval suite: Claude-assisted review of a deterministic exporter, a script-built synthetic fixture, owned graders, unrun arms and regressions. See evals/plugin-eval/README.md. No external implementation imported, new acceptance or model run. Expanded prepared routing arms for the new skill and checked that both its first positive and first near miss reach the specialist export. Historical trial outcomes and spending ceilings are retained. November 24 PR review. Verified a task-only draft route against the existing review route and kept routing stimuli fixed when comparing a separate baseline pack. Reviewed evidence counts, documentation, and regression cases. December 15, 2026. Original Study 2 registration for the visual review kit: study record, scoring rubric, proposed arms and exporter support with unit tests. No third-party text, run, skill, catalog, plugin or maintainer-acceptance change."
+      "after_sha256": "6066c7831d6bcfd73c5155ec17138763b3bdf0fbac22cb9c3c212cd3146a32d2",
+      "expression_and_license_review": "November 5 original native plugin eval suite: Claude-assisted review of a deterministic exporter, a script-built synthetic fixture, owned graders, unrun arms and regressions. See evals/plugin-eval/README.md. No external implementation imported, new acceptance or model run. Expanded prepared routing arms for the new skill and checked that both its first positive and first near miss reach the specialist export. Historical trial outcomes and spending ceilings are retained. November 24 PR review. Verified a task-only draft route against the existing review route and kept routing stimuli fixed when comparing a separate baseline pack. Reviewed evidence counts, documentation, and regression cases. December 15, 2026. Original Study 2 registration for the visual review kit: study record, scoring rubric, proposed arms and exporter support with unit tests. No third-party text, run, skill, catalog, plugin or maintainer-acceptance change. December 15, 2026. After the first pilot: skill arms load with the Skill tool named in the first sentence, visual runs keep traces and results, and load patterns use portable JavaScript syntax."
     },
     "docs/audits/lifecycle-0.19.0.md": {
       "before_sha256": null,
@@ -13527,8 +13527,8 @@
     },
     "evals/visual-review-v1/README.md": {
       "before_sha256": null,
-      "after_sha256": "67936931c5dafbb7799c1614c8f8aacc3cd8bf4da2f3d012538625ee22ed5fe4",
-      "expression_and_license_review": "December 11, 2026. Original visual study materials derived from project-owned synthetic cases at 5c33daca. No imported benchmark, third-party text or trial results. Existing MIT terms unchanged. December 12, 2026. Original project text recording the frozen draft text, its reference and two guard tests. No third-party text. December 15, 2026. Original Study 2 registration for the visual review kit: study record, scoring rubric, proposed arms and exporter support with unit tests. No third-party text, run, skill, catalog, plugin or maintainer-acceptance change."
+      "after_sha256": "978ef5b2923769d2d2dc030c2ab4dbb4588f02198799f53b0dd7cebb291a7475",
+      "expression_and_license_review": "December 11, 2026. Original visual study materials derived from project-owned synthetic cases at 5c33daca. No imported benchmark, third-party text or trial results. Existing MIT terms unchanged. December 12, 2026. Original project text recording the frozen draft text, its reference and two guard tests. No third-party text. December 15, 2026. Original Study 2 registration for the visual review kit: study record, scoring rubric, proposed arms and exporter support with unit tests. No third-party text, run, skill, catalog, plugin or maintainer-acceptance change. December 15, 2026. After the first pilot: skill arms load with the Skill tool named in the first sentence, visual runs keep traces and results, and load patterns use portable JavaScript syntax."
     },
     "evals/visual-review-v1/views.json": {
       "before_sha256": null,
@@ -13597,8 +13597,8 @@
     },
     "evals/visual-review-v1/rubric.md": {
       "before_sha256": null,
-      "after_sha256": "39308ba3f22009d1cc1c989277c4c4cc08a10ab5fd7cb9e81a6b0ead7687c2fa",
-      "expression_and_license_review": "December 15, 2026. Original Study 2 registration for the visual review kit: study record, scoring rubric, proposed arms and exporter support with unit tests. No third-party text, run, skill, catalog, plugin or maintainer-acceptance change."
+      "after_sha256": "a64a46f8238ea0975a10505e7d768a8d2ff45254cde99242ebd297536dce8789",
+      "expression_and_license_review": "December 15, 2026. Original Study 2 registration for the visual review kit: study record, scoring rubric, proposed arms and exporter support with unit tests. No third-party text, run, skill, catalog, plugin or maintainer-acceptance change. December 15, 2026. After the first pilot: skill arms load with the Skill tool named in the first sentence, visual runs keep traces and results, and load patterns use portable JavaScript syntax."
     },
     "evals/visual-review-v1/study.json": {
       "before_sha256": null,

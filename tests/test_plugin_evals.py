@@ -254,22 +254,23 @@ class VisualExport(unittest.TestCase):
             skill = fields['tags'][4]
             if fields['tags'][3] == 'request_alone':
                 self.assertEqual(fields['plugins'], [])
-                self.assertFalse(body.startswith('/'))
+                self.assertTrue(body.startswith('Answer the request in the supplied packet.'))
             else:
                 self.assertEqual(fields['plugins'], [f'../../packs/study-{skill}'])
-                self.assertTrue(body.startswith(f'/study-{skill}:{skill} '))
+                self.assertTrue(body.startswith(f'Load the {skill} skill with the Skill tool first. Answer'))
+                self.assertNotIn(f'/study-{skill}:', body)
         for files in (self.pilot, self.wave):
             for pack in {path.split('/')[1] for path in files if path.startswith('packs/')}:
                 skills = {path.split('/')[3] for path in files if path.startswith(f'packs/{pack}/skills/')}
                 self.assertEqual(skills, {pack.removeprefix('study-')})
 
-    def test_arms_differ_only_by_the_slash_command(self) -> None:
+    def test_arms_differ_only_by_the_sentence_that_loads_a_skill(self) -> None:
         cases = self.prompts({**self.pilot, **self.wave})
         alone = {fields['tags'][2]: body for fields, body in cases.values() if fields['tags'][3] == 'request_alone'}
         for fields, body in cases.values():
             key, skill = fields['tags'][2], fields['tags'][4]
             if fields['tags'][3] != 'request_alone' and key in alone:
-                self.assertEqual(body.removeprefix(f'/study-{skill}:{skill} '), alone[key])
+                self.assertEqual(body.removeprefix(f'Load the {skill} skill with the Skill tool first. '), alone[key])
             self.assertEqual(fields['model'], self.document['model'])
             self.assertEqual(fields['allowed_tools'], ['Skill', 'Read', 'Glob', 'Grep'])
 
@@ -345,6 +346,17 @@ class VisualExport(unittest.TestCase):
             self.assertTrue(re.search(front(self.wave[seen])['pattern'], heading[skill]))
             self.assertNotIn(heading[skill], body)
 
+    def test_load_indicators_use_portable_javascript_patterns(self) -> None:
+        base = 'evals/ac-05-matched-draft/graders/'
+        seen = front(self.wave[base + 'skill-body-seen.md'])
+        called = front(self.wave[base + 'skill-tool-called.md'])
+        self.assertEqual(seen['pattern'], '# Visualize a code change')
+        self.assertTrue(re.search(seen['pattern'], '"content":"---\\n# Visualize a code change\\n\\nHelp"'))
+        self.assertEqual(exporter.js_literal('a.b (c)'), 'a\\.b \\(c\\)')
+        for payload in ('{"skill": "visualize-code-change"}', '{"skill":"study-visualize-code-change:visualize-code-change"}'):
+            self.assertTrue(re.search(called['input_match'], payload))
+        self.assertIsNone(re.search(called['input_match'], '{"skill": "explain-codebase"}'))
+
     def test_run_command_has_a_ceiling_and_grants_no_tools(self) -> None:
         for arm in self.document['arms']:
             command = exporter.run_command(arm, self.document, '/out')
@@ -354,6 +366,8 @@ class VisualExport(unittest.TestCase):
             self.assertIn('--disallow-tools Agent Task TaskStop', command)
             self.assertNotIn('--allow-tools', command)
             self.assertNotIn('--scaffold', command)
+            self.assertIn('--keep-temp', command)
+            self.assertIn('--json /out/results/run-result.json', command)
         self.assertEqual(self.study['execution_authorized'], False)
         readme = (self.VISUAL / 'README.md').read_text()
         for arm in self.document['arms']:
