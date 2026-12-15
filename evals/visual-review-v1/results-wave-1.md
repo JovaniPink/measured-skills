@@ -23,7 +23,7 @@ gate.
 | Client | Model | Cells | Load checks |
 | --- | --- | --- | --- |
 | Claude Code 2.1.337 | `claude-sonnet-5-5`, medium effort | 18 study cells for $0.77 of the $10.00 ceiling, after a 3-cell pilot | Every skill-arm cell called the Skill tool for its own skill; no run wrote or ran a command |
-| Antigravity CLI 1.5.24, print mode | `gemini-4-neon-medium` | the same 21 cells | Every skill-arm cell expanded only its own skill; every session was read-only, with no tool step |
+| Antigravity CLI 1.5.24, print mode | `gemini-4-neon-medium` | the same 21 cells | Every skill-arm cell expanded only its own skill; no session took a tool step |
 
 Each cell ran once. The study record's `client_runs` holds both envelopes.
 

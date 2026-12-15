@@ -13607,7 +13607,7 @@
     },
     "evals/visual-review-v1/results-wave-1.md": {
       "before_sha256": null,
-      "after_sha256": "f3cb2207c1db5b9fc4bb69b93f31a48750151c32a6929ac02393acd6a182a6c0",
+      "after_sha256": "e4545baa40a5b353ae6c2fb11db91cde4974ad481d7839747efaff7ee0a42e39",
       "expression_and_license_review": "December 15, 2026. Records Study 2 Wave 1 aggregate results after settlement by two model graders per wave: per-arm error counts, the gate result (not passed on Claude Code) and probe findings, with the Antigravity wave reported separately. No raw answer, trace, quote, grader note, answer key, threshold or count rule is included or changed."
     }
   },
