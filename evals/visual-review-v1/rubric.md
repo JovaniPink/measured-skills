@@ -2,7 +2,8 @@
 
 This rubric is registered before any run. It governs Study 2 in the
 [visual review kit](README.md): does the draft add material value over the
-shared guide alone and over the nearest existing skill? Nothing here has run.
+shared guide alone and over the nearest existing skill? It was registered
+before any run; Wave 1 ran on December 15, 2026.
 The [study record](study.json) keeps `execution_authorized` false. Each paid
 arm in [arms.json](arms.json) needs the maintainer's own yes.
 

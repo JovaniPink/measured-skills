@@ -1,7 +1,7 @@
 {
   "format_version": 1,
   "status": "prepared_not_run",
-  "envelope_status": "proposed, awaiting the maintainer's yes for each arm",
+  "envelope_status": "approved by the maintainer for the pilot and Wave 1 on 2026-12-15; any further run needs a new yes",
   "client": "Claude Code 2.1.337",
   "model": "claude-sonnet-5-5",
   "effort": "medium",
