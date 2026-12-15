@@ -13527,8 +13527,8 @@
     },
     "evals/visual-review-v1/README.md": {
       "before_sha256": null,
-      "after_sha256": "978ef5b2923769d2d2dc030c2ab4dbb4588f02198799f53b0dd7cebb291a7475",
-      "expression_and_license_review": "December 11, 2026. Original visual study materials derived from project-owned synthetic cases at 5c33daca. No imported benchmark, third-party text or trial results. Existing MIT terms unchanged. December 12, 2026. Original project text recording the frozen draft text, its reference and two guard tests. No third-party text. December 15, 2026. Original Study 2 registration for the visual review kit: study record, scoring rubric, proposed arms and exporter support with unit tests. No third-party text, run, skill, catalog, plugin or maintainer-acceptance change. December 15, 2026. After the first pilot: skill arms load with the Skill tool named in the first sentence, visual runs keep traces and results, and load patterns use portable JavaScript syntax."
+      "after_sha256": "094981a2a7a95fa8fff1d89dd3487ef6831fad6688e55aa3e993031eb959ed6c",
+      "expression_and_license_review": "December 11, 2026. Original visual study materials derived from project-owned synthetic cases at 5c33daca. No imported benchmark, third-party text or trial results. Existing MIT terms unchanged. December 12, 2026. Original project text recording the frozen draft text, its reference and two guard tests. No third-party text. December 15, 2026. Original Study 2 registration for the visual review kit: study record, scoring rubric, proposed arms and exporter support with unit tests. No third-party text, run, skill, catalog, plugin or maintainer-acceptance change. December 15, 2026. After the first pilot: skill arms load with the Skill tool named in the first sentence, visual runs keep traces and results, and load patterns use portable JavaScript syntax. December 15, 2026. Records the Antigravity CLI wave envelope and load checks, and the grader assignment: two model graders per wave, each from a harness other than the one under test, with pilot calibration and settlement rules, before any grader 1 score. No answer key, threshold, count rule or raw answer changed."
     },
     "evals/visual-review-v1/views.json": {
       "before_sha256": null,
@@ -13602,8 +13602,8 @@
     },
     "evals/visual-review-v1/study.json": {
       "before_sha256": null,
-      "after_sha256": "c16735b78d8e2d9936e3985c7043f96b6d67b8f4f2ec308a53fdf76879fb9ceb",
-      "expression_and_license_review": "December 15, 2026. Original Study 2 registration for the visual review kit: study record, scoring rubric, proposed arms and exporter support with unit tests. No third-party text, run, skill, catalog, plugin or maintainer-acceptance change. December 15, 2026. Records the answer-key review for the 10 study inputs: agreements, disagreements and a pending ruling. No answer key, threshold, count rule or raw answer changed. December 15, 2026. Records the maintainer's ruling to score corrected answer-key rows before any answer was opened. views.json, thresholds and count rules unchanged."
+      "after_sha256": "249f2f84f6cacf8acac6e39ce60514cbbd0d1a749d7572b8921ac672e0d4d7bc",
+      "expression_and_license_review": "December 15, 2026. Original Study 2 registration for the visual review kit: study record, scoring rubric, proposed arms and exporter support with unit tests. No third-party text, run, skill, catalog, plugin or maintainer-acceptance change. December 15, 2026. Records the answer-key review for the 10 study inputs: agreements, disagreements and a pending ruling. No answer key, threshold, count rule or raw answer changed. December 15, 2026. Records the maintainer's ruling to score corrected answer-key rows before any answer was opened. views.json, thresholds and count rules unchanged. December 15, 2026. Records the Antigravity CLI wave envelope and load checks, and the grader assignment: two model graders per wave, each from a harness other than the one under test, with pilot calibration and settlement rules, before any grader 1 score. No answer key, threshold, count rule or raw answer changed."
     }
   },
   "additional_payload_exclusions": [

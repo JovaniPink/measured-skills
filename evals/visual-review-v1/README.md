@@ -100,7 +100,7 @@ shared guide if the candidate adds no material value.
 
 ## Study 2 registration
 
-Study 2 is registered but has not run. The [study record](study.json) pins
+Study 2 was registered before any run. The [study record](study.json) pins
 the frozen text, each packet's SHA-256, the arms, families, probes and the
 calibration pilot. The [scoring rubric](rubric.md) holds the gate, the error
 counts and the stop rules. Both were committed before any run.
@@ -136,3 +136,18 @@ python3 scripts/export_plugin_evals.py --suite evals/visual-review-v1 --arm visu
 
 Keep raw answers and traces in the private evidence folder. Commit only
 aggregate scores and the gate result.
+
+### Antigravity wave and graders
+
+The maintainer also ran the same 21 cells in Antigravity CLI 1.5.24 with
+Gemini 4 Neon. Each cell ran in a workspace holding only its arm's skill,
+and a skill arm's prompt opened with the skill's slash command. The study
+record's `client_runs` lists that envelope and its load checks. That wave is
+evidence for that client only. It does not join the Claude Code gate.
+
+The maintainer did not grade. Each wave therefore has two model graders,
+each from a harness other than the one under test. Codex grades both waves.
+Antigravity grades the Claude Code wave, and Claude Code grades the
+Antigravity wave. The study record's `graders` entry holds this assignment,
+how new graders calibrate on the pilot, and how disagreements settle. It was
+recorded before any grader 1 score existed.
