@@ -119,7 +119,7 @@ A third check with synthetic facts in the prompt returned the correct verdict. T
 
 The general skill guide lists workspace `.agents/skills/` folders and global `~/.gemini/config/skills/` folders. The web CLI guide also names a CLI-specific global directory. The observed native install used the shared folder instead. Let the installer choose its path and verify the result. A running desktop app may still show its previous skill list.
 
-Published guidance names several skill folders, and they are not read by the same surfaces. Treat this as a map to check against your own install rather than a settled contract. The plugin folder is the one this preview uses. CLI 1.5.24 print mode also read the workspace row, as the next section records. The other rows are unchecked:
+Published guidance names several skill folders, and the app, IDE and CLI do not all read the same ones. Treat this as a map to check against your own install rather than a settled contract. The plugin folder is the one this preview uses. CLI 1.5.24 print mode also read the workspace row, as the next section records. The other rows are unchecked:
 
 | Folder | Reported readers |
 | --- | --- |
@@ -160,8 +160,11 @@ The following was observed:
   sessions took a tool step.
 
 The CLI guide says global rules and global skills still apply, so a
-one-skill workspace is not a fully isolated session. Record both with each
-run. These facts cover one CLI version in print mode. They do not show
+one-skill workspace is not a fully isolated session. Installed plugins in
+`~/.gemini/config/plugins/` are global state too. Record all three with each
+run. The study runs recorded rules and skills but not the plugin folder,
+which held installed skill packs; no session expanded a plugin skill, and
+stream-json does not show whether their descriptions reached the model. These facts cover one CLI version in print mode. They do not show
 automatic skill selection, loading in the app or IDE, or answer quality.
 
 Keep repository rules in the existing `AGENTS.md` files and `.agents/rules/*.md`. The installed CLI guide says it reads `AGENTS.md` and `GEMINI.md` from the working directory up to the repository root, as well as modular markdown rules under `.agents/rules/`. Verify that loading in a fresh task before relying on it. Avoid a second copy that could drift.
