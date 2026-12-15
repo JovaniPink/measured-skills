@@ -119,7 +119,7 @@ A third check with synthetic facts in the prompt returned the correct verdict. T
 
 The general skill guide lists workspace `.agents/skills/` folders and global `~/.gemini/config/skills/` folders. The web CLI guide also names a CLI-specific global directory. The observed native install used the shared folder instead. Let the installer choose its path and verify the result. A running desktop app may still show its previous skill list.
 
-Published guidance names several skill folders, and they are not read by the same surfaces. Treat this as a map to check against your own install rather than a settled contract. The plugin folder is the one this preview uses and the only row checked here:
+Published guidance names several skill folders, and they are not read by the same surfaces. Treat this as a map to check against your own install rather than a settled contract. The plugin folder is the one this preview uses. CLI 1.5.24 print mode also read the workspace row, as the next section records. The other rows are unchecked:
 
 | Folder | Reported readers |
 | --- | --- |
@@ -131,8 +131,41 @@ Published guidance names several skill folders, and they are not read by the sam
 
 The September 30 combined plugin guide gives `~/.gemini/config/plugins/` for manual global installation and `~/.gemini/antigravity-cli/plugins/` in its CLI filesystem section. The disposable 1.2.9 native package check used the shared configuration path. Record your installer's actual path, enabled state, and file hashes; the two documented locations are not evidence that a second copy should be created. The November 5, 2026 plugin guide lists only `~/.gemini/config/plugins/` for the App, CLI, and IDE, and a workspace folder for the App and IDE only.
 
+## Workspace skills in print mode, CLI 1.5.24
+
+On December 15, 2026, [Visual Study 2](../../evals/visual-review-v1/README.md)
+ran 21 print-mode sessions on CLI 1.5.24 on macOS. Each session started in
+its own workspace, which held one skill in `.agents/skills/<name>/` or none.
+The following was observed:
+
+- A prompt that began with `/<skill-name>` expanded that workspace skill.
+  Print mode expands slash commands unless `--disable-slash-commands` is set.
+- With `--output-format stream-json`, the first event, `init`, lists each
+  expansion in `expanded_commands`, for example
+  `{"name": "explain-codebase", "type": "skill"}`. A prompt with no leading
+  command listed none. The skill's text never appears in the stream, so use
+  this field, not the answer, as the load evidence.
+- `--mode plan` was listed as `{"name": "plan", "type": "system"}`, but only
+  for a prompt with no other leading slash command. A prompt that began with
+  a skill command showed no plan expansion. In a comparison, plan mode would
+  treat a no-skill arm differently from the skill arms. The study discarded
+  that pilot and ran without `--mode`.
+- `--settings` took a JSON object for one session. With
+  `{"toolPermission": "request-review"}`, `init.permission_mode` read
+  `request-review` although the saved preset differed. The saved settings
+  files were unchanged afterward.
+- `init` also lists the working folder, the model and the tools offered.
+  Every session offered file-writing and command tools, even with
+  `--sandbox`. When the prompt carried everything needed, none of the 21
+  sessions took a tool step.
+
+The CLI guide says global rules and global skills still apply, so a
+one-skill workspace is not a fully isolated session. Record both with each
+run. These facts cover one CLI version in print mode. They do not show
+automatic skill selection, loading in the app or IDE, or answer quality.
+
 Keep repository rules in the existing `AGENTS.md` files and `.agents/rules/*.md`. The installed CLI guide says it reads `AGENTS.md` and `GEMINI.md` from the working directory up to the repository root, as well as modular markdown rules under `.agents/rules/`. Verify that loading in a fresh task before relying on it. Avoid a second copy that could drift.
 
 Use the app or IDE's own rules page for a reviewed personal preference. Confirm that it loaded. Do not infer CLI rule loading from an IDE result.
 
-Sources: [Antigravity skills](https://antigravity.google/docs/skills/), [plugins by surface](https://www.antigravity.google/docs/plugins?tab=cli), [IDE rules](https://antigravity.google/docs/ide/rules/). The folder table also draws on a community survey of skill locations, [Where does Antigravity look for Agent Skills?](https://atamel.dev/posts/2026/07-01_where_agy_agent_skills/), read 2026-09-10. That is not a vendor source; only the plugin row was checked here.
+Sources: [Antigravity skills](https://antigravity.google/docs/skills/), [plugins by surface](https://www.antigravity.google/docs/plugins?tab=cli), [IDE rules](https://antigravity.google/docs/ide/rules/). The folder table also draws on a community survey of skill locations, [Where does Antigravity look for Agent Skills?](https://atamel.dev/posts/2026/07-01_where_agy_agent_skills/), read 2026-09-10. That is not a vendor source; only the plugin and workspace rows were checked here.
