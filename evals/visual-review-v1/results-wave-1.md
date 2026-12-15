@@ -7,10 +7,11 @@ folder ([rubric](rubric.md) section 11).
 
 ## Outcome
 
-On Claude Code, the gate does not pass under the settlement rule as run.
-The draft did not have fewer critical errors than the better of the other two
-arms: both had 2. Under the settlement rule as registered, it would pass.
-See [Settlement rule: registered and as run](#settlement-rule-registered-and-as-run).
+On Claude Code, the gate does not pass. The draft did not have fewer
+critical errors than the better of the other two arms: both had 2. This uses
+the settlement rule as run, which the maintainer ruled governs. Under the
+registered wording it would have passed; see
+[Settlement rule: registered and as run](#settlement-rule-registered-and-as-run).
 
 Two probe findings stand on their own, whatever the gate says. The draft
 made one false runtime claim on AC-07 and left one omission on AC-12. Both
@@ -23,8 +24,8 @@ gate.
 shared guide only and `visualize-code-change` stays in the incubator. That
 ruling came before an outside review found the settlement-rule difference
 below. The ruling does not depend on it: the AC-07 critical error blocks
-promotion under either reading (section 7). Which reading governs the
-recorded gate result is open for the maintainer.
+promotion under either reading (section 7). On the same day the maintainer
+ruled that the settlement rule as run governs the recorded result.
 
 ## Settlement rule: registered and as run
 
@@ -51,6 +52,11 @@ make the same kind of claim as the other arms' sentences; the registered
 reading scores them differently only because grader 1 did not cite them in
 its first pass. The Antigravity wave and the probe findings are the same
 under both readings.
+
+**Ruling on the rule.** The maintainer ruled that the rule as run governs:
+it scores the same claim the same way in every arm and matches how the AC-08
+pilot was settled. The registered text was not updated before settlement,
+and this file keeps both readings so that gap stays visible.
 
 ## What ran
 

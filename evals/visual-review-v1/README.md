@@ -162,4 +162,4 @@ probe findings on the draft must be addressed before any promotion. On
 December 15, 2026, the maintainer ruled that 0.20 ships the shared guide only.
 An outside review then found that the settlement rule as run was broader than
 the registered wording; under the registered wording the gate would pass. The
-results show both.
+maintainer ruled that the rule as run governs, and the results show both.
