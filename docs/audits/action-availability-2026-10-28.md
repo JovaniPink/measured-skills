@@ -23,7 +23,7 @@ Inspected October 28, 2026:
 
 - [Agent Skills specification](https://agentskills.io/specification): metadata describes a skill and its intended use; format compliance does not establish successful task behavior. No upstream definition of this repository's maturity states is asserted.
 - [Claude Code skills](https://code.claude.com/docs/en/skills): selection and user-only invocation controls are client-specific. Published capabilities are not observations of installed 0.19 sources. No client or model was launched.
-- [Progressive disclosure](https://www.nngroup.com/articles/progressive-disclosure/): keep primary choices accessible and defer specialist detail. Application here is an original design judgment, not measured usability improvement.
+- Progressive disclosure (project interface rule): keep primary choices accessible and defer specialist detail. Application here is an original design judgment, not measured usability improvement.
 
 No upstream material defines our promotion thresholds. These are repository policy clarifications, not research-proven performance levels. No source pins were repinned and no external implementation was imported.
 

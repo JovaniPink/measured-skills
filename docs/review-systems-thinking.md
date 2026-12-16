@@ -32,9 +32,9 @@ open changes as well as completed changes, or the worst delays can disappear
 from the report. Compare comparable task types and account for incidents, staffing,
 batch size, and changing requirements.
 
-Recent research motivates examining the entire production process; it does not
-establish that every team has the same constraint. The [dated evidence note](research/review-and-feedback-evidence-2026-11-18.md)
-records the current study version, its limits, and the claims we can support.
+Examining the entire delivery process helps locate real bottlenecks, without
+assuming that every team has the same constraint. The [dated design basis note](research/review-and-feedback-evidence-2026-11-18.md)
+records the technical checks, decision boundaries, and claims we can support.
 
 ## Keep two kinds of feedback visible
 
@@ -67,10 +67,10 @@ Evaluate the effect at the receiving step as well as the step being changed.
 
 Google's [review guidance](https://google.github.io/eng-practices/review/reviewer/looking-for.html)
 asks reviewers to assess design, surrounding context, complexity, and useful tests.
-[Bacchelli and Bird's study](https://www.microsoft.com/en-us/research/publication/expectations-outcomes-and-challenges-of-modern-code-review/)
-also describes knowledge transfer and change understanding as review outcomes.
-These sources support reviewing more than isolated lines; they do not prove the
-effectiveness of this catalog.
+Code review also serves as a practical channel for knowledge transfer and shared
+system understanding across the team. External engineering guidance supports
+reviewing more than isolated lines; it does not prove the effectiveness of this
+catalog.
 
 For a material change, the author and maintaining owner should be able to answer:
 
@@ -85,6 +85,11 @@ a bounded explanation tied to code and contracts; inspect that explanation again
 the source. A fluent account is not evidence that the author or reviewer understands
 the decision. An owner can demonstrate understanding by explaining a tradeoff or
 predicting an important failure path, without being required to handwrite every line.
+
+Watch for comprehension debt when automated drafting speeds up delivery. If
+changes merge faster than the maintaining team can explain their contracts,
+invariants, and recovery paths, operational risk accumulates even while automated
+checks stay green.
 
 Keep the packet proportional to the change. A spelling fix does not need an
 architecture study. A short retry change may need a storage contract, concurrency

@@ -28,8 +28,8 @@ and historical evidence remain. Prepared entries are not native-model observatio
 The [systems guide](../review-systems-thinking.md) explains where review fits in
 delivery and how to measure its constraints. The [feedback guide](../prompt-feedback-loops.md)
 provides a diagnostic example, version contract, evaluation funnel, calibration
-and sampling decisions, and a corrected CI design. The [research note](../research/review-and-feedback-evidence-2026-11-18.md)
-records source dates and limitations, including the newer working-paper revision.
+and sampling decisions, and a corrected CI design. The [design basis note](../research/review-and-feedback-evidence-2026-11-18.md)
+records technical verification dates, platform corrections, and decision limits.
 Entry-point docs and the PR template link this practice to ordinary review work.
 
 ## Evidence and implementation decisions
@@ -76,9 +76,9 @@ check does not verify GitHub destinations.
 An earlier integration validator rejected stale description lengths and
 discovery-size estimates after the evaluation skill description changed. The
 retained candidate includes the recalculated pack and affected recipe totals.
-No limit or validation rule changed. The research note retains the reviewed
-working-paper revision, states the uncertain resolved-issue estimate, and treats
-unavailable Hacker News comments only as a discovery lead.
+No limit or validation rule changed. The design basis note preserves the
+decision limits and platform verification details without treating external
+commentary as product evidence.
 
 ## Consolidation on November 18
 

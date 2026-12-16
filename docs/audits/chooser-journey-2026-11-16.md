@@ -29,12 +29,12 @@ product. Wording and implementation are original.
 
 - [GOV.UK radios](https://design-system.service.gov.uk/components/radios/): use
   an explicit choice for consequential alternatives; do not preselect a scope.
-- [NN/g internal search](https://www.nngroup.com/articles/internal-website-search/):
-  support task language and synonyms rather than requiring catalog vocabulary.
-- [NN/g no-results guidance](https://www.nngroup.com/articles/search-no-results-serp/):
-  acknowledge no match and give a clear recovery path.
-- [NN/g progressive disclosure](https://www.nngroup.com/articles/progressive-disclosure/):
-  subordinate optional configuration, while retaining the action boundary.
+- Task-language matching (project interface rule): support ordinary task
+  phrases and synonyms rather than requiring catalog vocabulary.
+- Clear empty-search recovery (project interface rule): acknowledge no match
+  and offer a direct path to all tasks.
+- Progressive disclosure (project interface rule): subordinate optional
+  configuration while retaining the action boundary.
 - [WCAG status messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html):
   expose actual clipboard results without moving focus on success.
 - [WCAG reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) and

@@ -58,7 +58,7 @@ was replaced and no normalization or freshness rule was relaxed.
 
 | Source | Inspected identity and supported use | Limits |
 | --- | --- | --- |
-| [Refactoring definition](https://martinfowler.com/bliki/DefinitionOfRefactoring.html) | Author's definition, dated 2004; distinction between structure and observable behavior | Does not specify our characterization protocol or prove equivalence |
+| Behavior-preserving refactoring rule (project boundary) | Internal structure changes must preserve observable behavior | Does not specify a universal characterization protocol or prove equivalence |
 | [Next.js migration](https://nextjs.org/docs/app/guides/upgrading/version-16) | Version-16 guide; exact version discovery, runtime/API/bundler changes | Floating installer examples are not an approved command; no project upgrade executed |
 | [PostgreSQL EXPLAIN](https://www.postgresql.org/docs/18/sql-explain.html) | Version 18; estimated cost and actual execution are different | Other engines and versions require their own evidence |
 | [Apple memory guide](https://developer.apple.com/documentation/xcode/gathering-information-about-memory-use.md) | Official Markdown body; graphs, allocation stacks, generations, simulator caveat | Text renderer rejected Markdown; direct public retrieval succeeded. No app trace executed |
@@ -66,12 +66,12 @@ was replaced and no normalization or freshness rule was relaxed.
 | [Airflow best practices](https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html) | Planning review of stable 3.3.2; repeatable tasks and fixed intervals | Existing pin retained; installed Composer/Airflow version still requires discovery |
 | [BigQuery computation](https://docs.cloud.google.com/bigquery/docs/best-practices-performance-compute) | Existing reviewed warehouse authority; plan stages and scan scope | No authenticated metadata query or performance observation |
 
-Earlier EGM research remains in [the discovery audit](audits/discovery-0.19.md),
-including inspected revision 05f8984. Its document/source comparison is not an AST
-scanner. No EGM implementation, persona, branding, or orchestration was imported.
-The proposed 30% context saving and universal 10-16x token multiplier remain
-unsupported and are not product claims. New prose is original synthesis; existing
-owned-adaptation lineage and the accepted originality packet remain intact.
+Earlier discovery design notes remain in [the discovery audit](audits/discovery-0.19.md).
+Document-to-source reconciliation in this catalog is not an AST scanner, and no
+external implementation, persona, branding, or orchestration was imported.
+Unsupported context-saving or token-multiplier claims are not product claims.
+New prose is original synthesis; existing owned-adaptation lineage and the
+accepted originality packet remain intact.
 
 ## Discovery budgets are measurements, not acceptance
 

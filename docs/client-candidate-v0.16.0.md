@@ -32,9 +32,12 @@ The Antigravity CLI expansion is installed and enabled across all 65 eligible im
 
 Every record in every matrix was captured at the first turn of a fresh session. The restored matrices say so explicitly; the nine older ones were taken the same way but predate the field.
 
-That is the condition under which instruction adherence is strongest. Published benchmarks find it falls as a conversation grows: Li and others report significant instruction drift within eight rounds ([arXiv:2402.10962](https://arxiv.org/abs/2402.10962), COLM 2024), and MMMT-IF measures instruction following dropping from 0.81 at turn 1 to 0.64 at turn 20 across three frontier models ([arXiv:2409.18216](https://arxiv.org/abs/2409.18216)).
+That is the condition under which instruction adherence is strongest. In
+longer multi-turn sessions, instruction adherence tends to degrade as context
+grows and earlier rules move further from the latest turn.
 
-Neither studies Agent Skills on any client this catalog targets. Applying them here is an extrapolation and is labeled as one.
+Because existing matrices only observed first-turn fresh sessions, applying
+them to continued sessions would be an unsupported extrapolation.
 
 **HOLD-TURN-DEPTH.** No skill in this catalog may be described as governing a working session. Current records support a narrower claim: that a skill routes correctly and returns its output contract at the start of a fresh session.
 

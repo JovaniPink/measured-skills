@@ -47,14 +47,11 @@ A developer can preserve a stable developer message and still vary the order of
 documents inside a new user input. Measure source accuracy for the first question
 and inspect the request history and usage data for the second. [Claude prompting](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), [OpenAI API guide](https://developers.openai.com/api/docs/guides/latest-model).
 
-Two independent studies inform how to design those checks. In multi-document
-question answering and key-value retrieval, Liu et al. found that moving decisive
-evidence could change performance. Sclar et al. found that equivalent few-shot
-formats produced different scores on the open models they tested, with weak
-agreement across models on which formats worked best. Neither study tested the
-current clients in this proposal. Their contribution here is experimental: hold
-the answer fixed, move the evidence or vary one delimiter, and see whether the
-answer survives. [Liu et al., TACL 2024](https://aclanthology.org/2024.tacl-1.9/), [Sclar et al., ICLR 2024](https://proceedings.iclr.cc/paper_files/paper/2024/hash/6c0e99d736da621403018ca7b32b1a4d-Abstract-Conference.html).
+Design these checks as direct perturbation tests rather than relying on general
+assumptions about prompt layout. Moving decisive evidence inside a long input or
+changing equivalent formatting delimiters can shift model accuracy unpredictably
+across different clients. Hold the expected answer fixed, move the decisive
+evidence or vary one delimiter, and see whether the answer survives.
 
 ## Proposed skill and existing routes
 

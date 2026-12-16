@@ -69,6 +69,12 @@ Choose **Explain this PR and check its scope** if you first need an inventory an
 an assessment against the approved work. That mode is described in
 [the getting-started guide](start.md#explain-a-pr-before-judging-its-scope).
 
+**Optional diff-first cold read:** For high-risk or unfamiliar changes, ask an
+independent reviewer to reconstruct the actual behavior from the diff and
+surrounding code before reading the pull request description. Compare that
+reconstruction against the stated intent afterward so silent scope drift or
+unexplained side effects surface before framing bias sets in.
+
 ## Address review feedback
 
 Choose **Address review feedback** when you are the author or maintainer deciding

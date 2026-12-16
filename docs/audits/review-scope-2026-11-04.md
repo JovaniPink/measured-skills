@@ -24,17 +24,17 @@ comments, approvals or publication. One pass consumes the existing review budget
 it does not reset earlier rounds. Existing invocation classifications and client
 exclusions remain intact. Selection, loading and useful output remain separate.
 
-## Source disposition
+## Design basis and limits
 
-Sources inspected during the November 4 research; the implementation is original
-workflow text. No external skill implementation or article prose is imported.
+The November 4 implementation is original workflow text authored for Measured
+Skills. No external skill implementation or third-party prose is imported.
 
-| Source | Adopted or adapted | Limit |
+| Basis | Adopted design rule | Limit |
 | --- | --- | --- |
-| [Lightman Miao, Don't review agent code. Interrogate it.](https://dev.to/lightman_miao_fcd6ce02a1c/dont-review-agent-code-interrogate-it-25pd), October 25, 2026 | Facts before judgment; require an explanation for material added mechanisms | Author anecdote, not a controlled dataset. The reported 30 PRs do not establish effectiveness or support skipping required human review. Missing rationale does not authorize deletion. |
+| Measured Skills facts-first review principle | Inventory actual behavior changes before judgment and require a clear explanation for material added mechanisms | Design principle to test, not proof of effectiveness; missing rationale does not authorize automatic deletion or skipping human review. |
 | [Google, What to look for in a code review](https://google.github.io/eng-practices/review/reviewer/looking-for.html) | Review design, functionality and unnecessary complexity in context | General engineering guidance, not acceptance evidence for this mode. A summary does not replace required inspection. |
 | [Google, The standard of code review](https://google.github.io/eng-practices/review/reviewer/standard.html) | Prefer technical evidence to preference; avoid perfection as a gate | Does not authorize merging or change repository approval rules. |
-| [Martin Fowler, Yagni](https://martinfowler.com/bliki/Yagni.html), May 26, 2015 | Distinguish speculative features from useful enabling work | Does not prove that every abstraction or future-facing change is unnecessary. |
+| Measured Skills scope-discipline principle | Distinguish speculative additions from useful enabling work required by the stated task | Does not prove that every abstraction or future-facing change is unnecessary. |
 
 ## Implementation and evidence boundaries
 
