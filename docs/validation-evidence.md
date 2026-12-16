@@ -11,7 +11,17 @@ See the [preserved 0.18.0 candidate checks](client-candidate-v0.18.0.md). Older 
 
 Start with the [September 8 Claude account repair](claude-account-repair-2026-09-08.md) for the historical 0.11 account and CLI checks. The [client support checklist](client-support.md) tracks checks still open. Earlier sections retain their named versions, dates, and failures. They do not prove that a current install works.
 
-Current test suite: 468 regression tests.
+Current test suite: 472 regression tests.
+
+## December 16 documentation originality checks
+
+Four tests in [tests/test_docs_originality.py](../tests/test_docs_originality.py)
+guard project markdown under `README.md`, `CONTRIBUTING.md`, `docs/`, `evals/`,
+and `incubator/` against third-party personal or consulting blogs, online
+discussion forums, academic paper portals, and third-party author attribution
+phrases, and confirm that [docs/editorial-style.md](editorial-style.md) keeps
+the original-authorship rule. They check repository documentation only and make
+no skill, plugin, ZIP, or discovery change.
 
 ## December 15 visual study registration checks
 

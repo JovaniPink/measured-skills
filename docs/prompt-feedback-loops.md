@@ -15,8 +15,8 @@ budget, and authorization; this guide grants none.
 
 Use the [code review workflow](code-review-workflow.md) for the review request,
 [systems thinking guide](review-systems-thinking.md) for dependencies and outcomes,
-and [research evidence note](research/review-and-feedback-evidence-2026-11-18.md)
-for the source claims behind this direction.
+and [design basis note](research/review-and-feedback-evidence-2026-11-18.md)
+for the platform checks and decision limits behind this direction.
 
 ## Separate the two loops
 
@@ -84,13 +84,11 @@ receives and which author rationale is withheld. Give it the requirement, exact
 candidate, relevant system evidence, and constraints. Isolation must not remove
 the facts needed for a sound review.
 
-Self-critique has conditional results. [Huang and colleagues](https://proceedings.iclr.cc/paper_files/paper/2024/hash/8b4add8b0aa8749d80a34ca5d941c355-Abstract-Conference.html)
-found limitations in reasoning correction without external feedback;
-[Self-Refine](https://proceedings.neurips.cc/paper_files/paper/2023/hash/91edff07232fb1b55a505a9e9f6c0ff3-Abstract-Conference.html)
-reported gains from separate feedback and refinement steps using the same model.
-Neither supports a universal guarantee. [Research on multi-agent judges](https://aclanthology.org/2025.findings-emnlp.941/)
-also found bias amplification in the debate configurations studied. A fresh call
-or another model does not establish independent errors.
+Self-critique has conditional results. Without external verification, a model
+can miss its own reasoning flaws even when an extra feedback pass improves some
+drafts. Multi-agent debate can also amplify shared biases rather than cancel
+them out. A fresh call or another model does not establish independent errors;
+test the actual loop against observable checks.
 
 Set task-specific ceilings for attempts, elapsed time, usage, and effects,
 including nested workers. Stop when a failure repeats without new evidence or
@@ -157,10 +155,9 @@ record disagreement, and adjudicate ambiguous requirements. Report false accepts
 and false rejects by material criterion, alongside agreement and sample sizes.
 
 Judge staleness and rubric drift are different problems. A stale judge misses a
-changed task population or requirement. A changed rubric may alter preferences
-even when an old benchmark still passes. [Ding and colleagues' RIPD study](https://proceedings.colm.cc/paper_files/paper/2026/hash/9ad307ab459fb93163248a0a56959307-Abstract-Conference.html)
-demonstrates this second risk, including adversarial rubric changes. It does not
-show that every ordinary revision drifts.
+changed task population or requirement. A changed rubric may alter grading
+preferences even when an old benchmark still passes, including under small
+wording edits. Do not assume an uncalibrated rubric revision holds steady.
 
 Score baseline and candidate with the same qualified evaluator. When the evaluator
 changes, re-score both or document a comparison that separates evaluator effects
@@ -182,18 +179,17 @@ anchor judgments. Never soften a criterion solely to clear the candidate's gate.
 
 For pairwise grading, hide treatment labels and swap response order. Record
 consistent wins, losses, explicit ties, and order-inconsistent decisions
-separately. [The MT-Bench study](https://arxiv.org/html/2306.05685v4) used a
-conservative rule that counted inconsistent decisions as ties. If using that
-aggregation, retain the inconsistency rate and a review threshold: it does not
-prove equal quality or remove every bias.
+separately. A conservative rule counts order-inconsistent decisions as ties. If
+using that aggregation, retain the inconsistency rate and a review threshold:
+tie-folding does not prove equal quality or remove every bias.
 
 Define the acceptable regression before viewing candidate results. A
 non-inferiority decision asks whether deterioration larger than a justified
 margin can be ruled out. Use paired comparisons when the same tasks are evaluated
 and account for related cases and repeated trials. Repeating one case does not
 create independent task coverage. Include uncertainty from the judge and its
-calibration, not only variation across test cases; [Lee and colleagues](https://proceedings.mlr.press/v306/lee26bl.html)
-explain why naive judge scores can be biased.
+calibration, not only variation across test cases, because uncalibrated judge
+scores can systematically skew estimates.
 
 Choose sample sizes, slice allocation, confidence methods, and margins for the
 decision's risk and required precision. A two-percent margin, a particular kappa
@@ -209,10 +205,10 @@ decline. Review both the local change and cumulative movement under a stated pol
 
 Use already authorized evidence. Retrying, editing, rephrasing, or abandoning a
 task can suggest trouble, but can also reflect exploration, changed intent, or an
-interruption. [Research on implicit feedback](https://proceedings.mlr.press/v306/wang26jq.html)
-identifies selection bias and missing definitive negative examples. Claims that
-nearly every user avoids ratings or that implicit events provide a fixed multiple
-of useful signal need population-specific evidence.
+interruption. Implicit interaction signals suffer from selection bias and lack
+definitive negative examples. Claims that nearly every user avoids ratings or
+that implicit events provide a fixed multiple of useful signal need
+population-specific evidence.
 
 Combine targeted failure samples with a representative comparison sample. Minimize
 and redact data before triage; consent, access, and retention rules apply to both
@@ -263,6 +259,25 @@ Keep untrusted fork code away from provider credentials. Use a separately truste
 authorized evaluation environment for paid runs; do not obtain secrets by running
 fork code in a privileged workflow. Structural CI, qualified behavioral evidence,
 and release authority remain distinct.
+
+## Add backpressure, subtraction, and cold reads across loops
+
+When a team runs more than one recurring agent loop on the same repository,
+single-task retry limits are not enough. Check four system-level controls
+before increasing automation volume:
+
+| Control | Failure it prevents | Concrete check |
+| --- | --- | --- |
+| Queue backpressure | Unreviewed pull requests piling up into stale diffs and rebase churn | Cap open pull requests per loop at an explicit limit and pause generation when the queue hits that cap |
+| Single-writer ownership (DAG) | Two loops editing the same file or reversing each other's changes | Assign one writer loop per generated asset or lane, and pause on a merge-conflict threshold |
+| Separate instruction editing and subtraction | A worker loop softening its own rules, or obsolete hooks and prompts accumulating after model upgrades | Keep instruction changes in a separate reviewed loop, and delete stale rules when newer models no longer need them |
+| Diff-first cold read | A reviewer inheriting the author's framing and missing behavior that diverges from the pull request summary | Have an independent reviewer read the diff and codebase before reading the pull request description, then flag mismatches |
+
+Do not confuse high merge volume with proof of safety. Fast rollback reduces
+recovery time, but it does not replace evidence that a change met its contract
+or avoided silent regressions. See the
+[December 2026 prompting and loop notes](research/prompting-and-loops-2026-12-16.md)
+for the accompanying vendor observations and repository boundary.
 
 ## Copy a focused review request
 

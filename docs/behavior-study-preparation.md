@@ -5,33 +5,30 @@ This change prepares an evaluation, not a measured benefit claim. Use the
 client prerequisites, grading, and authority. The existing
 [full qualification campaign](qualification-campaign.md) remains broader.
 
-## Research and applicability
+## Measurement design and boundaries
 
-The current [SkillsBench revision](https://arxiv.org/abs/2602.12670v4), revised
-2026-06-14, describes 87 tasks and an average 16.6-percentage-point skill gain.
-Its task/harness population differs from this catalog. Its paired design supports
-comparing exposure; it does not predict the result here. The older 86-task and
-16.2-point numbers describe an earlier version. Published benchmark tasks and
-third-party skill bundles are not copied into this kit.
+External benchmark scores cannot predict how this catalog behaves on real
+repositories. Published benchmark tasks and third-party skill bundles are not
+copied into this kit. Instead, the study uses paired comparisons on owned
+synthetic fixtures to isolate skill exposure under controlled conditions.
 
 [Anthropic's evaluation guide](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents),
 published 2026-01-09, distinguishes task outcomes from reported outcomes and
 recommends repeated trials and calibrated grading. This kit checks attempted
 actions and synthetic state independently of narrative presentation.
 
-[METR's methodology update](https://metr.org/blog/2026-02-24-uplift-update/),
-published 2026-02-24, explains task selection, missing completion, and timing
-limitations. Preselected cases and separately recorded operator time reduce those
-risks; synthetic fixed tasks still limit transfer to everyday work.
+Task selection bias, missing completions, and unrecorded setup or review time
+can skew perceived gains. Preselected cases and separately recorded operator
+time reduce those risks; synthetic fixed tasks still limit transfer to everyday
+work.
 
-[How AI Impacts Skill Formation](https://arxiv.org/abs/2601.20245v2), revised
-2026-02-01, separates task completion from conceptual understanding, code reading,
-and debugging. Its interaction-pattern analysis does not establish that a
-particular teaching workflow causes better learning. Human learning needs a
-separate consented study, unassisted assessment, and delayed follow-up.
+Task completion also differs from human understanding, code reading, and
+debugging skill. Measuring whether a workflow improves human learning requires
+a separate consented study, unassisted assessment, and delayed follow-up rather
+than relying on interaction logs or completion counts.
 
-Sources retrieved 2026-10-06. Research informs the measurement design; no source
-provides observed evidence for this repository's skill efficacy.
+These principles inform the measurement design; none supplies observed evidence
+for this repository's skill efficacy.
 
 ## Oracle review correction
 

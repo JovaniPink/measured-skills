@@ -1,44 +1,32 @@
-# Evidence for the review and feedback direction
+# Design basis for the review and feedback direction
 
-Observed November 18, 2026. This note distinguishes research findings, discussion,
-and our product decisions. It supports the [systems review guide](../review-systems-thinking.md)
-and [feedback-loop guide](../prompt-feedback-loops.md). Research motivates testing
-these workflows; it does not establish Measured Skills performance.
+Observed November 18, 2026. This note separates external platform documentation,
+engineering hypotheses, and our product decisions. It supports the
+[systems review guide](../review-systems-thinking.md) and
+[feedback-loop guide](../prompt-feedback-loops.md). Design hypotheses motivate
+testing these workflows; they do not establish Measured Skills performance.
 
-## The linked headline has an older study behind it
+## Why review bottlenecks need direct measurement
 
-Chen and Stratton's [current working paper](https://fion.ac/jellyfish.pdf), dated
-November 14, 2026, covers 655 firms and 720,542 workers through August 2026. Its
-12-month agent estimates include 35.7% more pull requests, an imprecisely estimated
-13.7% increase in resolved issues, and 56.1% longer submission-to-merge time. The
-paper's discussion describes the issue estimate as marginally insignificant;
-neither a point estimate nor failure to reject zero establishes the true effect.
-The review interval is elapsed time, not reviewer labor. Adoption comparisons depend on
-counterfactual-trend assumptions; the sample comprises consenting Jellyfish
-clients. Review activity is not a direct shipped-defect measure. This revision
-does not support a categorical claim of no increase in completed work.
+Higher pull-request volume from coding assistants does not automatically mean
+faster delivery or fewer defects. When changes arrive faster than reviewers can
+inspect them, submission-to-merge latency grows and review queues can stall even
+while code generation speeds up. Elapsed submission-to-merge time also differs
+from hands-on reviewer labor, and review activity is not a direct measure of
+shipped defects. Teams need their own baseline and population measurements
+before assuming a workflow change improved outcomes.
 
-The [October 13 article](https://complexdiscovery.com/harvard-researchers-find-ai-coding-agents-shifted-the-bottleneck-to-code-review/)
-discusses an earlier revision. The PDF URL is mutable; recheck its date before
-reusing numerical claims. Do not combine estimates from different revisions.
+## Engineering principles and bounded limits
 
-The supplied [Hacker News discussion](https://news.ycombinator.com/item?id=50538303)
-is retained as a discovery lead. Its comments could not be retrieved in the
-November 18 verification pass, so this note attributes no argument or consensus
-to them. Discussion alone would not establish a representative survey, causal
-estimate, or evidence of this product's benefits.
-
-## Primary evidence and bounded conclusions
-
-| Question | Primary source and date | What it supports and what remains limited |
+| Question | Basis for the Measured Skills design | Limit to keep visible |
 | --- | --- | --- |
-| Does review include understanding? | [Bacchelli and Bird, ICSE 2013](https://www.microsoft.com/en-us/research/publication/expectations-outcomes-and-challenges-of-modern-code-review/) | Their Microsoft study describes understanding and knowledge-sharing benefits. It is not an AI-tool trial. |
-| What should a review examine? | [Google review guidance](https://google.github.io/eng-practices/review/reviewer/looking-for.html), read November 18 | Design, context, complexity, and test usefulness. Organizational guidance is not a measured effect for this catalog. |
-| Does self-critique always fail? | [Huang et al., ICLR 2024](https://proceedings.iclr.cc/paper_files/paper/2024/hash/8b4add8b0aa8749d80a34ca5d941c355-Abstract-Conference.html); [Madaan et al., NeurIPS 2023](https://proceedings.neurips.cc/paper_files/paper/2023/hash/91edff07232fb1b55a505a9e9f6c0ff3-Abstract-Conference.html) | Intrinsic reasoning correction can degrade results; iterative self-feedback also helped on evaluated tasks. Test the actual loop instead of asserting universal failure or success. |
-| Can a judge favor presentation? | [Zheng et al., MT-Bench paper, December 2023 revision](https://arxiv.org/html/2306.05685v4) | Reports position and verbosity biases and a conservative swapped-order method. Order swapping does not remove all judge error. |
-| Is rubric-induced preference drift established terminology? | [Ding et al., COLM 2026 pre-proceedings](https://proceedings.colm.cc/paper_files/paper/2026/hash/9ad307ab459fb93163248a0a56959307-Abstract-Conference.html) | Demonstrates benchmark-compliant preference shifts, including adversarial rubric edits. It does not show that every ordinary rubric revision drifts. |
-| Are implicit signals ground truth? | [Wang et al., ICML 2026](https://proceedings.mlr.press/v306/wang26jq.html) | Studies selection bias and absent definitive negative labels in implicit feedback. More events do not automatically mean more reliable labels. |
-| Do judge scores need uncertainty? | [Lee et al., ICML 2026](https://proceedings.mlr.press/v306/lee26bl.html) | Addresses bias and uncertainty from imperfect judges and calibration data. No universal sample size follows from that result. |
+| Does review include understanding? | Code review checks both correctness and shared team understanding of contracts, tradeoffs, and recovery paths. | Treating understanding as a goal does not prove that a given prompt or skill preserves it. |
+| What should a review examine? | [Google review guidance](https://google.github.io/eng-practices/review/reviewer/looking-for.html), read November 18: design, context, complexity, and test usefulness. | Organizational guidance is not a measured effect for this catalog. |
+| Does self-critique always help or fail? | Unverified self-critique can miss reasoning flaws, while separate feedback passes can improve drafts on some tasks. | Test the actual loop against observable checks instead of assuming universal failure or success. |
+| Can a model judge favor presentation? | Pairwise judges can show position and verbosity biases; hiding labels and swapping response order surfaces order inconsistency. | Order swapping and tie-folding do not remove every judge error. |
+| Can rubric edits skew scores? | Editing grading criteria can shift judge preferences even when an older benchmark still passes. | Calibrate rubric changes separately against human anchors rather than assuming stability. |
+| Are implicit signals ground truth? | Retries, edits, and abandonment carry selection bias and lack definitive negative labels. | More interaction events do not automatically mean more reliable labels. |
+| Do judge scores need uncertainty? | Imperfect judges and small calibration sets add bias and variance on top of task-level variation. | No universal sample size or margin follows from general rules alone. |
 
 ## Product decisions
 
@@ -50,21 +38,20 @@ confirmed outcomes. These artifacts are inspectable before a user copies them.
 We add two distinct learning paths: bounded recovery within a task, and reviewed
 changes to instructions and evaluations across versions. We retain human judgment
 over requirements, important design tradeoffs, and the evaluator itself. These
-are design decisions to test, not causal findings attributed to the papers above.
+are design decisions to test, not proven causal outcomes.
 
-The supplied numerical suggestions for retry counts, feedback density, dataset
-shares, sample sizes, agreement scores, non-inferiority margins, and canary limits
-are not adopted as universal defaults. A policy needs its task, denominator,
-risk tolerance, evidence, and owner. We found no primary basis for applying the
-quoted rating or signal-density percentages to this product.
+Unverified numerical defaults for retry counts, feedback density, dataset
+shares, sample sizes, agreement scores, non-inferiority margins, and canary
+limits are not adopted as universal rules. A policy needs its task, denominator,
+risk tolerance, evidence, and owner.
 
 Marketing may describe the workflow and the evidence it asks users to inspect.
 It may not claim that Measured Skills removes a bottleneck, reduces review time,
-prevents loss of expertise, or has a research-proven return. Those require
+prevents loss of expertise, or has a proven return. Those require
 product-specific observations with a baseline and stated limits. The website's
 categorical interactions cannot measure engineering outcomes or prompt quality.
 
-## Technical corrections to the proposed examples
+## Technical corrections to proposed CI and model examples
 
 The [GitHub pull-request API](https://docs.github.com/en/rest/pulls/pulls) exposes
 `changed_files` as a count. Path-based calibration decisions need an actual file
@@ -72,8 +59,8 @@ list or a validated comparison, including a distinct failure state. A skipped
 job is not automatically evidence that calibration was unnecessary.
 
 The [Claude versioning documentation](https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions)
-identifies generation 4.6 dateless IDs as fixed versions. We did not verify the
-proposed dated suffix. Record a provider-documented identifier and the observed
+identifies generation 4.6 dateless IDs as fixed versions. Do not invent an
+unverified dated suffix. Record a provider-documented identifier and the observed
 execution configuration; do not infer stability from naming shape. Fixed weights
 and identical serving behavior are separate claims.
 

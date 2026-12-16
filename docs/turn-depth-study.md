@@ -4,7 +4,7 @@ This is a study protocol, not an executed result. Historical section-retention o
 
 ## Hypothesis and boundaries
 
-Instruction adherence can change in longer sessions. [MMMT-IF](https://arxiv.org/abs/2409.18216) evaluates executable constraints; moving instructions changes their placement as well as retrieval demands. That result does not isolate one cause, or prove that the same effect occurs in installed skills. Self-reported recall does not prove compliance.
+Instruction adherence can change in longer sessions. As a conversation grows, earlier instructions shift further from the latest turn while retrieval demands increase. First-turn observations cannot isolate those causes or prove that the same contract holds in continued sessions. Self-reported recall does not prove compliance.
 
 ## Controlled conditions
 

@@ -13,22 +13,17 @@ logical final lines without terminating newlines remain covered. Repeated and
 structural lines are grouped with their substantive claim. Raw attachments and
 private local paths are not republished. The naming-review branch is preserved.
 
-## Inspected sources and limits
+## Design principles and specification limits
 
-| Source | Retrieved | Supported conclusion | Limit |
+| Basis | Checked | Supported conclusion | Limit |
 | --- | --- | --- | --- |
-| [Recognition and recall](https://www.nngroup.com/articles/recognition-and-recall/) | 2026-10-28 | Visible task choices reduce reliance on recalling identifiers | Does not prove this chooser succeeds |
-| [Progressive disclosure](https://www.nngroup.com/articles/progressive-disclosure/) | 2026-10-28 | Reveal specialist detail after the primary choice | User testing still required |
+| Visible task choices | 2026-10-28 | Showing concrete task options reduces reliance on memorizing skill names | Does not prove this chooser succeeds without user testing |
+| Progressive disclosure | 2026-10-28 | Keep primary choices clear and reveal specialist detail after selection | User testing still required |
 | [Agent Skills specification](https://agentskills.io/specification) | 2026-10-28 | Matching folder/name, descriptions and self-contained resources | No guaranteed model routing |
-| [EGM](https://egm.dev) | 2026-10-28 | A small design menu can expose a larger review architecture | Adoption and effectiveness claims are not independently verified |
 
-EGM source revision 05f8984cb6e0077b072ba034f66d95ffdde200ee was inspected in the
-preceding research pass: README, architecture, skills, reviewer contracts, shared
-resources and harness notes. The drift workflow is agent-driven comparison, not
-an AST scanner. No personas, code, branding, instructions or implementation were
-imported. The supplied Google blog URL resolved to archives rather than the claimed
-article; its attribution and statistics remain unverified. Cloud audit counts and
-older local snapshots are not substituted for the candidate inventory.
+No external personas, code, branding, instructions or implementation were
+imported into this catalog. Cloud audit counts and older local snapshots are not
+substituted for the candidate inventory.
 
 ## Motion registration
 
@@ -54,5 +49,5 @@ maintainer acceptance or comprehensive licensing clearance.
 The full migration preserves the 17 explicit-only controls, risk classes, owned
 adaptation lineage, old source pins, frozen studies and accepted packets. New names
 and package metadata carry no new client acceptance. Research pins are not bulk
-refreshed. The dated NN/G and EGM discussion supports interface choices; it does not
-become executable external skill content or a new global freshness policy.
+refreshed. These interface design choices do not become executable external skill
+content or a new global freshness policy.

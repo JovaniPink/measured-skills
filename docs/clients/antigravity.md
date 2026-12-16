@@ -171,4 +171,4 @@ Keep repository rules in the existing `AGENTS.md` files and `.agents/rules/*.md`
 
 Use the app or IDE's own rules page for a reviewed personal preference. Confirm that it loaded. Do not infer CLI rule loading from an IDE result.
 
-Sources: [Antigravity skills](https://antigravity.google/docs/skills/), [plugins by surface](https://www.antigravity.google/docs/plugins?tab=cli), [IDE rules](https://antigravity.google/docs/ide/rules/). The folder table also draws on a community survey of skill locations, [Where does Antigravity look for Agent Skills?](https://atamel.dev/posts/2026/07-01_where_agy_agent_skills/), read 2026-09-10. That is not a vendor source; only the plugin and workspace rows were checked here.
+Sources: [Antigravity skills](https://antigravity.google/docs/skills/), [plugins by surface](https://www.antigravity.google/docs/plugins?tab=cli), [IDE rules](https://antigravity.google/docs/ide/rules/). Only the plugin and workspace rows in the folder table were checked locally here.

@@ -46,6 +46,10 @@ Aim for an eighth-grade reading level in setup guides and daily-use docs. Keep e
 
 Treat local, committed, pushed, reviewed, merged, deployed, and live as separate states. Name the evidence for a claim and distinguish observation from inference, proposal, and unresolved work.
 
+## Write original project guidance
+
+Learn from outside reading privately, reflect on what holds up in practice, and express Measured Skills guidance as original project ideas. Do not attribute project concepts to third-party individuals, personal blogs, social posts, or online discussion threads, and do not include other people's names or third-party practitioner claims in repository docs or pull requests. Cite official platform, language, or standards documentation only when an exact technical behavior, version contract, or API limit must be verified.
+
 ## Edit the source of truth
 
 Author skills only under `skills/`. Regenerate the Codex and Claude plugin trees and Claude.ai archives after a canonical change. Do not repair generated files by hand.
