@@ -1,6 +1,6 @@
 # 0.19.0 client observations
 
-Use the [November 27 release record](release-status.md#current-checkpoint-on-november-27)
+Use the [November 27 release record](release-status.md#0190-checkpoint-on-november-27)
 for verified CLI packaging and the deferred human study. The earlier candidate
 observations below describe their own revisions.
 
@@ -23,7 +23,7 @@ evaluation or deployment. The human chooser exercise in
 ordinary-task observations remain prospective.
 
 On November 27, the maintainer set the planned stable release scope to copied
-requests and CLI packaging. The [current release record](release-status.md#current-checkpoint-on-november-27)
+requests and CLI packaging. The [current release record](release-status.md#0190-checkpoint-on-november-27)
 tracks the new preflight separately from the observations below.
 
 ## November 16 observations and their limits

@@ -1,7 +1,7 @@
 {
   "$schema": "./roadmap-schema.json",
   "roadmap_version": 1,
-  "updated_on": "2026-12-12",
+  "updated_on": "2026-12-15",
   "tracks": [
     {
       "id": "engineering-lifecycle",
@@ -291,9 +291,9 @@
     },
     {
       "id": "visual-change-review",
-      "target_release": "v0.20",
+      "target_release": "unassigned",
       "plugin": "measured-workflows",
-      "status": "incubating",
+      "status": "deferred",
       "skills": [
         "visualize-code-change"
       ],
@@ -302,7 +302,8 @@
         "rebuild the run inputs and repeat the study after any change to the draft text",
         "recheck the measured-workflows discovery budget with the added skill before registration",
         "review independence, license and primary authorities, then register provenance, taxonomy and tests",
-        "check links, safety, generated files and client behavior on Codex CLI, Claude Code and Antigravity CLI under a separate release decision"
+        "check links, safety, generated files and client behavior on Codex CLI, Claude Code and Antigravity CLI under a separate release decision",
+        "2026-12-15 decision: Study 2 Wave 1 did not pass the gate (evals/visual-review-v1/results-wave-1.md). 0.20 is a docs milestone: the shared guide in docs/visual-explanations.md, with no catalog version bump. Before any new study, fix the draft's false runtime claim on probe AC-07 and its omission on probe AC-12."
       ]
     }
   ]

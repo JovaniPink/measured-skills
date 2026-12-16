@@ -1,6 +1,20 @@
 # Merged work and remaining release gates
 
-## Current checkpoint on November 27
+## 0.20 docs milestone on December 15
+
+0.20 is a docs milestone, not a catalog release. The maintainer ruled on
+December 15 that it ships the [shared visual guide](visual-explanations.md)
+only. The guide is already on `main`. No skill, plugin, ZIP, marketplace or
+discovery byte has changed since `v0.19.0`, so there is no version bump, freeze,
+lifecycle rerun or tag. The released catalog stays 0.19.0.
+
+The draft `visualize-code-change` skill stays in the
+[incubator](../incubator/visual-review/README.md). Visual Study 2 found no
+material benefit over the guide alone; see the
+[Wave 1 results](../evals/visual-review-v1/results-wave-1.md). The human
+chooser study remains deferred and unscored.
+
+## 0.19.0 checkpoint on November 27
 
 The 0.19.0 scope covers copied requests and the install lifecycle of four packs
 on Codex CLI, Claude Code and Antigravity CLI. The maintainer deferred the

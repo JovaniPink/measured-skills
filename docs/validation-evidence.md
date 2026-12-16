@@ -1,6 +1,6 @@
 # Validation Evidence
 
-See the [0.19.0 packaging checks and limits](release-status.md#current-checkpoint-on-november-27). The [client observations](client-candidate-v0.19.0.md) below retain their original scope.
+See the [0.19.0 packaging checks and limits](release-status.md#0190-checkpoint-on-november-27). The [client observations](client-candidate-v0.19.0.md) below retain their original scope.
 
 
 Catalog 0.19.0 contains 91 canonical skills in four packs. The 0.19 discovery
