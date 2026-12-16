@@ -13,7 +13,10 @@ reviewer. Choose **Review a change** to find defects in a specific diff. Choose
 These requests inspect and prepare a result without editing or sending it.
 
 The [review lifecycle guide](code-review-workflow.md) has a ready-to-copy request
-for each role, a 5-dimension coverage table, and a synthetic retry example. For a
+for each role, a 5-dimension coverage table, and a synthetic retry example. For
+changes where a small diagram and equivalent text table make relationships or
+event order clearer, use [the shared visual guide (0.20 docs milestone)](visual-explanations.md)
+and [the C4 route-to-ZIP walkthrough](architecture-model/walkthrough.md). For a
 real revision-bound review from this repository, read the
 [captured review case](review-cases/captured-review-case-2026-11-19.md) and the
 [review casebook](review-cases/README.md). Use only the guidance the task needs;

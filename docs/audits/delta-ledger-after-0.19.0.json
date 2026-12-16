@@ -260,8 +260,8 @@
     },
     "README.md": {
       "before_sha256": "cecd95811b97bf8f5ed06c96fa7ab63c2ffb7e951ae9b617474ffe720f5f2ecb",
-      "after_sha256": "93120fd1a50fbacc70746057303769731ed169c2eabc1b38561d6be998c07c59",
-      "expression_and_license_review": "December 15, 2026. One ledger per release, by maintainer ruling: the ledger script checks a release baseline commit and a closed previous ledger, with new regression tests; contributor, README and provenance text point at both ledgers; suite count updated. Original project code and text. No skill, plugin, ZIP, discovery or maintainer-acceptance change."
+      "after_sha256": "cf4f510f795e3fe1922d8ce02d39eeda250ae3c525bb534d207da86debae727f",
+      "expression_and_license_review": "Align README.md and docs/start.md with 0.20 shared visual guide, Study 2 results, Antigravity 1.5.24 note, and web front doors"
     },
     "docs/provenance.md": {
       "before_sha256": "96b8ab879eaebbea071954b824bcab0bc232888f93c8202ff79d1d931a9e4638",
@@ -272,6 +272,11 @@
       "before_sha256": "b3aaaa06fdd8a8439a08e7ff16f582a4609cce04107d8c6df661a4ed5f08ef80",
       "after_sha256": "546c1b9c78651fe9d98b494b8cdce5a6fb2531ba3b9eaf9c3e7a4e95b1e9e65a",
       "expression_and_license_review": "December 15, 2026. One ledger per release, by maintainer ruling: the ledger script checks a release baseline commit and a closed previous ledger, with new regression tests; contributor, README and provenance text point at both ledgers; suite count updated. Original project code and text. No skill, plugin, ZIP, discovery or maintainer-acceptance change."
+    },
+    "docs/start.md": {
+      "before_sha256": "99d23ec420e010cecb590f3f6ee83dec8c64e0335be61e2598aa7a66f4832b80",
+      "after_sha256": "25456aed496df9b7efa6b3080e6f861951d3af018dec4602970222ea28d4877e",
+      "expression_and_license_review": "Align README.md and docs/start.md with 0.20 shared visual guide, Study 2 results, Antigravity 1.5.24 note, and web front doors"
     }
   }
 }
