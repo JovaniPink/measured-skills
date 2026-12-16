@@ -22,7 +22,7 @@ The file `releases/<version>/manifest.json` records hashes of the generated pack
 3. Commit only `releases/<version>/manifest.json`.
 4. Push both commits together. CI on the first commit alone fails by design.
 
-Every changed tracked file also needs its row in `docs/audits/post-acceptance-delta-2026-10-20.json`: update `after_sha256` and extend the review text. A new file gets a row with a `null` `before_sha256`. `tests/test_noncanonical_disposition.py` fails without this.
+Every file that changed after the last release needs its row in the current per-release ledger, `docs/audits/delta-ledger-after-0.19.0.json`. Its `before_sha256` comes from the release commit named in `release_baseline`; a new file has `null`. Run `python3 scripts/update_delta_ledger.py --sync --reason "..."` to record hashes, then extend the review text by hand when a row already has one. The ledger for the span ending at `v0.19.0`, `docs/audits/post-acceptance-delta-2026-10-20.json`, is closed: do not edit it. `python3 scripts/update_delta_ledger.py --check` and the unit tests fail when either rule is broken.
 
 During a freeze, read [the release decision](docs/audits/release-decision-0.19.0.md#freeze) first. Changing a covered byte, other than a reviewed repin, ends the freeze and forces lifecycle and acceptance reruns.
 

@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
-"""Check, inspect, or mechanically sync the post-acceptance delta ledger.
+"""Check, inspect, or mechanically sync the per-release delta ledger.
 
-Standard-library only. Computes SHA-256 digests from the preserved baseline and
-current working files while preserving existing per-file review notes and the
-scoped technical-delta authority boundary (new_maintainer_acceptance stays
-false). Does not touch Git history, remote services, or generated packages.
+One ledger per release. The current ledger records every file that changed
+after the release named in its `release_baseline`; its before hashes come from
+that release commit. The previous ledger is closed at that commit: its bytes
+must not change, and it must account for the release tree exactly, starting
+from the accepted originality payload.
+
+Standard-library only. Reads Git objects but never writes Git history, remote
+services, or generated packages. Preserves per-file review notes and the
+scoped technical-delta boundary (new_maintainer_acceptance stays false).
 """
 from __future__ import annotations
 
@@ -21,8 +26,9 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 PACKET_PATH = "docs/audits/originality-approval-2026-10-20.json"
 ACCEPTANCE_PATH = "docs/audits/originality-acceptance-0.18.0.json"
-DELTA_PATH = "docs/audits/post-acceptance-delta-2026-10-20.json"
+DELTA_PATH = "docs/audits/delta-ledger-after-0.19.0.json"
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+REVISION_RE = re.compile(r"^[0-9a-f]{40}$")
 
 
 @dataclass(frozen=True)
@@ -70,7 +76,8 @@ def baseline_inventory(audit: dict[str, Any]) -> dict[str, str]:
     return result
 
 
-def excluded_paths(audit: dict[str, Any], delta: dict[str, Any], delta_relpath: str = DELTA_PATH) -> set[str]:
+def excluded_paths(audit: dict[str, Any], delta: dict[str, Any], delta_relpath: str) -> set[str]:
+    """Paths a closed ledger left out of its own payload hashes."""
     exclusions = set(str(p) for p in audit.get("payload_exclusions", []))
     additional = set(str(p) for p in delta.get("additional_payload_exclusions", []))
     return exclusions | additional | {delta_relpath}
@@ -87,6 +94,49 @@ def git_tracked_files(root: Path, include_untracked: bool = False) -> set[str]:
         )
         paths.update(line for line in others_raw.splitlines() if line)
     return paths
+
+
+def is_commit(root: Path, revision: str) -> bool:
+    result = subprocess.run(
+        ["git", "cat-file", "-e", f"{revision}^{{commit}}"],
+        cwd=root,
+        capture_output=True,
+    )
+    return result.returncode == 0
+
+
+def tree_digests(root: Path, revision: str) -> dict[str, str]:
+    """SHA-256 of every file in a commit, read from Git objects."""
+    listing = subprocess.check_output(["git", "ls-tree", "-r", "-z", revision], cwd=root)
+    blobs: list[tuple[str, str]] = []
+    for entry in listing.split(b"\0"):
+        if not entry:
+            continue
+        meta, raw_path = entry.split(b"\t", 1)
+        _, kind, raw_oid = meta.split()
+        if kind == b"blob":
+            blobs.append((raw_path.decode("utf-8"), raw_oid.decode("ascii")))
+    digests: dict[str, str] = {}
+    with subprocess.Popen(
+        ["git", "cat-file", "--batch"], cwd=root, stdin=subprocess.PIPE, stdout=subprocess.PIPE
+    ) as proc:
+        assert proc.stdin is not None and proc.stdout is not None
+        for path, oid in blobs:
+            proc.stdin.write(oid.encode("ascii") + b"\n")
+            proc.stdin.flush()
+            header = proc.stdout.readline().split()
+            size = int(header[2])
+            digests[path] = sha256_bytes(proc.stdout.read(size))
+            proc.stdout.read(1)
+        proc.stdin.close()
+    return digests
+
+
+def git_json(root: Path, revision: str, relpath: str) -> dict[str, Any]:
+    data = json.loads(subprocess.check_output(["git", "show", f"{revision}:{relpath}"], cwd=root))
+    if not isinstance(data, dict):
+        raise ValueError(f"{revision}:{relpath}: expected a JSON object")
+    return data
 
 
 def validate_header(delta: dict[str, Any], acceptance: dict[str, Any]) -> list[str]:
@@ -106,6 +156,56 @@ def validate_header(delta: dict[str, Any], acceptance: dict[str, Any]) -> list[s
     return errors
 
 
+def release_baseline(root: Path, delta: dict[str, Any]) -> tuple[str, str, list[str]]:
+    """Return (revision, closed ledger path, errors) from the current ledger header."""
+    record = delta.get("release_baseline")
+    if not isinstance(record, dict):
+        return "", "", ["delta release_baseline must name the release, its commit and the closed ledger"]
+    revision = record.get("revision")
+    closed = record.get("closed_ledger")
+    release = record.get("release")
+    errors: list[str] = []
+    if not isinstance(release, str) or not release:
+        errors.append("delta release_baseline.release must be a version string")
+    if not isinstance(closed, str) or not closed:
+        errors.append("delta release_baseline.closed_ledger must be a repository path")
+    if not isinstance(revision, str) or not REVISION_RE.fullmatch(revision):
+        errors.append("delta release_baseline.revision must be a full commit hash")
+    elif not is_commit(root, revision):
+        errors.append(f"delta release_baseline.revision {revision} is not a commit in this repository")
+    if errors:
+        return "", "", errors
+    return str(revision), str(closed), []
+
+
+def check_closed_ledger(root: Path, revision: str, closed_path: str, release: dict[str, str]) -> list[str]:
+    """The closed ledger keeps its release bytes and accounts for the release tree exactly."""
+    errors: list[str] = []
+    if closed_path not in release:
+        return [f"closed ledger {closed_path} is missing from release {revision}"]
+    working = root / closed_path
+    if not working.is_file() or sha256_bytes(working.read_bytes()) != release[closed_path]:
+        errors.append(f"closed ledger {closed_path} changed after release {revision}; it must keep its release bytes")
+    audit = git_json(root, revision, PACKET_PATH)
+    acceptance = git_json(root, revision, ACCEPTANCE_PATH)
+    closed = git_json(root, revision, closed_path)
+    errors.extend(f"closed ledger {closed_path}: {e}" for e in validate_header(closed, acceptance))
+    if errors:
+        return errors
+    excluded = excluded_paths(audit, closed, closed_path)
+    expected: dict[str, str | None] = dict(baseline_inventory(audit))
+    for path, record in closed["changes"].items():
+        expected[path] = record.get("after_sha256") if isinstance(record, dict) else None
+    for path, digest in sorted(expected.items()):
+        if path in excluded:
+            continue
+        if release.get(path) != digest:
+            errors.append(f"{path}: closed ledger {closed_path} does not match release {revision}")
+    for path in sorted(set(release) - set(expected) - excluded):
+        errors.append(f"{path}: in release {revision} but not in closed ledger {closed_path}")
+    return errors
+
+
 def current_digests(root: Path, current_files: set[str], excluded: set[str]) -> dict[str, str]:
     digests: dict[str, str] = {}
     for rel in sorted(current_files - excluded):
@@ -115,21 +215,32 @@ def current_digests(root: Path, current_files: set[str], excluded: set[str]) -> 
     return digests
 
 
+def _load(root: Path) -> tuple[dict[str, Any], dict[str, str], list[str]]:
+    """Load the current ledger and its release baseline, with header and chain errors."""
+    acceptance = load_json(root / ACCEPTANCE_PATH)
+    delta = load_json(root / DELTA_PATH)
+    errors = validate_header(delta, acceptance)
+    revision, closed_path, baseline_errors = release_baseline(root, delta)
+    errors.extend(baseline_errors)
+    if errors:
+        return delta, {}, errors
+    release = tree_digests(root, revision)
+    errors.extend(check_closed_ledger(root, revision, closed_path, release))
+    baseline = {path: digest for path, digest in release.items() if path != DELTA_PATH}
+    return delta, baseline, errors
+
+
 def check_ledger(
     root: Path = ROOT,
     current_files: set[str] | None = None,
     include_untracked: bool = False,
 ) -> list[str]:
-    """Verify the delta ledger matches baseline + current files with no drift."""
-    audit = load_json(root / PACKET_PATH)
-    acceptance = load_json(root / ACCEPTANCE_PATH)
-    delta = load_json(root / DELTA_PATH)
-    errors = validate_header(delta, acceptance)
+    """Verify the current ledger against its release commit and the working tree."""
+    delta, baseline, errors = _load(root)
     if errors:
         return errors
 
-    baseline = baseline_inventory(audit)
-    excluded = excluded_paths(audit, delta)
+    excluded = {DELTA_PATH}
     files = git_tracked_files(root, include_untracked=include_untracked) if current_files is None else set(current_files)
     live = current_digests(root, files, excluded)
     changes: dict[str, Any] = delta["changes"]
@@ -140,11 +251,11 @@ def check_ledger(
             errors.append(f"{path}: delta entry must be a JSON object")
             continue
         if path in excluded:
-            errors.append(f"{path}: excluded payload path must not appear in changes")
+            errors.append(f"{path}: the ledger must not list itself")
             continue
         expected_before = baseline.get(path)
         if record.get("before_sha256") != expected_before:
-            errors.append(f"{path}: before_sha256 does not match accepted baseline")
+            errors.append(f"{path}: before_sha256 does not match the release baseline")
         review = record.get("expression_and_license_review")
         if not isinstance(review, str) or not review.strip() or not review.isascii():
             errors.append(f"{path}: expression_and_license_review must be non-empty ASCII text")
@@ -153,12 +264,10 @@ def check_ledger(
             errors.append(f"{path}: after_sha256 must be a hex digest or null")
             continue
         if expected_before is not None and after == expected_before:
-            errors.append(f"{path}: obsolete delta entry matches baseline unchanged")
+            errors.append(f"{path}: obsolete delta entry matches the release unchanged")
         expected_current[path] = after
 
     for path, expected_hash in sorted(expected_current.items()):
-        if path in excluded:
-            continue
         actual_hash = live.get(path)
         if expected_hash is None:
             if actual_hash is not None:
@@ -168,8 +277,7 @@ def check_ledger(
         elif actual_hash != expected_hash:
             errors.append(f"{path}: sha256 mismatch against delta ledger")
 
-    unknown = sorted(set(live) - set(expected_current))
-    for path in unknown:
+    for path in sorted(set(live) - set(expected_current)):
         errors.append(f"{path}: tracked file missing from delta ledger")
 
     return errors
@@ -195,10 +303,7 @@ def sync_ledger(
     dry_run: bool = False,
 ) -> tuple[dict[str, Any], SyncSummary]:
     """Synchronize delta ledger hashes for added, modified, deleted, or reverted files."""
-    audit = load_json(root / PACKET_PATH)
-    acceptance = load_json(root / ACCEPTANCE_PATH)
-    delta = load_json(root / DELTA_PATH)
-    header_errors = validate_header(delta, acceptance)
+    delta, baseline, header_errors = _load(root)
     if header_errors:
         raise ValueError("; ".join(header_errors))
 
@@ -207,8 +312,7 @@ def sync_ledger(
     validated_reason = _validate_ascii_note("reason", reason) if reason is not None else None
     validated_method = _validate_ascii_note("method_note", method_note) if method_note is not None else None
 
-    baseline = baseline_inventory(audit)
-    excluded = excluded_paths(audit, delta)
+    excluded = {DELTA_PATH}
     files = git_tracked_files(root, include_untracked=include_untracked) if current_files is None else set(current_files)
     live = current_digests(root, files, excluded)
 
@@ -322,7 +426,7 @@ def main(argv: list[str] | None = None) -> int:
             if errors:
                 print("\n".join(f"ERROR: {err}" for err in errors))
                 return 1
-            print("Delta ledger matches accepted baseline and working tree.")
+            print("Delta ledger matches its release baseline, closed ledger and working tree.")
             return 0
         if args.stats:
             print(json.dumps(ledger_stats(ROOT), indent=2))
