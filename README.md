@@ -15,8 +15,10 @@ For code review, start with the work in front of you:
 
 See what that judgment looks like before installing anything:
 
+- [Shared visual guide (0.20 docs milestone)](docs/visual-explanations.md): checkable before/after diagrams paired with equivalent text and pinned source lines, plus the [C4 route-to-ZIP walkthrough](docs/architecture-model/walkthrough.md).
 - [Captured review case (real repository diff)](docs/review-cases/captured-review-case-2026-11-19.md): one supported finding, one concern cleared by counter-evidence, and one unresolved coverage gap bound to exact Git revisions.
 - [Review casebook and preserved corrections](docs/review-cases/README.md): concrete disconfirmation patterns and real corrections from this repository.
+- [Visual Study 2 Wave 1 results](evals/visual-review-v1/results-wave-1.md): recorded why 0.20 shipped the shared visual guide alone without adding a 92nd skill.
 - [3-arm review comparison kit (prepared, not run)](evals/review-comparison-v1/README.md): compares an ordinary review request, a structured Measured request, and selected skills on the same snapshots.
 
 The [review lifecycle guide](docs/code-review-workflow.md) connects these tasks to
@@ -31,11 +33,17 @@ review capacity, shared understanding, bounded retries, and regression evidence.
 The [research note](docs/research/review-and-feedback-evidence-2026-11-18.md)
 separates supporting evidence from product claims that still need testing.
 
-**Version 0.19.0** includes 91 skills in four packs. The offline chooser has
-22 tasks. You can copy a request without installing a pack or signing in.
+**Version 0.19.0** includes 91 skills in four packs. The **0.20** docs milestone
+adds [the shared visual guide](docs/visual-explanations.md) without changing
+packaged skill, plugin, ZIP, or discovery bytes. The offline chooser has 22
+tasks. You can copy a request without installing a pack or signing in, either
+locally from [dist/discovery/index.html](dist/discovery/index.html) or through
+the pinned web front doors at [measuredstudios.com/skills](https://measuredstudios.com/skills)
+and [skills.measuredstudios.com](https://skills.measuredstudios.com).
 
 We verified install, upgrade, downgrade, uninstall and reinstall on Codex CLI,
-Claude Code and Antigravity CLI. Human chooser usability is unmeasured.
+Claude Code and Antigravity CLI, and recorded December 15 print-mode workspace
+observations on [Antigravity CLI 1.5.24](docs/clients/antigravity.md#workspace-skills-in-print-mode-cli-1524). Human chooser usability is unmeasured.
 [Release evidence](docs/release-status.md) and [migration instructions](docs/migration-0.19.md)
 cover the tested versions and the change from the old pack names.
 
