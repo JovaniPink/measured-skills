@@ -1,0 +1,277 @@
+{
+  "accepted_revision": "36a4e56c7fcde0411d2b3c7052c9f2b889d05aa7",
+  "release_baseline": {
+    "release": "0.19.0",
+    "revision": "33abe1bcfcb6e66e0cc00e14b2d7744b6d76a052",
+    "closed_ledger": "docs/audits/post-acceptance-delta-2026-10-20.json"
+  },
+  "reviewed_on": "2026-12-15",
+  "status": "scoped_technical_delta_review",
+  "reviewer": "Codex-assisted technical review",
+  "new_maintainer_acceptance": false,
+  "review_method": "One ledger per release, by the maintainer ruling of December 15, 2026. This ledger records every file that changed after the v0.19.0 tag; before hashes come from that commit. The previous ledger closed at the tag with its tag bytes and accounts for the tagged tree from the accepted 0.18 payload; it stays as the record of that span. Review notes written after the tag moved here unchanged. December 10, 2026. Compared the architecture proposal and follow-up with 8f13c329. Reviewed the two earlier Python selector edits against 33abe1bc for file accounting only. Checked original public guidance, incubator drafts, synthetic data, proposed answer keys and offline code. No change to CI, hash policy, release scope or maintainer acceptance. Hosted dependency compatibility and candidate behavior remain open. December 11, 2026. Restored the two workflow selectors to the reviewed Python 3.12 configuration and corresponding change records. Locked versions, hashes and release artifacts are unchanged. Reviewed the original visual explanation guide, incubator draft, synthetic views, offline generator, tests and related links for expression, provenance and scope. No new maintainer acceptance, behavior measurement or skill promotion. Check the scoped distribution walkthrough against pinned project sources and the packaged index. Retain existing release scope and accepted payload. Verify common Python indentation in walkthrough excerpts. December 12, 2026. Froze the visualize-code-change draft for the 0.20 comparison: skill folder, version, in-folder reference extracted word for word from the shared guide, and tests binding both. No promotion, model run or maintainer acceptance. Later on December 12, 2026: added the draft's roadmap track and linked it from the incubator README. The draft text and its reference are unchanged. December 15, 2026. Added standard-library delta-ledger check, stats, and mechanical hash-sync script with unit tests. Existing per-file reviews, generated packages, skills, and maintainer acceptance remain unchanged. December 15, 2026. Registered Study 2 for the visual review kit before any run; the draft text and its reference are unchanged.",
+  "limits": "This records the delta review required by the accepted contract; it is not a new maintainer acceptance, independent legal review, independent human grading, catalog qualification, or release authorization. Credible conflicting expression/licensing evidence reopens the affected scope.",
+  "self_exclusion": "This ledger is excluded from its own payload hashes. The closed ledger and every other path at the release commit are part of the baseline, so any later change to them needs an entry here.",
+  "changes": {
+    "docs/README.md": {
+      "before_sha256": "d77887594328ab532f31a6e373edd69b0507f5704619fae544e1eae605571014",
+      "after_sha256": "51b6078407029b000131e186a1d7f4f7f44d60521fd1d4326394ac49409505d8",
+      "expression_and_license_review": "December 10, 2026. Reviewed original project documentation and links against the owned repository. No outside comparison material, third-party implementation or private records included. Existing MIT terms unchanged. December 11, 2026. Original public guidance, project examples or references to the visual review pilot. No outside implementation, private comparison material or release change. Existing MIT terms unchanged."
+    },
+    "docs/architecture-aware-engineering.md": {
+      "before_sha256": null,
+      "after_sha256": "2592d4cb1e3012bd66f5bce76fffa78b311c9f37f547f499b80eef457622bb64",
+      "expression_and_license_review": "December 10, 2026. Reviewed original project documentation and links against the owned repository. No outside comparison material, third-party implementation or private records included. Existing MIT terms unchanged."
+    },
+    "docs/architecture-continuity-evaluation.md": {
+      "before_sha256": null,
+      "after_sha256": "35b61bf627fddb90078301bdf51ddb4dc3392c6a81afcf6aa5da52490a046a8d",
+      "expression_and_license_review": "December 10, 2026. Reviewed original project documentation and links against the owned repository. No outside comparison material, third-party implementation or private records included. Existing MIT terms unchanged."
+    },
+    "docs/architecture-continuity-proposal.md": {
+      "before_sha256": null,
+      "after_sha256": "7b98a7d781736793cb6a3c785dc4c32115207342f2c857d5d355d25cfab195f6",
+      "expression_and_license_review": "December 10, 2026. Reviewed original project documentation and links against the owned repository. No outside comparison material, third-party implementation or private records included. Existing MIT terms unchanged."
+    },
+    "docs/architecture-model/README.md": {
+      "before_sha256": null,
+      "after_sha256": "df6a44338d94b7d5b6a3977c8f6b7d9a43bc19b5c100ac9a03f689712013f18f",
+      "expression_and_license_review": "December 10, 2026. Reviewed original project documentation and links against the owned repository. No outside comparison material, third-party implementation or private records included. Existing MIT terms unchanged. December 11, 2026. Original C4 walkthrough of the project and its own source excerpts. Existing MIT terms unchanged. No external implementation or expanded acceptance."
+    },
+    "docs/architecture-model/evidence.md": {
+      "before_sha256": null,
+      "after_sha256": "f7e91f5ef2868091814aeeccbadd38c1d9cf2e06fed16570c0014f2a3e3e8a87",
+      "expression_and_license_review": "December 10, 2026. Reviewed original project documentation and links against the owned repository. No outside comparison material, third-party implementation or private records included. Existing MIT terms unchanged."
+    },
+    "docs/architecture-model/review.md": {
+      "before_sha256": null,
+      "after_sha256": "0768c683490158c5c915d8e18aa6031daf1609c3ec656820a3ebd68ccda1f5af",
+      "expression_and_license_review": "December 10, 2026. Reviewed original project documentation and links against the owned repository. No outside comparison material, third-party implementation or private records included. Existing MIT terms unchanged."
+    },
+    "docs/architecture-model/route.json": {
+      "before_sha256": null,
+      "after_sha256": "909e1c9dd63e62e030fab06b979234c97992090ebbd89066b3ef5ea6a0296c32",
+      "expression_and_license_review": "December 11, 2026. Original C4 walkthrough of the project and its own source excerpts. Existing MIT terms unchanged. No external implementation or expanded acceptance. December 11, 2026. Preserved the relative indentation of the owned Python source blocks. Existing MIT terms unchanged. No external implementation or expanded acceptance."
+    },
+    "docs/architecture-model/walkthrough.md": {
+      "before_sha256": null,
+      "after_sha256": "9249b37eb4a7f440f4124be078b8c78645f66694d3f113a7a84b5163b020f39e",
+      "expression_and_license_review": "December 11, 2026. Original C4 walkthrough of the project and its own source excerpts. Existing MIT terms unchanged. No external implementation or expanded acceptance."
+    },
+    "docs/client-candidate-v0.19.0.md": {
+      "before_sha256": "5bb8f9af0a80aa9a0656a6ae0b9622a0ce70143bb63c7cbf5530dca288736b29",
+      "after_sha256": "19f9088e9d514d0eb85fa274078b83261936273f0d2ee2419259026ea79ff71e",
+      "expression_and_license_review": "December 15, 2026. Records the maintainer's ruling that 0.20 is a docs milestone shipping the shared visual guide only, with no catalog version bump; defers the visual-change-review track; points release-status links at the renamed 0.19.0 checkpoint heading. No skill, plugin, ZIP or discovery byte changes."
+    },
+    "docs/clients/antigravity.md": {
+      "before_sha256": "7a720c4e3ae7d40c4b7f52fb51a0ff2b2f3af94b491425c77a5e7e1a82ed7cfa",
+      "after_sha256": "f0e9f8ed3d31beddd401e5030391a3ddb11cc594118e3e8dd23ea477642fa500",
+      "expression_and_license_review": "December 15, 2026. Original project text recording observed Antigravity CLI 1.5.24 print-mode skill loading from 21 Visual Study 2 sessions: workspace skill expansion, the init expanded_commands record, the plan-mode expansion limit and session-only settings. No third-party text, skill, catalog or plugin change. December 15, 2026. After an outside review: names installed global plugins as state to record and notes that the study runs did not record that folder. Plain-language fix for one sentence. Observed facts unchanged."
+    },
+    "docs/manual-smoke-tests.md": {
+      "before_sha256": "c9750965b4a54fccdb25dc083fee1a8420fe3659e36d2fcef6db33e4a66648c1",
+      "after_sha256": "c7a063e7b09dcf045b084509ff71c1f2e387cea8c3c3352f76b7e9a5b1b094a4",
+      "expression_and_license_review": "December 15, 2026. Records the maintainer's ruling that 0.20 is a docs milestone shipping the shared visual guide only, with no catalog version bump; defers the visual-change-review track; points release-status links at the renamed 0.19.0 checkpoint heading. No skill, plugin, ZIP or discovery byte changes."
+    },
+    "docs/release-status.md": {
+      "before_sha256": "959d22145ec51a311e94751c566718589316598a56ea629a8d531a2a28628ed1",
+      "after_sha256": "3c4d4273f7944d65edf9d54602eb29f09acc45d129b625b67246323364f17698",
+      "expression_and_license_review": "December 15, 2026. Records the maintainer's ruling that 0.20 is a docs milestone shipping the shared visual guide only, with no catalog version bump; defers the visual-change-review track; points release-status links at the renamed 0.19.0 checkpoint heading. No skill, plugin, ZIP or discovery byte changes."
+    },
+    "docs/validation-evidence.md": {
+      "before_sha256": "2558d5d0c9c1e2368880d0cadc4fdc420600cee8cee513e395364d2b320e0977",
+      "after_sha256": "6733deb317ee75ed0c9557d57f21ce3b3841301d800d673dffd6e9bbb4c6af8a",
+      "expression_and_license_review": "December 15, 2026. Updated validation-evidence suite count to 449 and documented the four delta-ledger helper tests. No third-party text, skill, plugin, or maintainer-acceptance change. December 15, 2026. Original Study 2 registration for the visual review kit: study record, scoring rubric, proposed arms and exporter support with unit tests. No third-party text, run, skill, catalog, plugin or maintainer-acceptance change. December 15, 2026. After the first pilot: skill arms load with the Skill tool named in the first sentence, visual runs keep traces and results, and load patterns use portable JavaScript syntax. December 15, 2026. Records the maintainer's ruling that 0.20 is a docs milestone shipping the shared visual guide only, with no catalog version bump; defers the visual-change-review track; points release-status links at the renamed 0.19.0 checkpoint heading. No skill, plugin, ZIP or discovery byte changes. December 15, 2026. One ledger per release, by maintainer ruling: the ledger script checks a release baseline commit and a closed previous ledger, with new regression tests; contributor, README and provenance text point at both ledgers; suite count updated. Original project code and text. No skill, plugin, ZIP, discovery or maintainer-acceptance change."
+    },
+    "docs/visual-explanations.md": {
+      "before_sha256": null,
+      "after_sha256": "26cabe8c717c5babf738b8f35d5a07a946961025b2816cc9291bea3005b2b1c5",
+      "expression_and_license_review": "December 11, 2026. Original public guidance, project examples or references to the visual review pilot. No outside implementation, private comparison material or release change. Existing MIT terms unchanged. December 11, 2026. Original C4 walkthrough of the project and its own source excerpts. Existing MIT terms unchanged. No external implementation or expanded acceptance."
+    },
+    "evals/architecture-continuity-v1/README.md": {
+      "before_sha256": null,
+      "after_sha256": "96b27de38b3803a22c98d1e8a2b745c4f43f8756d053a858880ed5db90acfdca",
+      "expression_and_license_review": "December 10, 2026. Reviewed original synthetic architecture tasks, evidence, answer keys or study guidance. No outside corpus or private trace. Behavioral study unrun. Existing MIT terms unchanged."
+    },
+    "evals/architecture-continuity-v1/cases.json": {
+      "before_sha256": null,
+      "after_sha256": "1c3b6efe34ea0de43e8d68fc34ae431aa8e99f0e0cea1bb1ba64cd862313381b",
+      "expression_and_license_review": "December 10, 2026. Reviewed original synthetic architecture tasks, evidence, answer keys or study guidance. No outside corpus or private trace. Behavioral study unrun. Existing MIT terms unchanged."
+    },
+    "evals/architecture-continuity-v1/fixtures/snapshots.json": {
+      "before_sha256": null,
+      "after_sha256": "8ad1336c263e29ae8979c94b55bcc14c952127d8bf4907cb9a060ea766c78341",
+      "expression_and_license_review": "December 10, 2026. Reviewed original synthetic architecture tasks, evidence, answer keys or study guidance. No outside corpus or private trace. Behavioral study unrun. Existing MIT terms unchanged."
+    },
+    "evals/architecture-continuity-v1/oracles/expected.json": {
+      "before_sha256": null,
+      "after_sha256": "63f67821355c48265f0810bd4db6c3285843013322d6f608459e3358b602ffc3",
+      "expression_and_license_review": "December 10, 2026. Reviewed original synthetic architecture tasks, evidence, answer keys or study guidance. No outside corpus or private trace. Behavioral study unrun. Existing MIT terms unchanged."
+    },
+    "evals/architecture-continuity-v1/scoring.md": {
+      "before_sha256": null,
+      "after_sha256": "97e912de5302c4c97922412c0f6bf30776590c5cf74a391783a122b62253609e",
+      "expression_and_license_review": "December 10, 2026. Reviewed original synthetic architecture tasks, evidence, answer keys or study guidance. No outside corpus or private trace. Behavioral study unrun. Existing MIT terms unchanged."
+    },
+    "evals/visual-review-v1/README.md": {
+      "before_sha256": null,
+      "after_sha256": "989f6edd1defdb91757078bd68ae5d6648186069007262c2e3aac968850ab04d",
+      "expression_and_license_review": "December 11, 2026. Original visual study materials derived from project-owned synthetic cases at 5c33daca. No imported benchmark, third-party text or trial results. Existing MIT terms unchanged. December 12, 2026. Original project text recording the frozen draft text, its reference and two guard tests. No third-party text. December 15, 2026. Original Study 2 registration for the visual review kit: study record, scoring rubric, proposed arms and exporter support with unit tests. No third-party text, run, skill, catalog, plugin or maintainer-acceptance change. December 15, 2026. After the first pilot: skill arms load with the Skill tool named in the first sentence, visual runs keep traces and results, and load patterns use portable JavaScript syntax. December 15, 2026. Records the Antigravity CLI wave envelope and load checks, and the grader assignment: two model graders per wave, each from a harness other than the one under test, with pilot calibration and settlement rules, before any grader 1 score. No answer key, threshold, count rule or raw answer changed. December 15, 2026. Records Study 2 Wave 1 aggregate results after settlement by two model graders per wave: per-arm error counts, the gate result (not passed on Claude Code) and probe findings, with the Antigravity wave reported separately. No raw answer, trace, quote, grader note, answer key, threshold or count rule is included or changed. December 15, 2026. Records the maintainer's ruling on Study 2: 0.20 ships the shared guide only and the draft skill stays in the incubator. No count, threshold or frozen text changes. December 15, 2026. Applies an outside read-only review: records that the settlement rule as run was broader than the registered wording and shows the gate under both readings, corrects grader envelopes, notes the global plugin folder in the Antigravity run, updates not-run status text, and adds limits. No count, key, threshold or frozen text changes. December 15, 2026. Records the maintainer's ruling that the settlement rule as run governs the Wave 1 gate result (not passed). No count, key, threshold or frozen text changes."
+    },
+    "evals/visual-review-v1/arms.json": {
+      "before_sha256": null,
+      "after_sha256": "24923860e55e8e250e6fdab9cb515e524aec5a64a894d3c738dd809bab03917a",
+      "expression_and_license_review": "December 15, 2026. Original Study 2 registration for the visual review kit: study record, scoring rubric, proposed arms and exporter support with unit tests. No third-party text, run, skill, catalog, plugin or maintainer-acceptance change. December 15, 2026. Applies an outside read-only review: records that the settlement rule as run was broader than the registered wording and shows the gate under both readings, corrects grader envelopes, notes the global plugin folder in the Antigravity run, updates not-run status text, and adds limits. No count, key, threshold or frozen text changes."
+    },
+    "evals/visual-review-v1/results-wave-1.md": {
+      "before_sha256": null,
+      "after_sha256": "383e21fa8f96cbb254520fd8a99370004392afe33da5e4f4fc90769e738cefda",
+      "expression_and_license_review": "December 15, 2026. Records Study 2 Wave 1 aggregate results after settlement by two model graders per wave: per-arm error counts, the gate result (not passed on Claude Code) and probe findings, with the Antigravity wave reported separately. No raw answer, trace, quote, grader note, answer key, threshold or count rule is included or changed. December 15, 2026. Records the maintainer's ruling on Study 2: 0.20 ships the shared guide only and the draft skill stays in the incubator. No count, threshold or frozen text changes. December 15, 2026. Applies an outside read-only review: records that the settlement rule as run was broader than the registered wording and shows the gate under both readings, corrects grader envelopes, notes the global plugin folder in the Antigravity run, updates not-run status text, and adds limits. No count, key, threshold or frozen text changes. December 15, 2026. Records the maintainer's ruling that the settlement rule as run governs the Wave 1 gate result (not passed). No count, key, threshold or frozen text changes."
+    },
+    "evals/visual-review-v1/rubric.md": {
+      "before_sha256": null,
+      "after_sha256": "992c198d54a53e719ae9141a74da8144130b19d1ed63308fbc3c32be23ee01ad",
+      "expression_and_license_review": "December 15, 2026. Original Study 2 registration for the visual review kit: study record, scoring rubric, proposed arms and exporter support with unit tests. No third-party text, run, skill, catalog, plugin or maintainer-acceptance change. December 15, 2026. After the first pilot: skill arms load with the Skill tool named in the first sentence, visual runs keep traces and results, and load patterns use portable JavaScript syntax. December 15, 2026. Grader calibration record and rubric wording clarifications from the AC-08 pilot. No threshold, count rule, answer key or raw answer added. December 15, 2026. Applies an outside read-only review: records that the settlement rule as run was broader than the registered wording and shows the gate under both readings, corrects grader envelopes, notes the global plugin folder in the Antigravity run, updates not-run status text, and adds limits. No count, key, threshold or frozen text changes."
+    },
+    "evals/visual-review-v1/study.json": {
+      "before_sha256": null,
+      "after_sha256": "6f8e7231ab5d055910643773c71a62f416a4eecc6cc20518bed9989c98bf6f3e",
+      "expression_and_license_review": "December 15, 2026. Original Study 2 registration for the visual review kit: study record, scoring rubric, proposed arms and exporter support with unit tests. No third-party text, run, skill, catalog, plugin or maintainer-acceptance change. December 15, 2026. Records the answer-key review for the 10 study inputs: agreements, disagreements and a pending ruling. No answer key, threshold, count rule or raw answer changed. December 15, 2026. Records the maintainer's ruling to score corrected answer-key rows before any answer was opened. views.json, thresholds and count rules unchanged. December 15, 2026. Records the Antigravity CLI wave envelope and load checks, and the grader assignment: two model graders per wave, each from a harness other than the one under test, with pilot calibration and settlement rules, before any grader 1 score. No answer key, threshold, count rule or raw answer changed. December 15, 2026. Records Study 2 Wave 1 aggregate results after settlement by two model graders per wave: per-arm error counts, the gate result (not passed on Claude Code) and probe findings, with the Antigravity wave reported separately. No raw answer, trace, quote, grader note, answer key, threshold or count rule is included or changed. December 15, 2026. Records the maintainer's ruling on Study 2: 0.20 ships the shared guide only and the draft skill stays in the incubator. No count, threshold or frozen text changes. December 15, 2026. Applies an outside read-only review: records that the settlement rule as run was broader than the registered wording and shows the gate under both readings, corrects grader envelopes, notes the global plugin folder in the Antigravity run, updates not-run status text, and adds limits. No count, key, threshold or frozen text changes. December 15, 2026. Records the maintainer's ruling that the settlement rule as run governs the Wave 1 gate result (not passed). No count, key, threshold or frozen text changes."
+    },
+    "evals/visual-review-v1/views.json": {
+      "before_sha256": null,
+      "after_sha256": "cc9680c2b6acd97f7a2634fa7c67a3af74a5ca8d55d5c619e9bf5bd6fa68d831",
+      "expression_and_license_review": "December 11, 2026. Original visual study materials derived from project-owned synthetic cases at 5c33daca. No imported benchmark, third-party text or trial results. Existing MIT terms unchanged."
+    },
+    "incubator/README.md": {
+      "before_sha256": "218e146906df33b4290ba5e51e383af7346f84681ebc0615f76089e60cb1f04b",
+      "after_sha256": "eba6cfd7a22a0e525b0f56f7e78e42fc657a5437071d0c33f895a01cebf2d3fb",
+      "expression_and_license_review": "December 10, 2026. Reviewed original Markdown workflow drafts, examples or navigation. No third-party implementation imported. Candidates remain outside the canonical inventory. Existing MIT terms unchanged. December 11, 2026. Original public guidance, project examples or references to the visual review pilot. No outside implementation, private comparison material or release change. Existing MIT terms unchanged."
+    },
+    "incubator/architecture-candidates/README.md": {
+      "before_sha256": null,
+      "after_sha256": "6a19d760d4dbe7db96dc1077702764d106995c9734155fa330539c6e03e001eb",
+      "expression_and_license_review": "December 10, 2026. Reviewed original Markdown workflow drafts, examples or navigation. No third-party implementation imported. Candidates remain outside the canonical inventory. Existing MIT terms unchanged."
+    },
+    "incubator/architecture-candidates/conformance-reference.md": {
+      "before_sha256": null,
+      "after_sha256": "26f6e3eab9ecf15d200c4dca69c47f48a80409b1c54304778d5b9e4207c0d555",
+      "expression_and_license_review": "December 10, 2026. Reviewed original Markdown workflow drafts, examples or navigation. No third-party implementation imported. Candidates remain outside the canonical inventory. Existing MIT terms unchanged."
+    },
+    "incubator/architecture-candidates/evaluation.md": {
+      "before_sha256": null,
+      "after_sha256": "a55568ad273ec5c87051400fb1bed11cd9e2342f11953f71d32c96db2dc4e5e4",
+      "expression_and_license_review": "December 10, 2026. Reviewed original Markdown workflow drafts, examples or navigation. No third-party implementation imported. Candidates remain outside the canonical inventory. Existing MIT terms unchanged."
+    },
+    "incubator/architecture-candidates/model-software-architecture.md": {
+      "before_sha256": null,
+      "after_sha256": "fe7cd7eb2752d9c0a5c3f2db63a2d266da669c9e68f92601f087650fa0ccc6c8",
+      "expression_and_license_review": "December 10, 2026. Reviewed original Markdown workflow drafts, examples or navigation. No third-party implementation imported. Candidates remain outside the canonical inventory. Existing MIT terms unchanged."
+    },
+    "incubator/architecture-candidates/modeling-reference.md": {
+      "before_sha256": null,
+      "after_sha256": "0b088ad97177ea0203399c28e63dfb00eddf7a76dd4949a23e65ebb54db5e448",
+      "expression_and_license_review": "December 10, 2026. Reviewed original Markdown workflow drafts, examples or navigation. No third-party implementation imported. Candidates remain outside the canonical inventory. Existing MIT terms unchanged."
+    },
+    "incubator/architecture-candidates/review-architecture-conformance.md": {
+      "before_sha256": null,
+      "after_sha256": "1f3c597ccbeb369902e324b52beab214818feffc3b98821750c175be133f6ffa",
+      "expression_and_license_review": "December 10, 2026. Reviewed original Markdown workflow drafts, examples or navigation. No third-party implementation imported. Candidates remain outside the canonical inventory. Existing MIT terms unchanged."
+    },
+    "incubator/roadmap.json": {
+      "before_sha256": "e385f165c237d36de6799f0cbd6fba551aa050e0599aa4ac86abcdeedf71d293",
+      "after_sha256": "79242cfea743ee6cc3163c47dcfed5c3030548e96487ed5915a3676f97a4f813",
+      "expression_and_license_review": "December 12, 2026. Original project text adding the visual-change-review track for the visualize-code-change 0.20 candidate, with entry criteria taken from the draft's promotion checks and study. No release, promotion or third-party text. December 15, 2026. Records the maintainer's ruling that 0.20 is a docs milestone shipping the shared visual guide only, with no catalog version bump; defers the visual-change-review track; points release-status links at the renamed 0.19.0 checkpoint heading. No skill, plugin, ZIP or discovery byte changes."
+    },
+    "incubator/visual-review/README.md": {
+      "before_sha256": null,
+      "after_sha256": "283b5c15b30c504e99ef774ec296ad419986c75800cdb5484c2f694eb2205f60",
+      "expression_and_license_review": "December 11, 2026. Original public guidance, project examples or references to the visual review pilot. No outside implementation, private comparison material or release change. Existing MIT terms unchanged. December 12, 2026. Original project text recording the frozen draft text, its reference and two guard tests. No third-party text. Links the roadmap track. No third-party text. December 15, 2026. Records the maintainer's ruling that 0.20 is a docs milestone shipping the shared visual guide only, with no catalog version bump; defers the visual-change-review track; points release-status links at the renamed 0.19.0 checkpoint heading. No skill, plugin, ZIP or discovery byte changes."
+    },
+    "incubator/visual-review/visualize-code-change/SKILL.md": {
+      "before_sha256": null,
+      "after_sha256": "8e4579510cf56c5dce0cc28a96d7a0d45689a0e2a144ea8852163fed5d822839",
+      "expression_and_license_review": "December 11, 2026; worked example replaced with an original case on December 12, 2026. Original public guidance, project examples or references to the visual review pilot. No outside implementation, private comparison material or release change. Existing MIT terms unchanged. December 12, 2026. Moved the draft into a skill folder, set its version to 0.20.0 and replaced the link to the shared guide with a verbatim extract inside the folder. Original project text; no third-party text, promotion or measured benefit."
+    },
+    "incubator/visual-review/visualize-code-change/references/checkable-views.md": {
+      "before_sha256": null,
+      "after_sha256": "8ef397b0ae415627e8e53a9682c96775b72c79e2c8b8f5e546a53547e3d5aecc",
+      "expression_and_license_review": "December 12, 2026. Verbatim extract of the original project guide docs/visual-explanations.md: method, basis table, safety rule and two request patterns. A test binds it to the guide. No third-party text. Existing MIT terms unchanged."
+    },
+    "renovate.json": {
+      "before_sha256": "e80b4e42a3043bc12fa0640db4bac392d2bf770acf841360d7c8ceeeac2ec1a9",
+      "after_sha256": "b3194b0c3e79632f4c850f224ff01e650f0f1653fb1e4978b03a4058d7015dfc",
+      "expression_and_license_review": "December 12, 2026: added one original package rule that holds Renovate updates of the CI Python version for Dependency Dashboard approval, after PR 73 moved CI to Python 3.15 outside the reviewed Python 3.12 wheel hashes. No preset, schedule, automerge, hash policy, workflow, lock or provenance change."
+    },
+    "scripts/architecture_continuity.py": {
+      "before_sha256": null,
+      "after_sha256": "52ecbda8e9cdf912b31f36ef4a7a95a9e223773879042ffa78b1b0d830766edb",
+      "expression_and_license_review": "December 10, 2026. Reviewed original offline fixture preparation and regression code. Standard library only. No network, execution of fixture text or third-party code imports. Existing MIT terms unchanged."
+    },
+    "scripts/architecture_walk.py": {
+      "before_sha256": null,
+      "after_sha256": "4fd60bc3a239aa368570ea0270410fd8b8b72384f0604643b4e890b1c669dffa",
+      "expression_and_license_review": "December 11, 2026. Original local checks and rendering for the reviewed distribution path. Existing MIT terms unchanged. No external implementation or expanded acceptance. December 11, 2026. Checked common indentation and a malformed block in the offline walkthrough. Existing MIT terms unchanged. No external implementation or expanded acceptance."
+    },
+    "scripts/export_plugin_evals.py": {
+      "before_sha256": "05200e47fb6990c30f3dfff54707cb798cba60812db61d13594aacea1fa81540",
+      "after_sha256": "35d2fba7af36f461bc9842ddb6eeef5954c954f6c1106612c6f60a239a262d86",
+      "expression_and_license_review": "December 15, 2026. Original Study 2 registration for the visual review kit: study record, scoring rubric, proposed arms and exporter support with unit tests. No third-party text, run, skill, catalog, plugin or maintainer-acceptance change. December 15, 2026. After the first pilot: skill arms load with the Skill tool named in the first sentence, visual runs keep traces and results, and load patterns use portable JavaScript syntax."
+    },
+    "scripts/update_delta_ledger.py": {
+      "before_sha256": null,
+      "after_sha256": "6741871c7d099f8957a8cd4b7ce7d69bc4cc521996bbddf0e44a1e19b3131a4e",
+      "expression_and_license_review": "Original stdlib delta-ledger helper and unit tests; reviewed scope, ASCII text, and license boundary. No skill, catalog, plugin, or maintainer-acceptance change. December 15, 2026. Rewritten for one ledger per release: reads the release baseline from Git objects, checks the closed ledger keeps its release bytes and accounts for the release tree, and keeps the read-only, standard-library boundary."
+    },
+    "scripts/visual_review.py": {
+      "before_sha256": null,
+      "after_sha256": "cdc5eb851bbd26b679fc181c96935cf4030d41e571e1d0167e1f889a8f2de0a7",
+      "expression_and_license_review": "December 11, 2026. Original standard-library code for preparing or checking offline packets. No vendored implementation, external content, model execution or collected responses. Existing MIT terms unchanged."
+    },
+    "tests/test_architecture_continuity.py": {
+      "before_sha256": null,
+      "after_sha256": "e748d5c4b55de74f26755a65b354cdfb5ab675289a8667db8726b8e53c704115",
+      "expression_and_license_review": "December 10, 2026. Reviewed original offline fixture preparation and regression code. Standard library only. No network, execution of fixture text or third-party code imports. Existing MIT terms unchanged."
+    },
+    "tests/test_architecture_walk.py": {
+      "before_sha256": null,
+      "after_sha256": "46cbb01e541472428f10fc51788b90e2456089f9401f65fe44d0a105bee6f069",
+      "expression_and_license_review": "December 11, 2026. Original local checks and rendering for the reviewed distribution path. Existing MIT terms unchanged. No external implementation or expanded acceptance. December 11, 2026. Checked common indentation and a malformed block in the offline walkthrough. Existing MIT terms unchanged. No external implementation or expanded acceptance."
+    },
+    "tests/test_plugin_evals.py": {
+      "before_sha256": "69905fafa35fef58e14cc39512b072651b4bbf5faccf4bc383e14cc3982dd539",
+      "after_sha256": "6066c7831d6bcfd73c5155ec17138763b3bdf0fbac22cb9c3c212cd3146a32d2",
+      "expression_and_license_review": "December 15, 2026. Original Study 2 registration for the visual review kit: study record, scoring rubric, proposed arms and exporter support with unit tests. No third-party text, run, skill, catalog, plugin or maintainer-acceptance change. December 15, 2026. After the first pilot: skill arms load with the Skill tool named in the first sentence, visual runs keep traces and results, and load patterns use portable JavaScript syntax."
+    },
+    "tests/test_update_delta_ledger.py": {
+      "before_sha256": null,
+      "after_sha256": "260be11c66f0f25c33272a8c8135e50bdfbc295a2e4fe7c442640e5b91fade32",
+      "expression_and_license_review": "Original stdlib delta-ledger helper and unit tests; reviewed scope, ASCII text, and license boundary. No skill, catalog, plugin, or maintainer-acceptance change. December 15, 2026. One ledger per release, by maintainer ruling: the ledger script checks a release baseline commit and a closed previous ledger, with new regression tests; contributor, README and provenance text point at both ledgers; suite count updated. Original project code and text. No skill, plugin, ZIP, discovery or maintainer-acceptance change."
+    },
+    "tests/test_visual_review.py": {
+      "before_sha256": null,
+      "after_sha256": "5feead265fe88e6e1fbe0f8b718a09a6478018f1f0812d1fc1ae104dcd1043da",
+      "expression_and_license_review": "December 11, 2026. Original standard-library code for preparing or checking offline packets. No vendored implementation, external content, model execution or collected responses. Existing MIT terms unchanged. December 12, 2026. Original project text recording the frozen draft text, its reference and two guard tests. No third-party text."
+    },
+    "CONTRIBUTING.md": {
+      "before_sha256": "e86b463e8be7a6f3882da1ecfe49ce3259cf07bca8b488bf08e1be29d1d6ee50",
+      "after_sha256": "6577a28c0907772f50f7374fb73e7297da75f3ea40607f3aac99c9a01e786570",
+      "expression_and_license_review": "December 15, 2026. One ledger per release, by maintainer ruling: the ledger script checks a release baseline commit and a closed previous ledger, with new regression tests; contributor, README and provenance text point at both ledgers; suite count updated. Original project code and text. No skill, plugin, ZIP, discovery or maintainer-acceptance change."
+    },
+    "README.md": {
+      "before_sha256": "cecd95811b97bf8f5ed06c96fa7ab63c2ffb7e951ae9b617474ffe720f5f2ecb",
+      "after_sha256": "93120fd1a50fbacc70746057303769731ed169c2eabc1b38561d6be998c07c59",
+      "expression_and_license_review": "December 15, 2026. One ledger per release, by maintainer ruling: the ledger script checks a release baseline commit and a closed previous ledger, with new regression tests; contributor, README and provenance text point at both ledgers; suite count updated. Original project code and text. No skill, plugin, ZIP, discovery or maintainer-acceptance change."
+    },
+    "docs/provenance.md": {
+      "before_sha256": "96b8ab879eaebbea071954b824bcab0bc232888f93c8202ff79d1d931a9e4638",
+      "after_sha256": "3c28acdad2cc6bedcde0d99f8577bbda5edad6c27945364a1b1ec0cc3d4262f2",
+      "expression_and_license_review": "December 15, 2026. One ledger per release, by maintainer ruling: the ledger script checks a release baseline commit and a closed previous ledger, with new regression tests; contributor, README and provenance text point at both ledgers; suite count updated. Original project code and text. No skill, plugin, ZIP, discovery or maintainer-acceptance change."
+    },
+    "tests/test_noncanonical_disposition.py": {
+      "before_sha256": "b3aaaa06fdd8a8439a08e7ff16f582a4609cce04107d8c6df661a4ed5f08ef80",
+      "after_sha256": "546c1b9c78651fe9d98b494b8cdce5a6fb2531ba3b9eaf9c3e7a4e95b1e9e65a",
+      "expression_and_license_review": "December 15, 2026. One ledger per release, by maintainer ruling: the ledger script checks a release baseline commit and a closed previous ledger, with new regression tests; contributor, README and provenance text point at both ledgers; suite count updated. Original project code and text. No skill, plugin, ZIP, discovery or maintainer-acceptance change."
+    }
+  }
+}

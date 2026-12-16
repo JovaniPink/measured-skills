@@ -5,14 +5,20 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import sys
 import unittest
 from typing import Any
 
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+import update_delta_ledger  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 PACKET = 'docs/audits/originality-approval-2026-10-20.json'
 DELTA = 'docs/audits/post-acceptance-delta-2026-10-20.json'
+CURRENT_DELTA = 'docs/audits/delta-ledger-after-0.19.0.json'
+RELEASE = '33abe1bcfcb6e66e0cc00e14b2d7744b6d76a052'
 
 
 def git(*args: str) -> bytes:
@@ -69,7 +75,9 @@ class NoncanonicalDispositionTests(unittest.TestCase):
         git('merge-base', '--is-ancestor', revision, 'HEAD')
         for path, expected in result.items():
             self.assertEqual(digest(git('show', revision + ':' + path)), expected, path)
+        # One ledger per release: the accepted-payload ledger closed at the v0.19.0 tag.
         delta = json.loads((ROOT / DELTA).read_text())
+        self.assertEqual((ROOT / DELTA).read_bytes(), git('show', RELEASE + ':' + DELTA))
         self.assertEqual(revision, delta['accepted_revision'])
         self.assertEqual('scoped_technical_delta_review', delta['status'])
         self.assertFalse(delta['new_maintainer_acceptance'])
@@ -79,18 +87,24 @@ class NoncanonicalDispositionTests(unittest.TestCase):
             self.assertEqual(result.get(path), record['before_sha256'], path)
             self.assertTrue(record['expression_and_license_review'], path)
             expected_current[path] = record['after_sha256']
+        release_digests = update_delta_ledger.tree_digests(ROOT, RELEASE)
+        released = set(release_digests)
         for path, expected in expected_current.items():
             if expected is None:
-                self.assertFalse((ROOT / path).exists(), path)
+                self.assertNotIn(path, released, path)
             else:
-                self.assertEqual(digest((ROOT / path).read_bytes()), expected, path)
+                self.assertEqual(release_digests.get(path), expected, path)
         self.assertEqual(set(paths) - {p for p in paths if p.startswith('skills/')}, set(audit['noncanonical_classes']))
         # The new manifest is a separately validated envelope, not part of its own source hash.
         self.assertEqual(['releases/0.19.0/manifest.json'], delta['additional_payload_exclusions'])
         known = set(expected_current) | set(audit['payload_exclusions']) | {DELTA, 'releases/0.19.0/manifest.json'}
         # Accepted decisions are separate envelopes, never retroactive edits to this proposal.
-        current = set(git('ls-files').decode().splitlines())
-        self.assertFalse(current - known, sorted(current - known))
+        self.assertFalse(released - known, sorted(released - known))
+        # Changes after the release are accounted for by the current per-release ledger.
+        current = json.loads((ROOT / CURRENT_DELTA).read_text())
+        self.assertEqual(RELEASE, current['release_baseline']['revision'])
+        self.assertEqual(DELTA, current['release_baseline']['closed_ledger'])
+        self.assertEqual([], update_delta_ledger.check_ledger(ROOT))
         for record in audit['source_families']:
             git('merge-base', '--is-ancestor', record['creation_revision'], source)
             license_bytes = git('show', record['creation_revision'] + ':LICENSE')
