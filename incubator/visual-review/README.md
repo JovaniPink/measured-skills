@@ -6,8 +6,12 @@ examples](../../docs/visual-explanations.md) also support execution flow
 and field lineage as ordinary requests. This draft is outside the catalog.
 It has no installed command or measured benefit.
 On December 12 the maintainer chose it as a 0.20 candidate. The
-[roadmap](../roadmap.json) tracks it as `visual-change-review`. The
-incremental-value study decides whether it is promoted.
+[incremental-value study](../../evals/visual-review-v1/results-wave-1.md) then
+found no material benefit over the shared guide alone. On December 15 the
+maintainer ruled that 0.20 ships the shared guide only, as a docs milestone
+with no catalog version bump. The [roadmap](../roadmap.json) now lists
+`visual-change-review` as deferred. The draft text stays frozen; any change to
+it needs new run inputs and a new study.
 
 ## Proposed interface
 
