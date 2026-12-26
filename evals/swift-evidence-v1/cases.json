@@ -140,6 +140,29 @@
       "target": "27.0",
       "language": "6",
       "minimum_sdk": "27.0",
+      "maximum_sdk": "27.1",
+      "authority": "https://developer.apple.com/documentation/swiftui/"
+    },
+    {
+      "id": "toolbar-hidden-ios",
+      "source": "toolbar-hidden-rejected.swift",
+      "expect": "success",
+      "diagnostics": [],
+      "target": "26.4",
+      "language": "6",
+      "minimum_sdk": "27.2",
+      "authority": "https://developer.apple.com/documentation/swiftui/"
+    },
+    {
+      "id": "old-target-toolbar-hidden-rejected",
+      "source": "toolbar-hidden-rejected.swift",
+      "expect": "error",
+      "diagnostics": [
+        "only available in iOS 26\\.4"
+      ],
+      "target": "17.6",
+      "language": "5",
+      "minimum_sdk": "27.2",
       "authority": "https://developer.apple.com/documentation/swiftui/"
     },
     {
@@ -239,6 +262,18 @@
       "diagnostics": [],
       "target": "27.1",
       "language": "6",
+      "minimum_sdk": "27.1",
+      "authority": "https://developer.apple.com/documentation/swiftui/"
+    },
+    {
+      "id": "old-target-duo-arrangement-rejected",
+      "source": "duo-arrangement.swift",
+      "expect": "error",
+      "diagnostics": [
+        "only available in iOS 27\\.1"
+      ],
+      "target": "17.6",
+      "language": "5",
       "minimum_sdk": "27.1",
       "authority": "https://developer.apple.com/documentation/swiftui/"
     },
