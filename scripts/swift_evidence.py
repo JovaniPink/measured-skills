@@ -29,6 +29,21 @@ def digest(payload: bytes) -> str:
     return hashlib.sha256(payload).hexdigest()
 
 
+def parse_version(value: str) -> tuple[int, ...]:
+    if not isinstance(value, str) or not re.fullmatch(r"\d+(?:\.\d+)*", value):
+        raise ValueError("invalid OS version")
+    return tuple(int(part) for part in value.split("."))
+
+
+def compare_versions(left: str, right: str) -> int:
+    a = parse_version(left)
+    b = parse_version(right)
+    width = max(len(a), len(b))
+    padded_a = a + (0,) * (width - len(a))
+    padded_b = b + (0,) * (width - len(b))
+    return -1 if padded_a < padded_b else 1 if padded_a > padded_b else 0
+
+
 def classify(expected: str, patterns: list[str], code: int, diagnostics: str) -> str:
     if any(fragment in diagnostics for fragment in INFRASTRUCTURE):
         return "blocked"
@@ -51,8 +66,9 @@ def load_cases(path: Path) -> list[dict[str, Any]]:
         raise ValueError("cases must be a nonempty list")
     seen: set[str] = set()
     required = {"id", "source", "expect", "diagnostics", "target", "language", "minimum_sdk", "authority"}
+    optional = {"phase", "maximum_sdk"}
     for row in rows:
-        if not isinstance(row, dict) or not required <= set(row) or set(row) - required - {"phase"}:
+        if not isinstance(row, dict) or not required <= set(row) or set(row) - required - optional:
             raise ValueError("unsupported case fields")
         if not isinstance(row["id"], str) or not re.fullmatch(r"[a-z][a-z0-9-]+", row["id"]) or row["id"] in seen:
             raise ValueError("invalid or duplicate case ID")
@@ -61,6 +77,12 @@ def load_cases(path: Path) -> list[dict[str, Any]]:
             raise ValueError("invalid expectation or language")
         if any(not isinstance(row[k], str) or not re.fullmatch(r"\d+\.\d+(?:\.\d+)?", row[k]) for k in ("target", "minimum_sdk")):
             raise ValueError("invalid OS version")
+        if "maximum_sdk" in row:
+            maximum_sdk = row["maximum_sdk"]
+            if not isinstance(maximum_sdk, str) or not re.fullmatch(r"\d+\.\d+(?:\.\d+)?", maximum_sdk):
+                raise ValueError("invalid OS version")
+            if compare_versions(maximum_sdk, row["minimum_sdk"]) < 0:
+                raise ValueError("maximum_sdk cannot be older than minimum_sdk")
         if row.get("phase", "typecheck") not in {"typecheck", "object"}:
             raise ValueError("invalid compiler phase")
         source = row["source"]
@@ -143,11 +165,11 @@ def inventory(sdk: Path, modules: list[str]) -> dict[str, Any]:
                             "Architecture-specific declarations remain separate, each interface is scanned once."]}
 
 
-def execute(args: argparse.Namespace) -> int:
+def execute(args: argparse.Namespace, cases_path: Path = CASES) -> int:
     output = Path(args.output).resolve()
     if output.exists():
         raise ValueError("output must be a new directory; preserve previous receipts")
-    rows = load_cases(CASES)
+    rows = load_cases(cases_path)
     if args.case:
         known = {row["id"] for row in rows}
         if not set(args.case) <= known:
@@ -157,7 +179,7 @@ def execute(args: argparse.Namespace) -> int:
     output.mkdir(parents=True)
     receipt: dict[str, Any] = {
         "format_version": 1, "observed_at": datetime.now(timezone.utc).isoformat(),
-        "manifest_sha256": digest(CASES.read_bytes()), "source_revision": "unknown", "source_dirty": None,
+        "manifest_sha256": digest(cases_path.read_bytes()), "source_revision": "unknown", "source_dirty": None,
         "evidence_kind": "compile" if args.mode == "compile" else "sdk_inspection",
         "results": [], "limitations": ["No runtime, accessibility, physical-device, or provider acceptance is established."]}
     try:
@@ -173,11 +195,13 @@ def execute(args: argparse.Namespace) -> int:
             receipt["status"] = "passed" if receipt["inventory"]["files"] else "blocked"
         else:
             for row in rows:
-                source = CASES.parent / row["source"]
+                source = cases_path.parent / row["source"]
                 result: dict[str, Any] = dict(row, source_sha256=digest(source.read_bytes()), reviewed_on="2026-10-12",
                                               destination="iOS Simulator arm64", status="not_run")
-                if tuple(map(int, sdk_version.split("."))) < tuple(map(int, row["minimum_sdk"].split("."))):
+                if compare_versions(sdk_version, row["minimum_sdk"]) < 0:
                     result.update(status="blocked", limitation="Installed SDK is older than this case requires.")
+                elif "maximum_sdk" in row and compare_versions(sdk_version, row["maximum_sdk"]) > 0:
+                    result.update(status="blocked", limitation="Installed SDK is newer than this case's maximum_sdk bound.")
                 else:
                     phase = row.get("phase", "typecheck")
                     options = ["-typecheck"] if phase == "typecheck" else ["-c", "-parse-as-library", "-o", str(output / (row["id"] + ".o"))]
