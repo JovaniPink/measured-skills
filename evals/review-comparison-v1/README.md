@@ -1,8 +1,13 @@
 # 3-Arm Code Review Comparison Kit (`review-comparison-v1`)
 
-**Status:** `prepared_not_run` (`execution_authorized: false`). This kit defines a
+**Installed-client study status:** `prepared_not_run` (`execution_authorized: false`). This kit defines a
 small, fair, paired comparison to test which layer of Measured Skills actually
 contributes value on code review before investing in runtime automation.
+
+The [December 29 quality pilot](pilot-2026-12-29.md) compared all eight cases
+in fresh sessions. The structured request and the same request with the skill
+text tied on the planned quality measures. The pilot supplied the skill inline
+and left client discovery, human effort and provider usage unmeasured.
 
 ## Research question
 
