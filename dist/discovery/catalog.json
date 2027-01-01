@@ -1435,7 +1435,23 @@
         "review my changes",
         "check this diff",
         "look for bugs",
-        "review my pull request"
+        "review my pull request",
+        "review this change",
+        "review my PR",
+        "review a PR",
+        "review the PR",
+        "check my PR",
+        "review this code",
+        "review the patch",
+        "review my patch",
+        "review this pull request",
+        "review the pull request",
+        "review my code",
+        "review our PR",
+        "review a patch",
+        "review our changes",
+        "review this change set",
+        "review my diff"
       ],
       "required_inputs": [
         "REPOSITORY",
@@ -2354,7 +2370,9 @@
         "give me a prompt",
         "word a request",
         "write me instructions",
-        "turn this into a request"
+        "turn this into a request",
+        "help drafting a prompt",
+        "help writing a prompt"
       ],
       "required_inputs": [
         "task description"
@@ -2491,7 +2509,8 @@
         "critique this prompt",
         "repair prompt",
         "is this prompt safe",
-        "critique my prompt"
+        "critique my prompt",
+        "improve my prompt"
       ],
       "required_inputs": [
         "PROMPT",
@@ -5746,18 +5765,18 @@
       ]
     }
   ],
-  "source_revision": "b3bf0bd57500630ec2914c4821e6b39220cbdf63",
+  "source_revision": "356259992a6e136db64e9945172910e51b61676e",
   "input_files": {
     "catalog/compatibility.json": "35baacc18602df237e387f166ced5b5af88dc63dc0f23faa05db8aaa9f06c2ab",
     "catalog/evidence.json": "950396cf3290d42bbc7e0d39d63f4fcf4b0a85913932ba44b4e5b08b7d6e92d6",
     "catalog/migrations/0.18-to-0.19.json": "1c5520349ae4481f8cf86890da334a72fe8ff0cd3114e543c51fafafbdefff9c",
     "catalog/profiles.json": "7b9ace6d9a2773444d594169538d71d5a2561cc435a1b4b7151c3f0038eb2521",
     "catalog/skills.json": "1912cfdf1c011a9a6460c9fee0ae750d8647e12b62a5ec46ea3235fc8a2d84a8",
-    "catalog/workflows.json": "933cc932d5998bce2ad2ca6f12568067e8d3593c7c96d6597c45eb6df74936c6",
+    "catalog/workflows.json": "d6bb14625fc807c067c433e37922167777e9f7ebed0284be9fd542806e8670e7",
     "docs/audits/workflow-depth-2026-10-28.json": "632fed4d2455ba956cd612467696dc6d6d5585224547243db9187cb1643ab49f",
     "scripts/canonical_deltas.py": "2b2a451f60f5fe9ef5b9609a6f6a4cb671bf648dcf6967cc3b4152e3653b6287",
     "scripts/cataloglib.py": "a6e1376b2b2b345a6033a4c36c9db02619ce0bec40145f12b103116819cc9ef8",
-    "scripts/discovery-search.js": "bf628f3ddd6a9dc272fdb4712e3b77e52bf4a23a16925ccefcf394e6320901d2",
+    "scripts/discovery-search.js": "2888d3902721902a9938a1b2cd2b46af08c822ed30e7e8d7c5edf0abdc0926e7",
     "scripts/discovery-ui.js": "9ef6474da3313fcd51e6ad8ad3d209b31f09d9efa2b24cad1b83094b7926fcc7",
     "scripts/discovery.py": "473f4f58073f49f2d55f30e31b61cbdf0f10b704cecce9fac0e67304113edb56",
     "skills/AGENTS.md": "8f95b31d79420e93e53b891b00812085c51bd3cc28a88a0a6e955c2e0e43e377",

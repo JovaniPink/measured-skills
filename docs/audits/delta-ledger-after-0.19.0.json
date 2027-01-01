@@ -495,28 +495,28 @@
     },
     "dist/discovery/catalog.json": {
       "before_sha256": "bb58fc89e2df66b8fa83d28891af0050164bd48c55028ccc9580d2e4abff6cca",
-      "after_sha256": "d8901490cc4f1f55aef25f676b7b8aa69192234de0a6e62f468eab8cf11e6838",
-      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release."
+      "after_sha256": "6bb718c4e33af5a35b0e68945ea5e3d4f491fd1864e33d37ce9e65c0d128a431",
+      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased."
     },
     "dist/discovery/guide.md": {
       "before_sha256": "0283dba3f2077211f8a1dc34057ba734f26922e6fb4dfeb9d7b36ac76c4d50d8",
-      "after_sha256": "e6604f212390fd54ad8b2d7e74a97296b422058e3da751795114d3b2d4ac6acc",
-      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release."
+      "after_sha256": "4eca78c84f645ba4f86ca8c03a644764c5894a2ae29fd1043c72e81a62cad166",
+      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased."
     },
     "dist/discovery/hashes.json": {
       "before_sha256": "dc55d2f0a11c6946264738332fc3bc1afee69af037b3852854984f1e06964d07",
-      "after_sha256": "c57f9d5da181ce420605cb160e62a153e299bc9885d40038a5f4eb7381c4f0f5",
-      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release."
+      "after_sha256": "d6a6b4dda8eca9a775e47bb53544c32e304afc10181208af1e219b8c6891f5ab",
+      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased."
     },
     "dist/discovery/index.html": {
       "before_sha256": "ec9eb9dddf91a650c175766d7bf848807800ead5eeb72c2f7599c35c07c36e1d",
-      "after_sha256": "a636a28a945abfded3d2c77debe24b9c255d5b4dee6e31fdaba1c72264ba9e8e",
-      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release."
+      "after_sha256": "c1f2e1054260a5dd7fba7adc29b2da108cd96bc531a3115ef5b10c8b03a15887",
+      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased."
     },
     "dist/discovery/search.js": {
       "before_sha256": "61f275d2890bc9e33541c918742ebaf6f8da990a510ceb696bbc109b56cc7d9f",
-      "after_sha256": "bf628f3ddd6a9dc272fdb4712e3b77e52bf4a23a16925ccefcf394e6320901d2",
-      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release."
+      "after_sha256": "2888d3902721902a9938a1b2cd2b46af08c822ed30e7e8d7c5edf0abdc0926e7",
+      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased."
     },
     "plugins/antigravity/measured-workflows/skills/choose-workflow/references/workflow-index.md": {
       "before_sha256": "1966e6f055a6e5d2785c3d88c0a42be471cb245acb8bdd92385bbd95601c45eb",

@@ -2018,4 +2018,4 @@ In [REPOSITORY], review postlaunch learning for [RELEASE and EVIDENCE]. Read app
 
 Package availability, invocation policy, and observed behavior are separate. Client support is recorded by date in docs/client-candidate-v0.19.0.md. Historical names are lookup terms, never extra installed copies.
 
-Source revision: `b3bf0bd57500630ec2914c4821e6b39220cbdf63`. File hashes: `catalog.json` alongside this guide.
+Source revision: `356259992a6e136db64e9945172910e51b61676e`. File hashes: `catalog.json` alongside this guide.

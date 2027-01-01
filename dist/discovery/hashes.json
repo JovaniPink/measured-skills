@@ -1,8 +1,8 @@
 {
-  "dist/discovery/search.js": "bf628f3ddd6a9dc272fdb4712e3b77e52bf4a23a16925ccefcf394e6320901d2",
-  "dist/discovery/catalog.json": "d8901490cc4f1f55aef25f676b7b8aa69192234de0a6e62f468eab8cf11e6838",
-  "dist/discovery/guide.md": "e6604f212390fd54ad8b2d7e74a97296b422058e3da751795114d3b2d4ac6acc",
-  "dist/discovery/index.html": "a636a28a945abfded3d2c77debe24b9c255d5b4dee6e31fdaba1c72264ba9e8e",
+  "dist/discovery/search.js": "2888d3902721902a9938a1b2cd2b46af08c822ed30e7e8d7c5edf0abdc0926e7",
+  "dist/discovery/catalog.json": "6bb718c4e33af5a35b0e68945ea5e3d4f491fd1864e33d37ce9e65c0d128a431",
+  "dist/discovery/guide.md": "4eca78c84f645ba4f86ca8c03a644764c5894a2ae29fd1043c72e81a62cad166",
+  "dist/discovery/index.html": "c1f2e1054260a5dd7fba7adc29b2da108cd96bc531a3115ef5b10c8b03a15887",
   "skills/choose-workflow/references/workflow-index.md": "cf7322211c54ba36a79a0d088e786f7ec165c6277cab1c95c921dfe7a69272cf",
   "docs/skill-catalog-reader-guide.md": "1dd104e84080f6f83c6eec861d0fbf3f49d189b9d541e043d2a05037cfd88074"
 }
