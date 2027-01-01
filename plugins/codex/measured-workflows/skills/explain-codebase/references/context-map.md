@@ -10,6 +10,8 @@ measurement.
    will be reused. Do not collect unrelated or sensitive files.
 2. Trace entrypoints to state owners and downstream effects. Cite real paths and
    symbols for interfaces, callers, configuration, persistence, and failure paths.
+   Label each disputed edge with its direction and evidence. Keep component IDs
+   across renames. A diagram of possible calls cannot establish observed traffic.
 3. Separate canonical sources, generated projections, tests, fixtures, and proposed
    designs. Identify the authority for each important state transition.
 4. Find check commands in repository instructions and configuration. Label commands

@@ -24,7 +24,18 @@ Read [context map](references/context-map.md) when the explanation must support 
 3. Trace control flow and data flow separately. Name validation, transformations, persistence, concurrency, retries, and error paths where present.
 4. Cite concrete files and symbols. Distinguish runtime code from tests, fixtures, generated output, documentation, and proposed designs.
 5. Verify important claims through tests, call sites, configuration, or safe execution when appropriate and authorized.
-6. Explain the smallest coherent model first, then add edge cases and uncertainty.
+6. Check each material claim against the evidence below. Explain the smallest coherent model first, then add edge cases and uncertainty.
+
+## What the evidence supports
+
+- **Source** shows what a path can do. Cite the caller, callee, condition, and direction of data flow. A call alone proves neither execution nor success.
+- **Configuration** shows what would be selected under stated inputs. Check defaults, overrides, and flags before naming the effective choice.
+- **Test** code describes an expectation. A passing result covers only the exercised assertions, revision, environment, and test doubles.
+- **Runtime** requires an observed execution. Tie a result to its request or trace, environment, and time. Distinguish an attempt from a completed effect.
+- **Deployment** records can identify a deployed revision. Check traffic separately. Tie a live trace to the serving revision to show the path ran. Claim success only when the trace or a linked result confirms the effect.
+- **Unknown** applies when a link is missing or sources conflict. State the narrow fact supported, what is unresolved, and which observation would settle it.
+
+For a change, compare both revisions and check any map against each one. Follow stable IDs through renames. Say which relationships changed and which stayed the same. Keep conclusions local to the inspected callers.
 
 ## Boundaries
 
@@ -44,6 +55,6 @@ Lead with a plain-language summary, then provide `Entrypoints`, `Flow`, `State a
 
 Synthetic example; not an observed client result.
 
-Input: Requests enter Router, call InvoiceService, and persist through InvoiceStore.
+In `preview.py`, `render_preview` calls `resize` only when an image exceeds the width limit. A passing unit test replaces `resize` with a spy and checks its arguments.
 
-Output: Router handles transport, InvoiceService applies invoice rules, and InvoiceStore owns persistence. Those observed calls define the current request path.
+The test shows that the oversized sample reached the resize call. It says nothing about the dimensions of a real output file. To confirm a live resize, match a trace from the serving revision to the image it produced and check that image's width.

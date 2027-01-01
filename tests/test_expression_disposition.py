@@ -136,16 +136,30 @@ class ExpressionDispositionTests(unittest.TestCase):
         mapping = {r['old_id']: r['new_id'] for r in json.loads((ROOT / 'catalog/migrations/0.18-to-0.19.json').read_text())['entries']}
         additions = set(current) - {mapping[n] for n in historical}
         self.assertEqual({'review-engineering-prompt', 'choose-workflow', 'design-web-motion', 'draft-prompt'}, additions)
-        delta = json.loads((ROOT / 'docs/audits/post-acceptance-delta-2026-10-20.json').read_text())
+        # The closed ledger ends at the release. Verify both sides of any later edit.
+        live = json.loads((ROOT / 'docs/audits/delta-ledger-after-0.19.0.json').read_text())
+        baseline = live['release_baseline']
+        delta = json.loads((ROOT / baseline['closed_ledger']).read_text())
         self.assertFalse(delta['new_maintainer_acceptance'])
+        self.assertFalse(live['new_maintainer_acceptance'])
         for name in additions:
             self.assertEqual('original', current[name]['implementation_method'])
             for path in (ROOT / 'skills' / name).rglob('*'):
                 if path.is_file():
-                    record = delta['changes'][path.relative_to(ROOT).as_posix()]
+                    relative = path.relative_to(ROOT).as_posix()
+                    record = delta['changes'][relative]
                     self.assertIsNone(record['before_sha256'])
-                    self.assertEqual(digest(path.read_bytes()), record['after_sha256'])
+                    released = digest(git('show', baseline['revision'] + ':' + relative))
+                    self.assertEqual(released, record['after_sha256'], relative)
                     self.assertTrue(record['expression_and_license_review'])
+                    actual = digest(path.read_bytes())
+                    if actual == released:
+                        self.assertNotIn(relative, live['changes'])
+                    else:
+                        change = live['changes'][relative]
+                        self.assertEqual(released, change['before_sha256'], relative)
+                        self.assertEqual(actual, change['after_sha256'], relative)
+                        self.assertTrue(change['expression_and_license_review'])
 
     def test_historical_inventory_tampering_still_fails(self) -> None:
         self.audit['skills'].pop()

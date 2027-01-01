@@ -291,6 +291,15 @@ class VisualExport(unittest.TestCase):
             self.assertIn('The new call skips the service that rule W2 requires.',
                           (ROOT / 'docs/visual-explanations.md').read_text())
 
+    def test_explanation_pack_withholds_the_report_delivery_example(self) -> None:
+        # AC-03 and its current-map variant use the same call sites. The skill
+        # receives the question separately and must not supply its solution.
+        folder = 'packs/study-explain-codebase/skills/explain-codebase/'
+        contents = b'\n'.join(value for path, value in self.wave.items() if path.startswith(folder))
+        self.assertIn(b'# Codebase Explanation', contents)
+        for call in (b'printer.print_report', b'archive.store'):
+            self.assertNotIn(call, contents)
+
     def test_study_packs_copy_the_tracked_skill_bytes(self) -> None:
         for name, folder in self.study['skills'].items():
             for path in sorted((ROOT / folder).rglob('*')):

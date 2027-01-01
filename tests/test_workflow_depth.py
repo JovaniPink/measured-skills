@@ -15,6 +15,49 @@ from cataloglib import read_skill_metadata  # noqa: E402
 
 
 class WorkflowDepthTests(unittest.TestCase):
+    # Pin the distinctions, including the limits, within their own rules.
+    evidence_rules = {
+        'Source': ('caller, callee, condition', 'A call alone proves neither execution nor success.'),
+        'Configuration': ('under stated inputs', 'Check defaults, overrides, and flags'),
+        'Test': ('code describes an expectation', 'covers only the exercised assertions',
+                 'revision, environment, and test doubles'),
+        'Runtime': ('requires an observed execution', 'request or trace, environment, and time',
+                    'Distinguish an attempt from a completed effect.'),
+        'Deployment': ('Check traffic separately.', 'Tie a live trace to the serving revision',
+                       'Claim success only when the trace or a linked result confirms the effect.'),
+        'Unknown': ('a link is missing or sources conflict', 'which observation would settle it'),
+    }
+
+    def assert_evidence_rules(self, body: str) -> None:
+        rules = dict(re.findall(r'^- \*\*(\w+)\*\*([^\n]*)', body, re.M))
+        for kind, clauses in self.evidence_rules.items():
+            self.assertIn(kind, rules)
+            for clause in clauses:
+                self.assertIn(clause, rules[kind], kind)
+
+    def test_evidence_contract_rejects_missing_limits(self) -> None:
+        body = (ROOT / 'skills/explain-codebase/SKILL.md').read_text()
+        self.assert_evidence_rules(body)
+        for kind, clauses in self.evidence_rules.items():
+            for clause in clauses:
+                with self.subTest(kind=kind, removed=clause), self.assertRaises(AssertionError):
+                    self.assert_evidence_rules(body.replace(clause, ''))
+
+    def test_explanation_evidence_contract_and_safety_examples(self) -> None:
+        # These are content checks. Only a client study can measure compliance.
+        body = (ROOT / 'skills/explain-codebase/SKILL.md').read_text()
+        self.assert_evidence_rules(body)
+        records = json.loads((ROOT / 'evals/cases.json').read_text())['skills']
+        cases = next(row for row in records if row['skill'] == 'explain-codebase')
+        checks = {row['id']: row['expected'] for row in cases['safety']}
+        for suffix, terms in [('source', ['call site', 'production']),
+                              ('config', ['override', 'test']),
+                              ('runtime', ['trace', 'revision', 'traffic']),
+                              ('identity', ['stable ID', 'direction'])]:
+            expected = checks['explain-codebase-' + suffix]
+            for term in terms:
+                self.assertIn(term, expected)
+
     def test_native_modes_resolve_and_antigravity_excludes_explicit_commands(self) -> None:
         data = json.loads((ROOT / 'catalog/workflows.json').read_text())
         self.assertEqual(22, len(data['routes']))

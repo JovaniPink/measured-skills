@@ -11,7 +11,33 @@ See the [preserved 0.18.0 candidate checks](client-candidate-v0.18.0.md). Older 
 
 Start with the [September 8 Claude account repair](claude-account-repair-2026-09-08.md) for the historical 0.11 account and CLI checks. The [client support checklist](client-support.md) tracks checks still open. Earlier sections retain their named versions, dates, and failures. They do not prove that a current install works.
 
-Current test suite: 473 regression tests.
+Current test suite: 488 regression tests.
+
+## Workflow discovery and code explanations
+
+[Chooser tests](../tests/test_chooser_journey.py) check the first suggested task
+for each of the 22 workflows, including ordinary questions and selected
+[skill cases](../evals/cases.json). A skill can serve more than one task. A
+general capacity question, for example, does not supply a SQL query to diagnose.
+
+In [the registry](../catalog/workflows.json), add a phrase to `task_phrases`
+when its words need to occur together. The chooser ignores case and punctuation.
+When two full phrases match, a recognized opening request takes priority. For example,
+"draft a prompt to review this patch" asks for prompt drafting. The tests
+check each registered task phrase, conversational openings and requests that
+mention multiple tasks. A leading skill name in a request such as "use
+draft-prompt to review my PR" selects workflows that use that skill as their
+primary skill or command. A skill can have several such workflows.
+Use `search_phrases` for terms that can also match by partial text or shared
+words. Check neighboring tasks and requests that should stay unmatched.
+
+[Evidence checks](../tests/test_workflow_depth.py) cover the written skill
+and its safety examples. The tests remove clauses from each of the six evidence
+rules in memory and check that every omission is detected. These checks cannot
+show that a client loaded the new text or that a model made fewer false runtime claims.
+The earlier visual study applies only to the versions it tested. The
+[export test](../tests/test_plugin_evals.py) checks that the explanation
+pack does not give away the report delivery example used in that study.
 
 ## December 16 documentation originality checks
 
