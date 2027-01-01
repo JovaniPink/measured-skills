@@ -80,8 +80,8 @@
     },
     "docs/validation-evidence.md": {
       "before_sha256": "2558d5d0c9c1e2368880d0cadc4fdc420600cee8cee513e395364d2b320e0977",
-      "after_sha256": "ecd4b3e33a2d8cdc0dfdc5fe996cc30dd6f3e893ac08b4403048823235d466eb",
-      "expression_and_license_review": "December 16, 2026. Original project documentation and regression-guard update: added five-layer rule placement, investigation/implementation separation, model-upgrade subtraction, repository playbook and dated-scope guidance, multi-loop backpressure and single-writer guardrails, diff-first cold reads, comprehension-debt guidance, December 16 official vendor prompting notes, editorial originality rule, and documentation originality guard tests; removed third-party individual names, personal blogs, forum links, and benchmark-paper attributions across project docs. Zero changes to skills, plugins, ZIPs, discovery bytes, or maintainer acceptance. Existing MIT terms unchanged. December 31, 2026. Original project tooling and test changes: read release-manifest source bytes in one batch, and point historical source-review checks at their reviewed revisions so a later re-review can pass. No third-party expression added. Reviewed original guidance on whole task phrases, regression coverage, and limits of local checks. Existing MIT terms unchanged. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased. December 31, 2026. Updated the test count and linked the seven offline review comparison v2 checks. The original pilot results and MIT terms are unchanged."
+      "after_sha256": "afc9dcf81debade2024839e08bb56f990daa1629a567d48e57d530eb10fae6cd",
+      "expression_and_license_review": "December 16, 2026. Original project documentation and regression-guard update: added five-layer rule placement, investigation/implementation separation, model-upgrade subtraction, repository playbook and dated-scope guidance, multi-loop backpressure and single-writer guardrails, diff-first cold reads, comprehension-debt guidance, December 16 official vendor prompting notes, editorial originality rule, and documentation originality guard tests; removed third-party individual names, personal blogs, forum links, and benchmark-paper attributions across project docs. Zero changes to skills, plugins, ZIPs, discovery bytes, or maintainer acceptance. Existing MIT terms unchanged. December 31, 2026. Original project tooling and test changes: read release-manifest source bytes in one batch, and point historical source-review checks at their reviewed revisions so a later re-review can pass. No third-party expression added. Reviewed original guidance on whole task phrases, regression coverage, and limits of local checks. Existing MIT terms unchanged. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased. December 31, 2026. Updated the test count and linked the seven offline review comparison v2 checks. The original pilot results and MIT terms are unchanged. January 1, 2027. Recorded the integrated suite inventory and eight additional offline comparison checks. Original project material under the existing MIT terms."
     },
     "docs/visual-explanations.md": {
       "before_sha256": null,
@@ -590,8 +590,8 @@
     },
     "evals/review-comparison-v2/README.md": {
       "before_sha256": null,
-      "after_sha256": "230c87374ec96d451c51011b5811e286bab5be470e26260b1a822f105ee00eea",
-      "expression_and_license_review": "Reviewed the project's synthetic review cases and original offline patch checks. The v1 evidence and MIT terms stay unchanged. No third-party code, private results or trial execution."
+      "after_sha256": "c78c07a1e86ae22b09099dbf8aa4b02879aebe3d183584f82f07857fe09488be",
+      "expression_and_license_review": "Reviewed the project's synthetic review cases and original offline patch checks. The v1 evidence and MIT terms stay unchanged. No third-party code, private results or trial execution. January 1, 2027. Documented fixed study inputs and validation before packet creation. Original project material under the existing MIT terms."
     },
     "evals/review-comparison-v2/cases/rc-01-missing-tenant-scope.json": {
       "before_sha256": null,
@@ -640,8 +640,8 @@
     },
     "scripts/review_comparison.py": {
       "before_sha256": "bf17fc10bb201ce16ec411fb4b56d55210fd26fa98c14c3033dc349e477f295b",
-      "after_sha256": "fed668e0f40b18b12b61d15301f73d4c547a29741bbd921396714429b1fd3e2f",
-      "expression_and_license_review": "Reviewed the project's synthetic review cases and original offline patch checks. The v1 evidence and MIT terms stay unchanged. No third-party code, private results or trial execution."
+      "after_sha256": "a4300f6992f773b9160876a513b8b0957cff2a4f2fe31d75be1469223b19b6f5",
+      "expression_and_license_review": "Reviewed the project's synthetic review cases and original offline patch checks. The v1 evidence and MIT terms stay unchanged. No third-party code, private results or trial execution. January 1, 2027. Bound each kit to its reviewed manifest and hardened offline patch and packet validation. Original project material under the existing MIT terms."
     },
     "scripts/validate.py": {
       "before_sha256": "e546094b85931f06cf857ab333a625a407d0b03a44fff24431def893fac19d14",
@@ -650,8 +650,8 @@
     },
     "tests/test_review_comparison.py": {
       "before_sha256": "12d3636d79ffeccadaf82a0723eb6fd9ac7a2067400e4c740924be0a7a46eef5",
-      "after_sha256": "cafa289ffd664f6b34ae0550f0bc4cec2c329262d69096c08e77f94ac3ffdc95",
-      "expression_and_license_review": "Reviewed the project's synthetic review cases and original offline patch checks. The v1 evidence and MIT terms stay unchanged. No third-party code, private results or trial execution."
+      "after_sha256": "de3d1541351fb01ff730566df194ca4cffba2c9a5de515ecb063c107c582c684",
+      "expression_and_license_review": "Reviewed the project's synthetic review cases and original offline patch checks. The v1 evidence and MIT terms stay unchanged. No third-party code, private results or trial execution. January 1, 2027. Added regression checks for input drift, Git isolation and the original displayed changes. Original project material under the existing MIT terms."
     }
   }
 }

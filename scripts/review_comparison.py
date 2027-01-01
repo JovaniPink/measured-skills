@@ -12,6 +12,7 @@ from datetime import date
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -21,6 +22,12 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 STUDY_IDS = {'v1': 'review-comparison-2026-11-v1', 'v2': 'review-comparison-2026-11-v2'}
+# Bind each study to the reviewed prompts, case inventory and hashes. A rewritten
+# patch and preimage can agree with each other while changing the comparison.
+MANIFEST_SHA256 = {
+    'v1': '5a6571d69b88709c867268fdbd428ed3fbc6ca7b51a5034466146b20a014726b',
+    'v2': '11d9733b3133325a271c40a492377360fdedfb469666ac7d655cd43abecb9769',
+}
 KITS = {version: ROOT / 'evals' / f'review-comparison-{version}' for version in STUDY_IDS}
 KIT = KITS['v1']
 MANIFEST = KIT / 'study.json'
@@ -157,6 +164,8 @@ def workspace_hash(case_data: dict[str, Any]) -> str:
 
 
 HUNK_HEADER = re.compile(r'-(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@(?: .*)?')
+# A removal can start with "--- ". Require both file headers and a hunk.
+FILE_HEADER = re.compile(r'^--- (?=.+\n\+\+\+ b/.+\n@@ )', re.MULTILINE)
 
 
 def check_hunks(patch: str, base: str, head: str) -> None:
@@ -178,6 +187,8 @@ def check_hunks(patch: str, base: str, head: str) -> None:
         new = [line[1:] for line in lines if line[0] != '-']
         if (old_count, new_count) != (len(old), len(new)):
             raise ValueError(f'hunk counts {old_count}/{new_count} disagree with {len(old)}/{len(new)} displayed')
+        if old == new:
+            raise ValueError('hunk makes no change')
         # Empty ranges name the line before the insertion or deletion.
         i = old_start - int(old_count > 0)
         j = new_start - int(new_count > 0)
@@ -194,6 +205,16 @@ def check_hunks(patch: str, base: str, head: str) -> None:
         raise ValueError('unpatched content differs between base and head')
 
 
+def git_apply_env(directory: Path) -> dict[str, str]:
+    """Keep the calling repository, index and personal apply settings out of fixture checks."""
+    return {
+        'PATH': os.environ.get('PATH', os.defpath),
+        'GIT_CONFIG_GLOBAL': os.devnull,
+        'GIT_CONFIG_SYSTEM': os.devnull,
+        'GIT_CEILING_DIRECTORIES': str(directory.resolve().parent),
+    }
+
+
 def check_git_apply(patch: str, files: dict[str, str | None], *, reverse: bool) -> None:
     """Ask Git to check the changed files in isolation. Never apply to the checkout."""
     command = ['git', 'apply', '--check']
@@ -208,9 +229,28 @@ def check_git_apply(patch: str, files: dict[str, str | None], *, reverse: bool) 
                 target = Path(tmp) / path
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(content.encode('utf-8'))
-        result = subprocess.run(command, cwd=tmp, input=patch.encode('utf-8'), capture_output=True)
+        result = subprocess.run(
+            command, cwd=tmp, env=git_apply_env(Path(tmp)), input=patch.encode('utf-8'), capture_output=True, timeout=10
+        )
         if result.returncode:
             raise ValueError(f'{" ".join(command)} failed: {result.stderr.decode(errors="replace").strip()}')
+
+
+def check_packet_paths(files: dict[str, str]) -> None:
+    """Reject aliases and paths that would overwrite a file in a reviewer packet."""
+    names = {'change.diff', 'requirement.md'}
+    for name in files:
+        path = Path(name)
+        key = name.casefold()
+        if (
+            not path.parts or path.is_absolute() or path.as_posix() != name or '\\' in name
+            or '..' in path.parts or '.git' in Path(key).parts or key in names
+        ):
+            raise ValueError(f'unsafe or conflicting packet path: {name}')
+        names.add(key)
+    for name in names:
+        if any(parent.as_posix() in names for parent in Path(name).parents):
+            raise ValueError(f'packet path conflicts with a file: {name}')
 
 
 def check_patch(case: dict[str, Any]) -> None:
@@ -218,12 +258,13 @@ def check_patch(case: dict[str, Any]) -> None:
     patch = case.get('diff')
     bases = case.get('base_files')
     heads = case['head_files']
-    if not isinstance(patch, str) or not patch.endswith('\n') or not patch.startswith('--- '):
+    check_packet_paths(heads)
+    if not isinstance(patch, str) or not patch.endswith('\n') or not FILE_HEADER.match(patch):
         raise ValueError('expected a newline-terminated unified diff')
     if not isinstance(bases, dict) or not bases:
         raise ValueError('base_files must map each changed path to its old content or null')
     remaining = set(bases)
-    for section in re.split(r'(?m)^--- ', patch)[1:]:
+    for section in FILE_HEADER.split(patch)[1:]:
         source, _, rest = section.partition('\n')
         target, _, hunks = rest.partition('\n')
         path = target.removeprefix('+++ b/')
@@ -251,21 +292,28 @@ def check_kit(kit: Path = KIT) -> list[str]:
     manifest_path = kit / 'study.json'
     if not manifest_path.is_file():
         return [f'missing review-comparison manifest: {manifest_path}']
-    raw_manifest = manifest_path.read_text(encoding='utf-8')
+    try:
+        raw_manifest = manifest_path.read_bytes()
+        manifest = json.loads(raw_manifest)
+    except (OSError, ValueError) as exc:
+        return [f'invalid review-comparison manifest: {exc}']
+    if not isinstance(manifest, dict):
+        return ['review-comparison manifest must be an object']
     if not raw_manifest.isascii():
         errors.append('review-comparison manifest must be ASCII')
-    manifest: dict[str, Any] = json.loads(raw_manifest)
     if manifest.get('format_version') != 1:
         errors.append('review-comparison format_version must be 1')
     study_id = manifest.get('study_id')
     version = next((v for v, identity in STUDY_IDS.items() if identity == study_id), None)
     if version is None or any(kit.name == path.name and v != version for v, path in KITS.items()):
         errors.append('unexpected review-comparison study_id')
+    elif sha256_bytes(raw_manifest) != MANIFEST_SHA256[version]:
+        errors.append(f'{version} manifest drift: expected the frozen study and case hashes')
     if manifest.get('status') != 'prepared_not_run':
         errors.append('review-comparison status must remain prepared_not_run')
     if manifest.get('execution_authorized') is not False:
         errors.append('review-comparison execution_authorized must remain false in committed manifest')
-    if tuple(manifest.get('arms', [])) != ARMS:
+    if manifest.get('arms') != list(ARMS):
         errors.append('review-comparison arms must match ordinary_baseline, structured_request, structured_plus_skills')
     prompts = manifest.get('arm_prompts', {})
     if not isinstance(prompts, dict) or set(prompts) != set(ARMS):
@@ -275,8 +323,8 @@ def check_kit(kit: Path = KIT) -> list[str]:
             if not isinstance(text, str) or not text.strip() or not text.isascii():
                 errors.append(f'review-comparison arm_prompt invalid: {arm}')
     cases = manifest.get('cases', [])
-    if not isinstance(cases, list) or len(cases) < 6:
-        return errors + ['review-comparison manifest must declare at least 6 cases']
+    if not isinstance(cases, list) or len(cases) != 8:
+        return errors + ['review-comparison manifest must declare exactly 8 cases']
     seen_ids: set[str] = set()
     declared_files: set[str] = set()
     for entry in cases:
@@ -284,8 +332,8 @@ def check_kit(kit: Path = KIT) -> list[str]:
             errors.append('review-comparison case entry must be an object')
             continue
         cid = entry.get('id')
-        if not isinstance(cid, str) or not cid:
-            errors.append('review-comparison case missing id')
+        if not isinstance(cid, str) or not re.fullmatch(r'rc-[0-9]{2}-[a-z0-9-]+', cid):
+            errors.append('invalid review-comparison case id')
             continue
         if cid in seen_ids:
             errors.append(f'duplicate review-comparison case id: {cid}')
@@ -296,12 +344,19 @@ def check_kit(kit: Path = KIT) -> list[str]:
         if not case_path.is_file():
             errors.append(f'missing review-comparison case file: {case_path.name}')
             continue
-        raw_case = case_path.read_bytes()
-        if not raw_case.decode('utf-8').isascii():
+        try:
+            raw_case = case_path.read_bytes()
+            case_data = json.loads(raw_case)
+        except (OSError, ValueError) as exc:
+            errors.append(f'{cid}: invalid case file: {exc}')
+            continue
+        if not isinstance(case_data, dict):
+            errors.append(f'{cid}: case must be an object')
+            continue
+        if not raw_case.isascii():
             errors.append(f'non-ASCII review-comparison case: {cid}')
         if sha256_bytes(raw_case) != entry.get('case_sha256'):
             errors.append(f'case_sha256 drift for {cid}')
-        case_data: dict[str, Any] = json.loads(raw_case.decode('utf-8'))
         fields = ('id', 'category', 'requirement', 'diff', 'head_files', 'oracle', 'disconfirmation_notes')
         missing = [field for field in fields if field not in case_data]
         if missing:
@@ -309,6 +364,8 @@ def check_kit(kit: Path = KIT) -> list[str]:
             continue
         if case_data.get('id') != cid:
             errors.append(f'{cid}: case id mismatch')
+        if case_data['category'] != entry.get('category'):
+            errors.append(f'{cid}: category mismatch')
         head_files = case_data.get('head_files')
         if not isinstance(head_files, dict) or not head_files:
             errors.append(f'{cid}: head_files must be a non-empty mapping')
@@ -323,7 +380,7 @@ def check_kit(kit: Path = KIT) -> list[str]:
             if version == 'v2' and all(isinstance(value, str) for value in head_files.values()):
                 try:
                     check_patch(case_data)
-                except (ValueError, OSError) as exc:
+                except (ValueError, OSError, subprocess.TimeoutExpired) as exc:
                     errors.append(f'{cid}: {exc}')
         oracle = case_data.get('oracle')
         if not isinstance(oracle, dict) or not isinstance(oracle.get('has_planted_defect'), bool):
@@ -339,6 +396,9 @@ def check_kit(kit: Path = KIT) -> list[str]:
 
 def materialize_case(case_id: str, out_dir: Path, kit: Path = KIT) -> str:
     """Write only the client-visible fixture files (no oracle or disconfirmation notes)."""
+    errors = check_kit(kit)
+    if errors:
+        raise ValueError('; '.join(errors))
     manifest = load_manifest(kit / 'study.json')
     known = {entry['id'] for entry in manifest['cases']}
     if case_id not in known:
@@ -362,9 +422,11 @@ def lint_receipts(receipts: list[dict[str, Any]], kit: Path = KIT) -> list[str]:
     """Structural completeness lint ONLY. Never establishes finding truth or quality."""
     if not isinstance(receipts, list) or not receipts:
         return ['receipts must be a non-empty JSON list']
+    errors = check_kit(kit)
+    if errors:
+        return errors
     manifest = load_manifest(kit / 'study.json')
     case_index = {entry['id']: entry for entry in manifest['cases']}
-    errors: list[str] = []
     seen_cells: set[tuple[str, str, int]] = set()
     synthetic_flags: set[bool] = set()
     for idx, rec in enumerate(receipts):
@@ -539,4 +601,8 @@ def main() -> int:
 
 
 if __name__ == '__main__':
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except (OSError, ValueError) as exc:
+        print(f'ERROR: {exc}', file=sys.stderr)
+        raise SystemExit(1)

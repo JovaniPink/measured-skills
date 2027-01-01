@@ -11,7 +11,15 @@ See the [preserved 0.18.0 candidate checks](client-candidate-v0.18.0.md). Older 
 
 Start with the [September 8 Claude account repair](claude-account-repair-2026-09-08.md) for the historical 0.11 account and CLI checks. The [client support checklist](client-support.md) tracks checks still open. Earlier sections retain their named versions, dates, and failures. They do not prove that a current install works.
 
-Current test suite: 495 regression tests.
+Current test suite: 503 regression tests.
+
+## January 1 review comparison integrity checks
+
+Eight more [offline tests](../tests/test_review_comparison.py) check the
+[v2 kit](../evals/review-comparison-v2/README.md) against the text shown in
+the original pilot. They cover changes to both sides of a comparison,
+altered study inputs, invalid packets and receipts, malformed files,
+conflicting paths, Git settings and hunk boundaries. The trial remains unrun.
 
 ## December 31 review comparison fixture checks
 

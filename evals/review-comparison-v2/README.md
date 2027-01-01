@@ -43,6 +43,16 @@ declared positions. It runs `git apply --check` against the base and
 The tests also reverse each materialized patch, compare the entire base tree,
 apply it forward and compare every restored byte.
 
+Each version has a pinned manifest hash in the checker. This protects the
+prompts, case list and recorded hashes even if someone edits a patch and its
+old file together and recalculates the hashes. A regression test separately
+reconstructs each old file from the displayed v1 lines. Use a new version
+for a changed comparison.
+
+Materialization, receipt checks and summaries verify the selected kit first.
+The packet check rejects file names that would overwrite the requirement or
+diff. Git checks use temporary files and ignore local repository settings.
+
 Omitting `--kit` selects v1, including its historical hash-only patch checks.
 Use `--kit v2` for v2 receipt linting and summaries as well. Keep the two
 study IDs separate even for rc-03. No command above runs a review.

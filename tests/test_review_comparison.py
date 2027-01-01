@@ -3,13 +3,16 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
 from typing import Any
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -19,6 +22,121 @@ V2 = ROOT / 'evals' / 'review-comparison-v2'
 
 
 class CorrectedComparisonTests(unittest.TestCase):
+    def test_base_files_follow_the_pilot_text_even_where_headers_were_wrong(self) -> None:
+        for row in rc.load_manifest()['cases']:
+            cid = row['id']
+            pilot = rc.load_case(cid)
+            expected: dict[str, str | None] = {}
+            # The pilot shows one contiguous region per file. Use its actual lines.
+            for section in re.split(r'(?m)^--- a/', pilot['diff'])[1:]:
+                name, _, _, *body = section.splitlines(keepends=True)
+                name = name.strip()
+                head = pilot['head_files'][name]
+                new = ''.join(line[1:] for line in body if line[0] in ' +')
+                old = ''.join(line[1:] for line in body if line[0] in ' -')
+                self.assertEqual(1, head.count(new), (cid, name))
+                expected[name] = head.replace(new, old) or None
+            self.assertEqual(expected, rc.load_case(cid, V2)['base_files'], cid)
+
+    def test_consistent_rewrite_of_both_patch_and_base_is_still_fixture_drift(self) -> None:
+        for change in ('remove consumer', 'change old status'):
+            with self.subTest(change=change), tempfile.TemporaryDirectory() as tmp:
+                kit = Path(tmp) / V2.name
+                shutil.copytree(V2, kit)
+                manifest = rc.load_manifest(kit / 'study.json')
+                row = next(e for e in manifest['cases'] if e['id'] == 'rc-05-mixed-version-rollout')
+                case = rc.load_case(row['id'], kit)
+                path = 'app/consumer.py'
+                if change == 'remove consumer':
+                    case['diff'] = case['diff'].split(f'--- a/{path}')[0]
+                    del case['base_files'][path]
+                else:
+                    case['diff'] = case['diff'].replace('{"queued"', '{"waiting"')
+                    case['base_files'][path] = case['base_files'][path].replace('queued', 'waiting')
+                rc.check_patch(case)
+                raw = (json.dumps(case, indent=2) + '\n').encode()
+                (kit / 'cases' / (row['id'] + '.json')).write_bytes(raw)
+                row.update(case_sha256=rc.sha256_bytes(raw), workspace_sha256=rc.workspace_hash(case))
+                (kit / 'study.json').write_text(json.dumps(manifest, indent=2) + '\n')
+                self.assertTrue(any('manifest drift' in e for e in rc.check_kit(kit)))
+
+    def test_frozen_study_rejects_a_dropped_case_or_changed_design(self) -> None:
+        for change in ('drop case', 'prompt', 'category'):
+            with self.subTest(change=change), tempfile.TemporaryDirectory() as tmp:
+                kit = Path(tmp) / V2.name
+                shutil.copytree(V2, kit)
+                manifest = rc.load_manifest(kit / 'study.json')
+                if change == 'drop case':
+                    row = manifest['cases'].pop()
+                    (kit / 'cases' / (row['id'] + '.json')).unlink()
+                elif change == 'prompt':
+                    manifest['arm_prompts']['structured_request'] = 'Review the change.'
+                else:
+                    manifest['cases'][0]['category'] = 'clean_control'
+                (kit / 'study.json').write_text(json.dumps(manifest, indent=2) + '\n')
+                self.assertTrue(rc.check_kit(kit))
+
+    def test_invalid_kit_cannot_write_a_packet_or_accept_receipts(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            kit = Path(tmp) / V2.name
+            shutil.copytree(V2, kit)
+            receipt = sample_receipt(case_id='rc-03-idempotent-retry')
+            receipt['study_id'] = rc.load_manifest(kit / 'study.json')['study_id']
+            path = kit / 'cases' / (receipt['case_id'] + '.json')
+            path.write_bytes(path.read_bytes() + b'\n')
+            out = Path(tmp) / 'packet'
+            with self.assertRaisesRegex(ValueError, 'case_sha256'):
+                rc.materialize_case(receipt['case_id'], out, kit)
+            self.assertFalse(out.exists())
+            self.assertTrue(rc.lint_receipts([receipt], kit))
+            with self.assertRaises(ValueError):
+                rc.summarize_receipts([receipt], kit)
+
+    def test_malformed_kit_files_report_errors(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            kit = Path(tmp) / V2.name
+            shutil.copytree(V2, kit)
+            for path in (kit / 'study.json', next((kit / 'cases').glob('*.json'))):
+                original = path.read_bytes()
+                for raw in (b'null', b'[]', b'{', b'\xff'):
+                    with self.subTest(file=path.name, raw=raw):
+                        path.write_bytes(raw)
+                        self.assertTrue(rc.check_kit(kit))
+                path.write_bytes(original)
+
+    def test_no_op_hunk_and_colliding_packet_names_are_invalid(self) -> None:
+        case = rc.load_case('rc-05-mixed-version-rollout', V2)
+        case['base_files']['app/consumer.py'] = case['head_files']['app/consumer.py']
+        case['diff'] = case['diff'].replace('{"queued"', '{"pending_dispatch"')
+        with self.assertRaisesRegex(ValueError, 'no change'):
+            rc.check_patch(case)
+        for path in ('CHANGE.diff', 'requirement.md', './app/consumer.py', '.git/config'):
+            with self.subTest(path=path):
+                case = rc.load_case('rc-05-mixed-version-rollout', V2)
+                case['head_files'][path] = 'extra\n'
+                with self.assertRaisesRegex(ValueError, 'path'):
+                    rc.check_patch(case)
+
+    def test_git_checks_ignore_the_callers_apply_configuration(self) -> None:
+        overrides = {'GIT_CONFIG_COUNT': '1', 'GIT_CONFIG_KEY_0': 'apply.whitespace', 'GIT_CONFIG_VALUE_0': 'invalid'}
+        with patch.dict(os.environ, overrides):
+            rc.check_patch(rc.load_case('rc-04-tautological-test', V2))
+
+    def test_header_like_content_does_not_hide_the_next_hunk(self) -> None:
+        case: dict[str, Any] = {
+            'base_files': {'test.txt': 'first\n-- archived\nmiddle\nstable\nfourth\nold\nend\n'},
+            'head_files': {'test.txt': 'first\n++ current\nmiddle\nstable\nfourth\nnew\nend\n'},
+            'diff': (
+                '--- a/test.txt\n+++ b/test.txt\n'
+                '@@ -1,3 +1,3 @@\n first\n--- archived\n+++ current\n middle\n'
+                '@@ -5,3 +5,3 @@\n fourth\n-old\n+new\n end\n'
+            ),
+        }
+        rc.check_patch(case)
+        case['diff'] = case['diff'].replace('+5,3', '+5,2')
+        with self.assertRaisesRegex(ValueError, 'hunk counts'):
+            rc.check_patch(case)
+
     def test_v2_preserves_the_pilot_comparison_and_separates_receipts(self) -> None:
         self.assertEqual([], rc.check_kit(V2))
         original = rc.load_manifest()
@@ -127,7 +245,10 @@ class CorrectedComparisonTests(unittest.TestCase):
                 self.assert_snapshot(out, head)
                 for flags, expected in ((['--reverse'], base), ([], head)):
                     for mode in (['--check'], []):
-                        subprocess.run(['git', 'apply', *flags, *mode, 'CHANGE.diff'], cwd=out, check=True)
+                        subprocess.run(
+                            ['git', 'apply', *flags, *mode, 'CHANGE.diff'],
+                            cwd=out, env=rc.git_apply_env(out), check=True, timeout=10,
+                        )
                     self.assert_snapshot(out, expected)
 
     def test_cli_keeps_v1_as_default_and_selects_v2_explicitly(self) -> None:
