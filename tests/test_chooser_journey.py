@@ -242,6 +242,31 @@ class JourneySearchTests(unittest.TestCase):
         self.assertEqual({r['id'] for r in current_catalog()['routes']}, set(cases.values()))
         self.assert_first_routes(cases)
 
+    def test_review_replies_outrank_the_subject_of_the_comment(self) -> None:
+        self.assert_first_routes({
+            'Can we reply to the reviewer about duplicate writes?': 'resolve-feedback',
+            'Respond to the reviewer about duplicate writes': 'resolve-feedback',
+            'Draft a response to the reviewer about duplicate writes.': 'resolve-feedback',
+            'Write a reply to this reviewer about a flaky test.': 'resolve-feedback',
+            'Draft a prompt to reply to the reviewer about duplicate writes.': 'draft-prompt',
+            'Review my PR for duplicate writes.': 'review',
+        })
+
+    def test_specific_failure_evidence_refines_general_diagnosis(self) -> None:
+        self.assert_first_routes({
+            'Why does CI fail only in parallel?': 'diagnose-nondeterminism',
+            'Why is CI failing? It only fails in parallel.': 'diagnose-nondeterminism',
+            'Why is CI failing? It only fails in parallel. Do not edit.': 'diagnose-nondeterminism',
+            'Why is CI failing when the test fails only in parallel?': 'diagnose-nondeterminism',
+            'Why is CI failing? This is not a flaky test.': 'diagnose',
+            "Why is CI failing? It isn't an intermittent failure.": 'diagnose',
+            'Why is CI failing? Draft a prompt to investigate a flaky test.': 'diagnose',
+            'Find the root cause of this flaky test.': 'diagnose-nondeterminism',
+            'Why is CI failing on this branch?': 'diagnose',
+            'Review this patch for a test that fails only in parallel.': 'review',
+            'Draft a prompt to find the root cause of a flaky test.': 'draft-prompt',
+        })
+
     def test_skill_contrasts_pair_a_positive_with_a_neighbor_near_miss(self) -> None:
         # These are chooser outcomes. The paired fixtures also specify the
         # intended skill for separate client evaluations.
@@ -283,6 +308,7 @@ class JourneySearchTests(unittest.TestCase):
             for text in (prompt, discovery.ordinary_prompt(prompt, client)):
                 self.assertIn('test results and observed runtime effects', text)
                 self.assertIn('If asked to improve', text)
+                self.assertIn('or identify missing evidence', text)
                 self.assertIn('what to preserve', text)
                 self.assertIn('how to verify', text)
                 self.assertIn('A deployment alone cannot prove traffic or success.', text)

@@ -80,8 +80,8 @@
     },
     "docs/validation-evidence.md": {
       "before_sha256": "2558d5d0c9c1e2368880d0cadc4fdc420600cee8cee513e395364d2b320e0977",
-      "after_sha256": "a7d3858c342c74af72df8c782ee77b246003e27fec06d86a2e785faa998309e1",
-      "expression_and_license_review": "December 16, 2026. Original project documentation and regression-guard update: added five-layer rule placement, investigation/implementation separation, model-upgrade subtraction, repository playbook and dated-scope guidance, multi-loop backpressure and single-writer guardrails, diff-first cold reads, comprehension-debt guidance, December 16 official vendor prompting notes, editorial originality rule, and documentation originality guard tests; removed third-party individual names, personal blogs, forum links, and benchmark-paper attributions across project docs. Zero changes to skills, plugins, ZIPs, discovery bytes, or maintainer acceptance. Existing MIT terms unchanged. December 31, 2026. Original project tooling and test changes: read release-manifest source bytes in one batch, and point historical source-review checks at their reviewed revisions so a later re-review can pass. No third-party expression added. Reviewed original guidance on whole task phrases, regression coverage, and limits of local checks. Existing MIT terms unchanged. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased. Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased."
+      "after_sha256": "8a7c52a44499e06de97aa6774ba4ca7a394db7d29893a5d67b1c4e406c99cc84",
+      "expression_and_license_review": "December 16, 2026. Original project documentation and regression-guard update: added five-layer rule placement, investigation/implementation separation, model-upgrade subtraction, repository playbook and dated-scope guidance, multi-loop backpressure and single-writer guardrails, diff-first cold reads, comprehension-debt guidance, December 16 official vendor prompting notes, editorial originality rule, and documentation originality guard tests; removed third-party individual names, personal blogs, forum links, and benchmark-paper attributions across project docs. Zero changes to skills, plugins, ZIPs, discovery bytes, or maintainer acceptance. Existing MIT terms unchanged. December 31, 2026. Original project tooling and test changes: read release-manifest source bytes in one batch, and point historical source-review checks at their reviewed revisions so a later re-review can pass. No third-party expression added. Reviewed original guidance on whole task phrases, regression coverage, and limits of local checks. Existing MIT terms unchanged. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased. Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased. Reviewed original edits for intermittent failures, reviewer replies and advice when evidence is missing. The prompt fixture records reviewed sentence changes. No new permissions or release approval. Generated copies retain MIT terms."
     },
     "docs/visual-explanations.md": {
       "before_sha256": null,
@@ -430,8 +430,8 @@
     },
     "catalog/workflows.json": {
       "before_sha256": "3ffe23cc2b8198d446c0b08c1b0d736355978758db918a37076ab03ac09a5b31",
-      "after_sha256": "7e73e4a831b38b5c655ca15aeb620f7c4a2d013c2ca80bfd87551f7c10a6af47",
-      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased. Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased."
+      "after_sha256": "a4b7a3696158eed90e82bb4896e6317c5f15a2deea089fb98dee776ca49cef9d",
+      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased. Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased. Reviewed original edits for intermittent failures, reviewer replies and advice when evidence is missing. The prompt fixture records reviewed sentence changes. No new permissions or release approval. Generated copies retain MIT terms."
     },
     "docs/audits/workflow-depth-2026-10-28.json": {
       "before_sha256": "5a7940a17c480301ed9a5acf955c88428d0fbc244c82dc5aa24fc5b532d8e73c",
@@ -450,8 +450,8 @@
     },
     "scripts/discovery-search.js": {
       "before_sha256": "61f275d2890bc9e33541c918742ebaf6f8da990a510ceb696bbc109b56cc7d9f",
-      "after_sha256": "7997df566c3cdfd700157dd1fc8a8e2a5a5a0d6f67ae45d72ee88dfc5ff7acce",
-      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased. Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased."
+      "after_sha256": "ea34a4928bc8078dd10a5c1dd141cd2f86a735bd1800f40078f940d1464ded1a",
+      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased. Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased. Reviewed original edits for intermittent failures, reviewer replies and advice when evidence is missing. The prompt fixture records reviewed sentence changes. No new permissions or release approval. Generated copies retain MIT terms."
     },
     "scripts/discovery.py": {
       "before_sha256": "f6907d0fa26a78fcf8a92debf91535f61f6e5eb374629b29f53ade7eeb024994",
@@ -470,8 +470,8 @@
     },
     "tests/test_chooser_journey.py": {
       "before_sha256": "9ed5b42586565d0d49abef6334b69464726850f9a59fa4867ffe2b558114e7c5",
-      "after_sha256": "677f7cea00bdc2891569a83dc0ff46da854cfb84bae618665628ac8b374800ac",
-      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased. Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased."
+      "after_sha256": "a3db57db45710779128697675142ecec75b8208bc6d3753a3cafd68841cb7b0e",
+      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased. Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased. Reviewed original edits for intermittent failures, reviewer replies and advice when evidence is missing. The prompt fixture records reviewed sentence changes. No new permissions or release approval. Generated copies retain MIT terms."
     },
     "tests/test_workflow_depth.py": {
       "before_sha256": "40791248bbd69fe558caf3410eed97e427d9bc5f11816b9833ee19704192f372",
@@ -580,13 +580,18 @@
     },
     "tests/test_discovery_usability.py": {
       "before_sha256": "f08c09c5e4f9aab0d0c59c520ba6acad8a8d379beecf5be99e895fbefbe6ea71",
-      "after_sha256": "a2c237d60728fd21ed59d28aa246055fbd32a3bf471da1868ec00ecb39f4d5a6",
-      "expression_and_license_review": "Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased."
+      "after_sha256": "910166daf6342e6e8462469a1d3415e9a02dae560fc2c57a26683657e5ee01b5",
+      "expression_and_license_review": "Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased. Reviewed original edits for intermittent failures, reviewer replies and advice when evidence is missing. The prompt fixture records reviewed sentence changes. No new permissions or release approval. Generated copies retain MIT terms."
     },
     "tests/test_finish_work.py": {
       "before_sha256": "e2194bf54676c6e2d3f198749dd0a0291cf4c90bc6d35dda2a043234fcee0c27",
       "after_sha256": "b20d390c6954c4fe421950aaef80639f1bc33c06ef50dcb5e7ce2071d87cea8f",
       "expression_and_license_review": "Reviewed original regression assertions for preserved prompt case identities and full assessment text in behavior exports. No change to client permissions, grants or recorded outcomes."
+    },
+    "tests/fixtures/chooser-prompt-rewrites.json": {
+      "before_sha256": null,
+      "after_sha256": "247cadbe9eb8f8c6a1d2b75424bd5609cf6b6d9a6b964e75f9345aec8490574b",
+      "expression_and_license_review": "Reviewed original edits for intermittent failures, reviewer replies and advice when evidence is missing. The prompt fixture records reviewed sentence changes. No new permissions or release approval. Generated copies retain MIT terms."
     }
   }
 }

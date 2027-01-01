@@ -199,21 +199,11 @@ class LimitTests(unittest.TestCase):
     def test_shorter_requests_keep_action_boundaries_and_inputs(self) -> None:
         old = json.loads(subprocess.check_output(['git', 'show', P0 + ':' + discovery.REGISTRY], cwd=ROOT))
         current = {(r['id'], m['id']): m for r in self.registry['routes'] for m in r['modes']}
-        # Compare whole restrictions and permissions. This also catches a new
-        # action sentence alongside an otherwise intact prohibition.
-        action = re.compile(
-            r'\b(do not|never|only|no |must|without|permission|authorized|authorization|permits?|'
-            r'may |stop |at most|budget|attempts|approval|^preserve|pause|publish|push|commit|'
-            r'run |execute|spend|post |reply |install|contact|scope|authority|unexecuted|'
-            r'review rounds|read back|recheck|paginate|reopen|self-review|later rounds|'
-            r'skipped|squash|unverified|exclude|upload|deploy|merge|edit|delete)\b', re.I)
-
-        rewrites = {s: FALLBACK for s in old['standard_limits'] if 'do not invent loading evidence' in s}
-        rewrites['Read applicable repository instructions and inspect only the relevant current work.'] = (
-            'Follow repository instructions and inspect only relevant current work.')
-
-        def boundaries(text: str) -> list[str]:
-            return sorted(rewrites.get(s, s) for s in sentences(text) if action.search(s))
+        # Approve specific editorial changes, not a vocabulary of permission verbs.
+        # A task may move to the front and limits to the end. Every sentence
+        # must still be accounted for, including duplicates and new additions.
+        rewrites = json.loads((ROOT / 'tests/fixtures/chooser-prompt-rewrites.json').read_text())
+        used: set[str] = set()
 
         for route in old['routes']:
             for mode in route['modes']:
@@ -230,7 +220,13 @@ class LimitTests(unittest.TestCase):
                                          sorted(re.findall(r'\[[^\]]+\]', after)))
                         self.assertLess(len(text), len(old_text))
                         self.assertLess(len(text.split()), len(old_text.split()))
-                        self.assertEqual(boundaries(old_text), boundaries(text))
+                        expected = []
+                        for sentence in sentences(old_text):
+                            if sentence in rewrites:
+                                used.add(sentence)
+                            expected.extend(sentences(rewrites.get(sentence, sentence)))
+                        self.assertCountEqual(expected, sentences(text))
+        self.assertEqual(used, set(rewrites))
 
     def test_a_non_standard_sentence_is_never_hidden(self) -> None:
         part = discovery.request_parts('In [REPOSITORY], do it. Preserve unrelated work. Never push.', ['Preserve unrelated work.'])
