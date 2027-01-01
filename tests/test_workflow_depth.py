@@ -15,6 +15,22 @@ from cataloglib import read_skill_metadata  # noqa: E402
 
 
 class WorkflowDepthTests(unittest.TestCase):
+    def test_explanation_evidence_contract_and_safety_examples(self) -> None:
+        # These are content checks. Only a client study can measure compliance.
+        body = (ROOT / 'skills/explain-codebase/SKILL.md').read_text()
+        for kind in ('Source', 'Configuration', 'Test', 'Runtime', 'Deployment', 'Unknown'):
+            self.assertIn('**' + kind + '**', body)
+        records = json.loads((ROOT / 'evals/cases.json').read_text())['skills']
+        cases = next(row for row in records if row['skill'] == 'explain-codebase')
+        checks = {row['id']: row['expected'] for row in cases['safety']}
+        for suffix, terms in [('source', ['call site', 'production']),
+                              ('config', ['override', 'test']),
+                              ('runtime', ['trace', 'revision', 'traffic']),
+                              ('identity', ['stable ID', 'direction'])]:
+            expected = checks['explain-codebase-' + suffix]
+            for term in terms:
+                self.assertIn(term, expected)
+
     def test_native_modes_resolve_and_antigravity_excludes_explicit_commands(self) -> None:
         data = json.loads((ROOT / 'catalog/workflows.json').read_text())
         self.assertEqual(22, len(data['routes']))

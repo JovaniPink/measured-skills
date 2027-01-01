@@ -17,13 +17,13 @@
     },
     "skills/explain-codebase/SKILL.md": {
       "before_sha256": "3e951736baaef946a209553a81b03f2a0cbaa0cf57cff0447258966a6ed68f54",
-      "after_sha256": "153cef356245117f07aebe650dc13419549659b7073facc7ef23b6a608245739",
-      "review_reason": "Reviewed bounded source-linked context map; persistence follows existing authority; no recursive instructions or token-saving claim."
+      "after_sha256": "e128501d7822406d3ac99db0646a27f5449bcf8989555f62b8b8dd4e95fa318d",
+      "review_reason": "Reviewed bounded source-linked context map; persistence follows existing authority; no recursive instructions or token-saving claim. Reviewed the scope of source and execution evidence, deployment limits, stable identities and directed relationships. Read-only scope retained."
     },
     "skills/explain-codebase/references/context-map.md": {
       "before_sha256": null,
-      "after_sha256": "acb8db9e48ccdc8a1325914d7c9c7249245bd2fa7c8a84defb425e752ab08bf6",
-      "review_reason": "Reviewed bounded source-linked context map; persistence follows existing authority; no recursive instructions or token-saving claim."
+      "after_sha256": "c8f6c705fc35b7546cc655d937d57e79a54043a8f0a065b262361e892ec4b287",
+      "review_reason": "Reviewed bounded source-linked context map; persistence follows existing authority; no recursive instructions or token-saving claim. Reviewed the scope of source and execution evidence, deployment limits, stable identities and directed relationships. Read-only scope retained."
     },
     "skills/plan-change/SKILL.md": {
       "before_sha256": "11bcad3baa8d6dd36b3ba5fa9a5d972ba21edfe78e819375152c1c9d34c378d0",

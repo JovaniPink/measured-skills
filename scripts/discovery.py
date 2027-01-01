@@ -120,6 +120,7 @@ def registry_errors(data: dict[str, Any], known: set[str]) -> list[str]:
         return errors + ['workflow clients are missing or invalid']
     clients = set(client_records)
     request_sentences: set[str] = set()
+    task_phrases: set[str] = set()
     for row in routes:
         if not isinstance(row, dict):
             errors.append('invalid workflow record')
@@ -136,6 +137,18 @@ def registry_errors(data: dict[str, Any], known: set[str]) -> list[str]:
         for field in ('steps', 'required_inputs', 'search_phrases', 'optional_skills'):
             if not isinstance(row.get(field), list) or not all(isinstance(v, str) for v in row[field]):
                 errors.append(f'{identity}: invalid {field}')
+        if 'task_phrases' in row:
+            phrases = row['task_phrases']
+            if not isinstance(phrases, list) or not phrases:
+                errors.append(f'{identity}: invalid task_phrases')
+            else:
+                for phrase in phrases:
+                    # Mirror the chooser's case and punctuation normalization.
+                    words = re.findall('[a-z0-9]+', phrase.lower()) if isinstance(phrase, str) else []
+                    key = ' '.join(words)
+                    if len(words) < 2 or not phrase.isascii() or key in task_phrases:
+                        errors.append(f'{identity}: invalid or duplicate task_phrases entry {phrase!r}')
+                    task_phrases.add(key)
         optional = row.get('optional_skills', [])
         if not isinstance(row.get('primary_skill'), str) or row['primary_skill'] not in known or not isinstance(optional, list) or any(not isinstance(v, str) or v not in known for v in optional):
             errors.append(f'{identity}: unknown skill selection')

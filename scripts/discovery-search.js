@@ -22,7 +22,10 @@ function searchDiscovery(data, query) {
     return normalized.includes(term) || (normalized.includes(" ") && contains(term, normalized));
   }) || normalize(s.description).includes(term));
   const ranked = data.routes.map((route, index) => {
-    const phrases = [route.label, ...route.search_phrases];
+    // Only score a task phrase when it occurs in full. Sharing words with
+    // "trace request flow" must not turn "fix the request flow" into a match.
+    const tasks = (route.task_phrases || []).filter(phrase => contains(term, normalize(phrase)));
+    const phrases = [route.label, ...route.search_phrases, ...tasks];
     const scores = phrases.map(score);
     const best = Math.max(...scores, matching.some(s => route.search_skills.includes(s.id)) ? 10 : 0);
     // A specific task inside a sentence outranks its generic phrase, such as

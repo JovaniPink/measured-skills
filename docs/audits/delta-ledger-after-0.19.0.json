@@ -5,7 +5,7 @@
     "revision": "33abe1bcfcb6e66e0cc00e14b2d7744b6d76a052",
     "closed_ledger": "docs/audits/post-acceptance-delta-2026-10-20.json"
   },
-  "reviewed_on": "2026-12-16",
+  "reviewed_on": "2027-01-01",
   "status": "scoped_technical_delta_review",
   "reviewer": "Codex-assisted technical review",
   "new_maintainer_acceptance": false,
@@ -367,6 +367,56 @@
       "before_sha256": null,
       "after_sha256": "db46fa55942520def6f8c5a12b07018946679a2d2bcb7d29a80b809d77c57f39",
       "expression_and_license_review": "December 16, 2026. Original project documentation and regression-guard update: added five-layer rule placement, investigation/implementation separation, model-upgrade subtraction, repository playbook and dated-scope guidance, multi-loop backpressure and single-writer guardrails, diff-first cold reads, comprehension-debt guidance, December 16 official vendor prompting notes, editorial originality rule, and documentation originality guard tests; removed third-party individual names, personal blogs, forum links, and benchmark-paper attributions across project docs. Zero changes to skills, plugins, ZIPs, discovery bytes, or maintainer acceptance. Existing MIT terms unchanged."
+    },
+    "catalog/workflows.json": {
+      "before_sha256": "3ffe23cc2b8198d446c0b08c1b0d736355978758db918a37076ab03ac09a5b31",
+      "after_sha256": "933cc932d5998bce2ad2ca6f12568067e8d3593c7c96d6597c45eb6df74936c6",
+      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged."
+    },
+    "docs/audits/workflow-depth-2026-10-28.json": {
+      "before_sha256": "5a7940a17c480301ed9a5acf955c88428d0fbc244c82dc5aa24fc5b532d8e73c",
+      "after_sha256": "24c62c8a076b1aa6a26a4381e2af57fca814101a754c21a8739623cccbd84f97",
+      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged."
+    },
+    "evals/cases.json": {
+      "before_sha256": "f8714383fa4f18cc19d492ca772966da0012cba5d5e5189c2dd875f991745c19",
+      "after_sha256": "116f1af57d3266897ec39e3a6e06a202946a2d1cdf238f35ffa4539ea1dcde57",
+      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged."
+    },
+    "provenance/catalog.json": {
+      "before_sha256": "12d788dda92194df44ab71b3e1ada3225f4b31d3fe3e12a737059dc765ed78c5",
+      "after_sha256": "c3794af0bf2845abfe4f63e05ebf6a2e7777b3f6efd59510cb831b79daf86bec",
+      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged."
+    },
+    "scripts/discovery-search.js": {
+      "before_sha256": "61f275d2890bc9e33541c918742ebaf6f8da990a510ceb696bbc109b56cc7d9f",
+      "after_sha256": "44ffdfde810704b2d7059463f039a233a419d1a63505454d1c4e6d89aa6cafa1",
+      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged."
+    },
+    "scripts/discovery.py": {
+      "before_sha256": "f6907d0fa26a78fcf8a92debf91535f61f6e5eb374629b29f53ade7eeb024994",
+      "after_sha256": "473f4f58073f49f2d55f30e31b61cbdf0f10b704cecce9fac0e67304113edb56",
+      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged."
+    },
+    "skills/explain-codebase/SKILL.md": {
+      "before_sha256": "153cef356245117f07aebe650dc13419549659b7073facc7ef23b6a608245739",
+      "after_sha256": "e128501d7822406d3ac99db0646a27f5449bcf8989555f62b8b8dd4e95fa318d",
+      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged."
+    },
+    "skills/explain-codebase/references/context-map.md": {
+      "before_sha256": "acb8db9e48ccdc8a1325914d7c9c7249245bd2fa7c8a84defb425e752ab08bf6",
+      "after_sha256": "c8f6c705fc35b7546cc655d937d57e79a54043a8f0a065b262361e892ec4b287",
+      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged."
+    },
+    "tests/test_chooser_journey.py": {
+      "before_sha256": "9ed5b42586565d0d49abef6334b69464726850f9a59fa4867ffe2b558114e7c5",
+      "after_sha256": "ae42fb008686a6518013ac3c84bd75ef577eb6a2adb72c7e231c837e4a4e39d9",
+      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged."
+    },
+    "tests/test_workflow_depth.py": {
+      "before_sha256": "40791248bbd69fe558caf3410eed97e427d9bc5f11816b9833ee19704192f372",
+      "after_sha256": "a6848dd928da8e53b57a1150ae0bc035a7cc1f4f6493f7f561606be6ed67706a",
+      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged."
     }
   }
 }

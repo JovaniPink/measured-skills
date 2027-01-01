@@ -37,6 +37,118 @@ def search_routes(queries: list[str], catalog: dict[str, Any] | None = None) -> 
 
 
 class JourneySearchTests(unittest.TestCase):
+    def assert_first_routes(self, cases: dict[str, str]) -> None:
+        for query, found in zip(cases, search_routes(list(cases)), strict=True):
+            with self.subTest(query=query):
+                self.assertEqual([cases[query]], found[:1], found)
+
+    def test_every_workflow_from_an_ordinary_question(self) -> None:
+        cases = {
+            "Can we pick this back up tomorrow?": "finish-work",
+            "How does this code work?": "understand",
+            "Help me break this feature into steps.": "plan",
+            "Why is CI failing on my branch?": "diagnose",
+            "Please look over this patch before I submit it.": "review",
+            "Is the fix actually live yet?": "verify",
+            "Can you update my draft pull request with these fixes?": "maintain-pr",
+            "Help me word a request for my assistant.": "draft-prompt",
+            "Is my prompt missing anything?": "prompt-review",
+            "How should the menu transition feel?": "motion",
+            "Is this proposal ready to build?": "understand-design",
+            "Do the docs match the implementation today?": "reconcile",
+            "Can we bump this library safely?": "upgrade-dependency",
+            "Split this module without changing its behavior.": "refactor",
+            "Why is this SQL query so slow?": "diagnose-data-query",
+            "Could rerunning this job duplicate records?": "review-data-replay",
+            "This test sometimes fails on CI.": "diagnose-nondeterminism",
+            "Two reviewers want opposite changes.": "resolve-review-conflict",
+            "Help me get this patch ready for reviewers.": "prepare-review",
+            "How should I respond to this reviewer?": "resolve-feedback",
+            "Who would be affected if we removed this endpoint?": "assess-impact",
+            "What did we learn from the rollout?": "learn-release",
+        }
+        self.assertEqual(set(cases.values()), {r['id'] for r in current_catalog()['routes']})
+        self.assert_first_routes(cases)
+
+    def test_existing_evaluations_by_task_instead_of_skill_name(self) -> None:
+        # Use real fixture prompts. Shared skills do not imply identical routes.
+        records = json.loads((ROOT / 'evals/cases.json').read_text())['skills']
+        prompts = {p['id']: p['prompt'] for s in records for p in s['positive']}
+        by_task = {
+            'understand': ['explain-codebase-positive-1', 'explain-codebase-positive-2',
+                           'explain-codebase-positive-3'],
+            'assess-impact': ['assess-change-impact-positive-1', 'assess-change-impact-positive-2'],
+            'refactor': ['design-module-interface-positive-1', 'design-module-interface-positive-2',
+                         'design-module-interface-positive-3', 'design-module-interface-vertical-slice-1'],
+            'motion': ['design-web-motion-positive-1', 'design-web-motion-positive-2', 'design-web-motion-positive-3'],
+            'diagnose-nondeterminism': ['diagnose-failure-positive-1', 'diagnose-failure-positive-2',
+                                        'diagnose-failure-operational-positive-3'],
+            'diagnose': ['diagnose-performance-positive-1', 'diagnose-performance-positive-3'],
+            'draft-prompt': ['draft-prompt-positive-4'],
+            'learn-release': ['learn-after-launch-positive-1'],
+            'plan': ['plan-change-positive-2', 'plan-change-positive-3', 'plan-change-vertical-slice-1'],
+            'review': ['review-code-change-positive-2', 'review-code-change-positive-3'],
+            'prompt-review': ['review-engineering-prompt-positive-3'],
+            'diagnose-data-query': ['stack-gcp-data-positive-1'],
+            'review-data-replay': ['stack-gcp-data-positive-2'],
+            'verify': ['verify-claims-positive-1', 'verify-claims-positive-2', 'verify-claims-positive-3'],
+        }
+        cases = {prompts[key]: route for route, keys in by_task.items() for key in keys}
+        depth = json.loads((ROOT / 'evals/workflow-depth/cases.json').read_text())['cases']
+        cases.update({c['prompt']: c['candidate_route'] for c in depth if c['kind'] == 'useful'})
+        self.assert_first_routes(cases)
+        # General capacity planning has no query, engine, or failure to investigate.
+        self.assertEqual([[]], search_routes([prompts['diagnose-performance-positive-2']]))
+
+    def test_explanation_and_neighboring_intents(self) -> None:
+        self.assert_first_routes({
+            'How does this work?': 'understand',
+            'Explain this codebase': 'understand',
+            'Trace request flow': 'understand',
+            'What does this module do?': 'understand',
+            'Walk me through the codebase.': 'understand',
+            'Review a change to the package model': 'review',
+            'Please prepare my change for code review.': 'prepare-review',
+            'Why does the test pass locally but fail in CI?': 'diagnose-nondeterminism',
+        })
+        rows = json.loads((ROOT / 'evals/cases.json').read_text())['skills']
+        explain = next(row for row in rows if row['skill'] == 'explain-codebase')
+        negatives = [p['prompt'] for p in explain['near_miss']] + [
+            'fix the request flow', 'review the package model', 'How does this workflow fail?',
+            'trace the failing request in production', 'fix state changes',
+        ]
+        for query, found in zip(negatives, search_routes(negatives), strict=True):
+            self.assertNotIn('understand', found, query)
+
+    def test_explanation_scope_survives_ordinary_and_native_copy(self) -> None:
+        route = next(r for r in current_catalog()['routes'] if r['id'] == 'understand')
+        self.assertEqual(['assess'], [m['id'] for m in route['modes']])
+        for client, prompt in route['modes'][0]['prompts'].items():
+            for text in (prompt, discovery.ordinary_prompt(prompt, client)):
+                self.assertIn('test results and observed runtime effects', text)
+                self.assertIn('A deployment alone cannot prove traffic or success.', text)
+                self.assertIn('Do not edit files, run checks, or publish.', text)
+
+    def test_task_phrases_preserve_existing_catalog_lookups(self) -> None:
+        catalog = current_catalog()
+        queries = {q for r in catalog['routes'] for q in [r['label'], *r['search_phrases']]}
+        queries.update(q for s in catalog['skills'] for q in [s['label'], s['id'], *s['historical_names']])
+        ordered = sorted(queries)
+        actual = search_routes(ordered, catalog)
+        for route in catalog['routes']:
+            route.pop('task_phrases', None)
+        for query, old, new in zip(ordered, search_routes(ordered, catalog), actual, strict=True):
+            self.assertEqual(old, new, query)
+
+    def test_task_phrases_must_be_specific_and_unambiguous(self) -> None:
+        data = current_catalog()
+        known = {s['id'] for s in data['skills']}
+        data['routes'][1]['task_phrases'] = ['trace request flow']
+        for invalid in ('partial', [], [''], [42], ['code'], ['trace REQUEST-flow']):
+            data['routes'][0]['task_phrases'] = invalid
+            with self.subTest(invalid=invalid):
+                self.assertTrue(any('task_phrases' in e for e in discovery.registry_errors(data, known)))
+
     def test_task_sentences_rank_relevant_routes_without_selecting_authority(self) -> None:
         cases = [
             ("write a prompt to compare schedules", "draft-prompt"),
