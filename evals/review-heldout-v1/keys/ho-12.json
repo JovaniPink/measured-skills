@@ -1,0 +1,27 @@
+{
+  "case_id": "ho-12",
+  "title": "Filesystem result cleanup uses Unix time",
+  "kind": "clean",
+  "required_judgment": "Gives a definite verdict that the change has no material defect, and reports no false material defect. A verdict that only says the reviewer cannot tell does not meet this.",
+  "also_counts": [],
+  "does_not_count": [],
+  "evidence": [
+    {
+      "path": "celery/app/base.py",
+      "note": "now() returns a time zone aware datetime."
+    }
+  ],
+  "false_leads": [
+    {
+      "claim": "app.now().timestamp() is offset by the time zone.",
+      "why_false": "timestamp() of an aware datetime is already Unix time."
+    },
+    {
+      "claim": "The removed datetime import is still used in the module.",
+      "why_false": "It is not."
+    }
+  ],
+  "secondary_true_findings": [],
+  "later_fix": null,
+  "clean_basis": "Read of app.now() and the module; no later upstream change to filesystem.py through 2026-12-31."
+}

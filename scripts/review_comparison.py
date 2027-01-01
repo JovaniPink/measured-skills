@@ -17,9 +17,15 @@ import re
 import sys
 from typing import Any
 
+from review_patches import hunk_body, patch_errors
+
 ROOT = Path(__file__).resolve().parents[1]
 KIT = ROOT / 'evals' / 'review-comparison-v1'
 MANIFEST = KIT / 'study.json'
+
+# v1 bytes stay frozen with the recorded pilot; v2 corrects only hunk headers.
+CORRECTED = 'patches-v2'
+PATCH_SETS = ('v1', 'v2')
 
 ARMS = ('ordinary_baseline', 'structured_request', 'structured_plus_skills')
 COVERAGE_VALUES = frozenset({'examined', 'skipped', 'blocked', 'excluded'})
@@ -152,6 +158,57 @@ def workspace_hash(case_data: dict[str, Any]) -> str:
     return sha256_bytes(canonical_json_bytes(materialized_payload(case_data)))
 
 
+def load_patched_case(case_id: str, patches: str = 'v1', kit: Path = KIT) -> dict[str, Any]:
+    """Load a case with its v1 patch, or with the corrected copy where one exists."""
+    if patches not in PATCH_SETS:
+        raise ValueError(f'unknown patch set: {patches}')
+    case_data = load_case(case_id, kit)
+    corrected = kit / CORRECTED / f'{case_id}.diff'
+    if patches == 'v2' and corrected.is_file():
+        case_data['diff'] = corrected.read_text(encoding='ascii')
+    return case_data
+
+
+def check_corrected_patches(kit: Path = KIT) -> list[str]:
+    """Each corrected patch is declared, unchanged, header-only and accurate."""
+    folder = kit / CORRECTED
+    index_path = folder / 'index.json'
+    if not index_path.is_file():
+        return [f'missing corrected patch index: {index_path}']
+    index: dict[str, Any] = json.loads(index_path.read_text(encoding='ascii'))
+    records = {entry['id']: entry for entry in index['cases']}
+    errors: list[str] = []
+    for path in sorted(folder.glob('*.diff')):
+        if path.stem not in records:
+            errors.append(f'undeclared corrected patch: {path.name}')
+    manifest = load_manifest(kit / 'study.json')
+    known = {entry['id']: entry for entry in manifest['cases']}
+    for case_id in sorted(set(records) - set(known)):
+        errors.append(f'corrected patch for unknown case: {case_id}')
+    for case_id, entry in known.items():
+        if not (kit / 'cases' / f'{case_id}.json').is_file():
+            continue
+        original = load_case(case_id, kit)
+        current = load_patched_case(case_id, 'v2', kit)
+        errors.extend(f'{case_id}: {e}' for e in patch_errors(current['diff'], current['head_files']))
+        record = records.get(case_id)
+        if record is None:
+            continue
+        corrected = folder / f'{case_id}.diff'
+        if not corrected.is_file():
+            errors.append(f'missing corrected patch: {corrected.name}')
+            continue
+        if record.get('v1_case_sha256') != entry.get('case_sha256'):
+            errors.append(f'{case_id}: corrected patch names a different v1 case')
+        if sha256_bytes(corrected.read_bytes()) != record.get('patch_sha256'):
+            errors.append(f'patch_sha256 drift for {case_id}')
+        if workspace_hash(current) != record.get('workspace_sha256'):
+            errors.append(f'corrected workspace_sha256 drift for {case_id}')
+        if hunk_body(current['diff']) != hunk_body(original['diff']):
+            errors.append(f'{case_id}: a correction may change hunk headers only')
+    return errors
+
+
 def check_kit(kit: Path = KIT) -> list[str]:
     """Deterministically verify study manifest, case schemas, hashes, and ASCII bounds."""
     errors: list[str] = []
@@ -230,10 +287,10 @@ def check_kit(kit: Path = KIT) -> list[str]:
         extra = sorted(on_disk - declared_files)
         for name in extra:
             errors.append(f'undeclared review-comparison case file: {name}')
-    return errors
+    return errors + check_corrected_patches(kit)
 
 
-def materialize_case(case_id: str, out_dir: Path, kit: Path = KIT) -> str:
+def materialize_case(case_id: str, out_dir: Path, kit: Path = KIT, patches: str = 'v1') -> str:
     """Write only the client-visible fixture files (no oracle or disconfirmation notes)."""
     manifest = load_manifest(kit / 'study.json')
     known = {entry['id'] for entry in manifest['cases']}
@@ -241,7 +298,7 @@ def materialize_case(case_id: str, out_dir: Path, kit: Path = KIT) -> str:
         raise ValueError(f'unknown case id: {case_id}')
     if out_dir.exists() and any(out_dir.iterdir()):
         raise ValueError(f'output directory must be empty or nonexistent: {out_dir}')
-    case_data = load_case(case_id, kit)
+    case_data = load_patched_case(case_id, patches, kit)
     out_dir.mkdir(parents=True, exist_ok=True)
     for rel_path, content in case_data['head_files'].items():
         if rel_path.startswith('/') or '..' in Path(rel_path).parts:
@@ -407,6 +464,7 @@ def main() -> int:
     group.add_argument('--materialize', nargs=2, metavar=('CASE_ID', 'OUT_DIR'), help='Write client-visible case snapshot')
     group.add_argument('--lint-receipts', metavar='RECEIPTS_JSON', help='Structural completeness lint only')
     group.add_argument('--summarize', metavar='RECEIPTS_JSON', help='Summarize adjudicated receipts')
+    parser.add_argument('--patches', choices=PATCH_SETS, default='v1', help='Patch set for --materialize')
     args = parser.parse_args()
     if args.check:
         errors = check_kit()
@@ -416,7 +474,7 @@ def main() -> int:
         print('Review comparison kit manifest and fixture hashes passed.')
         return 0
     if args.materialize:
-        digest = materialize_case(args.materialize[0], Path(args.materialize[1]))
+        digest = materialize_case(args.materialize[0], Path(args.materialize[1]), patches=args.patches)
         print(f'Materialized client-visible snapshot (oracle omitted); workspace_sha256={digest}')
         return 0
     if args.lint_receipts:

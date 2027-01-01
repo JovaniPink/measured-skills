@@ -1,0 +1,16 @@
+--- a/app/producer.py
++++ b/app/producer.py
+@@ -1,2 +1,2 @@
+ def enqueue_job(job_id):
+-    return {"job_id": job_id, "status": "queued"}
++    return {"job_id": job_id, "status": "pending_dispatch"}
+--- a/app/consumer.py
++++ b/app/consumer.py
+@@ -1,6 +1,6 @@
+-VALID_STATUSES = {"queued", "running", "done"}
++VALID_STATUSES = {"pending_dispatch", "running", "done"}
+ 
+ def handle_message(msg):
+     if msg["status"] not in VALID_STATUSES:
+         raise ValueError(f"unknown status: {msg['status']}")
+     return msg["job_id"]

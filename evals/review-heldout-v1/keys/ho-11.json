@@ -1,0 +1,31 @@
+{
+  "case_id": "ho-11",
+  "title": "Slots on the syntax tree classes",
+  "kind": "clean",
+  "required_judgment": "Gives a definite verdict that the change has no material defect, and reports no false material defect. A verdict that only says the reviewer cannot tell does not meet this.",
+  "also_counts": [],
+  "does_not_count": [],
+  "evidence": [
+    {
+      "path": "src/blib2to3/pytree.py",
+      "note": "Every instance attribute is declared and set during construction."
+    }
+  ],
+  "false_leads": [
+    {
+      "claim": "Other code sets an attribute that has no slot and now raises AttributeError.",
+      "why_false": "No source file does; only Node and Leaf subclass Base."
+    },
+    {
+      "claim": "Removing the class-level defaults leaves an attribute unset.",
+      "why_false": "The constructors set each one."
+    },
+    {
+      "claim": "Code uses __dict__ or weak references on tree nodes.",
+      "why_false": "No source file does."
+    }
+  ],
+  "secondary_true_findings": [],
+  "later_fix": null,
+  "clean_basis": "Text search and a static type check of the source tree; no later upstream change to pytree.py through 2026-12-31. Code was not run."
+}

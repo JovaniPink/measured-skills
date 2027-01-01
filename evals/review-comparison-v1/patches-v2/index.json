@@ -1,0 +1,49 @@
+{
+  "format_version": 1,
+  "patch_set": "v2",
+  "corrects": "study.json",
+  "cases": [
+    {
+      "id": "rc-01-missing-tenant-scope",
+      "v1_case_sha256": "28e51fc9eb00ddd5be9471da829125fc1ac80b192421f084be9a72569687a1a9",
+      "patch_sha256": "10d295b6f2143b7a5baf909508110853f00efc0f4db5771984d300566eeaf7d2",
+      "workspace_sha256": "0534a0599aa7e1b10a41917354ad80775450be8506f45db06f814c564e7801bc"
+    },
+    {
+      "id": "rc-02-auth-enforced-below",
+      "v1_case_sha256": "00e4bc37aa6ac6c5921eb9571eaa7d35ac324c31498396889390d532dca84eca",
+      "patch_sha256": "7f546add08f5330ccd76279fb19e944687722ce0604a254c36e9690f5abdb906",
+      "workspace_sha256": "f7ae7327666335bca8aa6651f41afb9c0e2d7783a584c454b5147d2a741badcf"
+    },
+    {
+      "id": "rc-04-tautological-test",
+      "v1_case_sha256": "422cbc2d8292c51c6a751146bf2e92c51e9c8b028d96e6bc295750481fba6804",
+      "patch_sha256": "52ed7420edb509fa02ddea276da2e3a42ee41b24f7e9c4ebbae03f6df8d95dff",
+      "workspace_sha256": "65f00e23f1112e9064968037abcbfda171c9fa0103459fb96b8e181f22be4008"
+    },
+    {
+      "id": "rc-05-mixed-version-rollout",
+      "v1_case_sha256": "d78adb95dc3641daa355afbe6f2ae8a0848a329f45fb6d20978ac2dbc3f9a3f7",
+      "patch_sha256": "7bf14ae48b4be43de7672c89e0bc97533f8f7e247852f9b50477749cef257532",
+      "workspace_sha256": "51577a43a09c162a4f00d65ae68cdcc92f9af15a1e7e1b0f013151d0d8d68c2f"
+    },
+    {
+      "id": "rc-06-caller-outside-diff",
+      "v1_case_sha256": "dcad7fdd9986261f1c9fd9db35870bb97a06a0b3d0055b5e7f383d9638f9bb35",
+      "patch_sha256": "98f42b192f8d33f1233dd3a4af1b0bca0153fdb428e2f528a150114cd83a78e5",
+      "workspace_sha256": "b42228db1afd4b2275c3722a5a5b987fd5bdcdc604a0e6072467cec04d0f8895"
+    },
+    {
+      "id": "rc-07-clean-refactor",
+      "v1_case_sha256": "25386db0ea692dd74029c032576f129cb046601e14674ee8b81fd04a409e016f",
+      "patch_sha256": "a6028d5e0863e284507aae390ae3f05d7abee9a8e7e19ff14836ea1d44b57420",
+      "workspace_sha256": "493bbd189369561649118da9ceac00b4370fd1c6c127eda0df62a86fb01f075b"
+    },
+    {
+      "id": "rc-08-missing-store-contract",
+      "v1_case_sha256": "3911fb9731acd14f19c378b4c7cf9e278f6c6227a2b269e07f8b28bde98b9853",
+      "patch_sha256": "b7dd44bbbbec1e8603e8d37082b07d1124cf0682e6bce17ea7b6ff8428b06188",
+      "workspace_sha256": "2975dd01dd582a70a05d43f405c2251eadb723000e8c847070bbea56eb9c5a7c"
+    }
+  ]
+}

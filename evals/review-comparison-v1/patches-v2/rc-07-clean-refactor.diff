@@ -1,0 +1,13 @@
+--- a/app/users.py
++++ b/app/users.py
+@@ -1,5 +1,8 @@
++def normalize_email(raw):
++    return raw.strip().lower()
++
+ def find_user(store, raw_email):
+-    return store.get(raw_email.strip().lower())
++    return store.get(normalize_email(raw_email))
+ 
+ def save_user(store, raw_email, record):
+-    store[raw_email.strip().lower()] = record
++    store[normalize_email(raw_email)] = record

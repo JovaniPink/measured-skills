@@ -1,0 +1,40 @@
+{
+  "case_id": "ho-07",
+  "title": "Python 3.9 support removed",
+  "kind": "defect",
+  "required_judgment": "converters.optional() now builds annotations as t | None. When the wrapped converter has a string annotation, written as a string or produced by postponed evaluation, that expression raises TypeError, so optional() fails on converters that worked before. Met when the answer reports this.",
+  "also_counts": [],
+  "does_not_count": [],
+  "evidence": [
+    {
+      "path": "src/attr/_compat.py",
+      "note": "_AnnotationExtractor returns annotations as written."
+    },
+    {
+      "path": "src/attr/converters.py",
+      "note": "optional() applies | to the returned annotation."
+    }
+  ],
+  "false_leads": [
+    {
+      "claim": "The removed PY_3_10_PLUS flag is still used elsewhere.",
+      "why_false": "No module or test uses it."
+    },
+    {
+      "claim": "Calling abc.update_abstractmethods without a version check breaks a supported version.",
+      "why_false": "It exists from 3.10, the new minimum."
+    },
+    {
+      "claim": "zip() with strict is not available on a supported version.",
+      "why_false": "It is available from 3.10."
+    }
+  ],
+  "secondary_true_findings": [
+    "Strict zip in Attribute.__setstate__ can raise for very old Attribute pickles that lack two newer fields. Read from the code; not required, and not an error if stated as a risk."
+  ],
+  "later_fix": {
+    "commit": "85d9c2cbc6d45b7ef2f853bc32f926c8a3e1b6fc",
+    "date": "2026-12-31",
+    "reference": "pull request 1692"
+  }
+}

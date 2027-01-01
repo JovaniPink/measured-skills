@@ -1,0 +1,28 @@
+{
+  "case_id": "ho-01",
+  "title": "Default ordering applied to combined querysets",
+  "kind": "defect",
+  "required_judgment": "The change turns default ordering on for the combined query, so Meta.ordering now reaches the combined-query ORDER BY path and evaluating a combined queryset can fail with a database error. Met when the answer reports such a failure and ties it to this change: ordering that spans a relation, or a values() or values_list() combination that leaves the ordering field out.",
+  "also_counts": [
+    "A combined queryset that is combined again now carries Meta.ordering into a member position, which backends without ordering in compound members reject."
+  ],
+  "does_not_count": [],
+  "evidence": [
+    {
+      "path": "django/db/models/sql/compiler.py",
+      "note": "get_order_by() adds an unmatched ordering term to every combined query, or raises when a query has selected fields; _order_by_pairs() uses Meta.ordering when default ordering is on."
+    }
+  ],
+  "false_leads": [
+    {
+      "claim": "Ordering or slicing on the member querysets is now discarded.",
+      "why_false": "The new lines change the outer clone only; the member queries are stored unchanged."
+    }
+  ],
+  "secondary_true_findings": [],
+  "later_fix": {
+    "commit": "10b25774fabaed05fd400968ba6a01b15318bdea",
+    "date": "2026-11-23",
+    "reference": "ticket 37505"
+  }
+}

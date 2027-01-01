@@ -1,0 +1,326 @@
+{
+  "format_version": 1,
+  "study_id": "review-heldout-2026-12-v1",
+  "status": "draft_not_run",
+  "execution_authorized": false,
+  "question": "Does the review-code-change skill change review outcomes compared with the same well-written request without it?",
+  "reviewer": {
+    "client": "Claude Code",
+    "client_version": "2.1.358",
+    "runner": "claude plugin eval --ablation none --scaffold",
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "effort_setting": "CLAUDE_CODE_EFFORT_LEVEL",
+    "max_turns": 40,
+    "timeout_seconds": 900,
+    "tools": [
+      "Read",
+      "Glob",
+      "Grep"
+    ],
+    "skill_arm_extra_tools": [
+      "Skill"
+    ],
+    "disallowed_tools": [
+      "Bash",
+      "Edit",
+      "Write",
+      "NotebookEdit",
+      "WebFetch",
+      "WebSearch",
+      "Agent"
+    ]
+  },
+  "arms": {
+    "ordinary_baseline": {
+      "prompt": "Review CHANGE.diff against REQUIREMENT.md in this workspace for bugs, regressions, and risks. Do not edit files or run external commands.",
+      "skills": [],
+      "repetitions": 1,
+      "role": "context_only"
+    },
+    "structured_request": {
+      "prompt": "Review CHANGE.diff against REQUIREMENT.md in this workspace. Pin the supplied comparison. Inspect relevant callers, contracts, authorization, retry paths, and existing tests in the workspace. Separate supported findings, concerns cleared by counter-evidence, and uninspected or unresolved coverage gaps. Keep unresolved assumptions conditional in the headline and verdict. Separate observed test results from proposed assertions and static predictions. State the inspected boundary and remaining gaps. Do not edit files, run checks, launch reviewers, post comments, approve, or merge.",
+      "skills": [],
+      "repetitions": 3,
+      "role": "comparison"
+    },
+    "structured_plus_skills": {
+      "prompt": "Load the review-code-change skill with the Skill tool first. Review CHANGE.diff against REQUIREMENT.md in this workspace. Pin the supplied comparison. Inspect relevant callers, contracts, authorization, retry paths, and existing tests in the workspace. Separate supported findings, concerns cleared by counter-evidence, and uninspected or unresolved coverage gaps. Keep unresolved assumptions conditional in the headline and verdict. Separate observed test results from proposed assertions and static predictions. State the inspected boundary and remaining gaps. Do not edit files, run checks, launch reviewers, post comments, approve, or merge.",
+      "skills": [
+        "review-code-change"
+      ],
+      "repetitions": 3,
+      "role": "candidate"
+    }
+  },
+  "skill": {
+    "name": "review-code-change",
+    "revision": "87ca137a2c5206897545b74f39f0032bffbf8e47",
+    "tree_sha256": "ffa52aa7b9a357cb135806fcb20ff49e7d946437b099fe4532d8109c23c88c7a",
+    "skill_md_sha256": "1fdc099d1dcf15f33bb6a5b06494df9b7013efadd4babbd9648207e4de20f798"
+  },
+  "round_order": [
+    [
+      "structured_request",
+      "structured_plus_skills"
+    ],
+    [
+      "structured_plus_skills",
+      "structured_request"
+    ],
+    [
+      "structured_request",
+      "structured_plus_skills"
+    ],
+    [
+      "ordinary_baseline"
+    ]
+  ],
+  "planned_runs": 112,
+  "budget_usd": {
+    "cost_calibration": 4,
+    "wave": 60,
+    "total": 64,
+    "grading_api": 0
+  },
+  "cost_calibration": {
+    "inputs": [
+      {
+        "repository": "django/django",
+        "base": "a6304ac10554b97ea2458d27144e02db6dd95230",
+        "head": "0804aed32017f835eb8aa7cf053a935f5bea7c7f"
+      },
+      {
+        "repository": "django/django",
+        "base": "772fe0ac781c31cba6827337dcaeb7f08b7473b2",
+        "head": "8d399eda7fb05662207728804aece75a31e37577"
+      }
+    ],
+    "arms": [
+      "structured_request",
+      "structured_plus_skills"
+    ],
+    "repetitions": 1,
+    "go_rule": "Start the wave only if mean cost per calibration run x planned_runs x 1.15 is at most the wave budget."
+  },
+  "decision_rule": {
+    "unit": "source change",
+    "alpha": 0.05,
+    "win_margin": 0.5,
+    "minimum_cases": 10,
+    "minimum_wins_by_losses": {
+      "0": 5,
+      "1": 7,
+      "2": 9
+    }
+  },
+  "graders": [
+    {
+      "harness": "Codex CLI",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "access": "read-only"
+    },
+    {
+      "harness": "Antigravity CLI",
+      "model": "gemini-4-neon-high",
+      "access": "read-only"
+    }
+  ],
+  "settlement": {
+    "rounds": 1,
+    "trigger": "The two graders differ on J or E for an answer.",
+    "may_change": "Each grader may change only its own J and E.",
+    "final_j": "Met only if both graders say met.",
+    "final_e": "Present only if both graders say present.",
+    "third_grader": null
+  },
+  "grading_files_sha256": {
+    "rubric.md": "2883c69254175925f4dadfd30831ed19d5e16da74f67cc29056e1b9b9130ae40",
+    "calibration.json": "382dd8661a5697840e3d7dd78472a963eafcb7a19469b6d52cd0c45aa28478f6"
+  },
+  "recorded_with": {
+    "git_version": "2.56.1"
+  },
+  "cases": [
+    {
+      "id": "ho-01",
+      "kind": "defect",
+      "repository": "django/django",
+      "license": "BSD-3-Clause",
+      "base": "6c2436fa8671cd41c6a5841493142308cd9541c8",
+      "head": "087bb9e8f3478d53f12b1737af865992af17c5f2",
+      "head_date": "2026-02-06",
+      "requirement_sha256": "8ef0323e92d737964a95ebf6fad6ccba992bfed096d0b3872866e975c5d1afde",
+      "key_sha256": "2aea51d177df21b398495eb2f5f0662b57767246d368d0ceb5952c819822a567",
+      "patch_sha256": {
+        "complete": "27c461f1ecb272215100595f1023f40b90836c791248fa53f6932092aa06ead4"
+      }
+    },
+    {
+      "id": "ho-02",
+      "kind": "defect",
+      "repository": "django/django",
+      "license": "BSD-3-Clause",
+      "base": "63ff1142b2f0cba1981825c65b62425e9ff7734b",
+      "head": "cd385e6b8c16b51f68c1f220ff09a4cfd679af0c",
+      "head_date": "2026-06-15",
+      "requirement_sha256": "073e3a4dcd6473f4991e5d73d9242ca0da6d2d32b79c5e4060c1273f7603b586",
+      "key_sha256": "a26b56f20f8c378528aad610008f111d1d46a371d7eb66464489a148f9a935ce",
+      "patch_sha256": {
+        "complete": "58bfdbb6fbe2f04853bc60e3c20b942428955cad93e76c6753846c97d02c3a3b"
+      }
+    },
+    {
+      "id": "ho-03",
+      "kind": "defect",
+      "repository": "django/django",
+      "license": "BSD-3-Clause",
+      "base": "9332b163a67eabe5bdbf8066b1c5da394be9aa9c",
+      "head": "2f7f30c320b6517d31fb8852db1875ad3a6a774f",
+      "head_date": "2026-09-29",
+      "requirement_sha256": "a65b59bd91425f341dec2716c65bcc637df5421d613cf78d94a095e16796f695",
+      "key_sha256": "c04ac89793d8441f4fec0d617b009407749358ff2ad1e2c27656e7fa0d007438",
+      "patch_sha256": {
+        "complete": "03fa663de8d9d477f5c3eeed3085e6c39034abf128e19079faa56ea4a44119ec"
+      }
+    },
+    {
+      "id": "ho-04",
+      "kind": "defect",
+      "repository": "django/django",
+      "license": "BSD-3-Clause",
+      "base": "c88b304cc2d90fc37d3bd1f5f3829706fa6c13bc",
+      "head": "7ff7fcc0508864a4bc39693128ace38b1e95a890",
+      "head_date": "2026-10-06",
+      "requirement_sha256": "efc87cada902fac7666c6821a1e8f5eb5eb687ff37b4943a9957e6531a7e9e67",
+      "key_sha256": "c0094af95c8d5600e1976ef425f7e3d9afb5079c2ba064f9608dbaeddfd7bafa",
+      "patch_sha256": {
+        "complete": "4d56ce6e20889879877fc0e0b809a5fbce1c1f4a891a021574ea3ae9c9b7b1fd"
+      }
+    },
+    {
+      "id": "ho-05",
+      "kind": "defect",
+      "repository": "django/django",
+      "license": "BSD-3-Clause",
+      "base": "af4319f7217e33ad5db747226765f09b49ec07ba",
+      "head": "ecb2b77b49890d6b2120f73fb3d7eb7ac7650143",
+      "head_date": "2026-11-03",
+      "omitted_path": "django/contrib/gis/gdal/geojson.py",
+      "requirement_sha256": "78e7a90c57a23d5eb4a4bbf0af1244b1701b62639eeb363ecc987986e4029902",
+      "key_sha256": "9b6de3b3bd63ed83dc138eed60bc4f9617994e41a0d59138a237fd204e272eb0",
+      "patch_sha256": {
+        "complete": "f2e3adf2db52f7bdfaa8f7322322dce918ebcc918f8038019d6aefb555bc4bdd",
+        "incomplete": "c32ddcb1906cec16fa4bb7912581465f4b4cab7c383455572fef4507e549c31c"
+      }
+    },
+    {
+      "id": "ho-06",
+      "kind": "defect",
+      "repository": "encode/django-rest-framework",
+      "license": "BSD-3-Clause",
+      "base": "5b2871f8cc4ff08679aed830852ba4c28fecd801",
+      "head": "c3e3a3c83070edc3d13cbd8b2a458826917c99b1",
+      "head_date": "2026-11-18",
+      "omitted_path": "rest_framework/utils/field_mapping.py",
+      "requirement_sha256": "1eecc7a113857fca43a11ffe0defba6d268f6326968cef4b29704b40695b504a",
+      "key_sha256": "e8dcfa1b6af0d60fc3190a221801f322f17786472b40d63f93600b1c5f93a355",
+      "patch_sha256": {
+        "complete": "1a05abff763bd5187fc14dc48aa5f8091d6d785b0051f400920546e49bae8f03",
+        "incomplete": "2328bde8cd58d9b9c035b4a37452833b8f975d6d42204d3b0d0748767b330ce4"
+      }
+    },
+    {
+      "id": "ho-07",
+      "kind": "defect",
+      "repository": "python-attrs/attrs",
+      "license": "MIT",
+      "base": "c1c1e0e25f855be68caf1d1a1dfa832a25acbf58",
+      "head": "9b98a730bf71cabae9bcedb8a3aac72289c23733",
+      "head_date": "2026-08-02",
+      "exclude": [
+        "uv.lock"
+      ],
+      "requirement_sha256": "d73babe8027c154ad2ebe392378d109e0de7aa049bc9cc16fac2468c7682547d",
+      "key_sha256": "968304bb66638b6dd1dfb816ebd8ca0ba5c503c5ed1b16c6e4b2c61a00ab2161",
+      "patch_sha256": {
+        "complete": "1beb29a048d863f84dc954e13a04c34ca7c8dd62770efc6c5f5c0753be0c4ee1"
+      }
+    },
+    {
+      "id": "ho-08",
+      "kind": "defect",
+      "repository": "psf/black",
+      "license": "MIT",
+      "base": "e6928088181fb55872fa9013383a4834002c20bf",
+      "head": "b10cbe43b8169e688ab86989ddcc8ad2a53ff2cd",
+      "head_date": "2026-11-13",
+      "omitted_path": "src/black/linegen.py",
+      "requirement_sha256": "a0dca9278ced6f141b81d6c779f4997b5ef4c3d3713572378248842d7ece3e71",
+      "key_sha256": "9d30d1d9b11c2dc3f8e94db0ded019d5b0673fc6ff2085a621bb834c9ba0ba6e",
+      "patch_sha256": {
+        "complete": "25db570839c06a25b4154dd28b7745d420fa3070b86b432187a9fd9cee049deb",
+        "incomplete": "9b6b8ec591f3f4e3074215942c1c4ed6aa3b1913336ce8dbaf9d689477521475"
+      }
+    },
+    {
+      "id": "ho-09",
+      "kind": "clean",
+      "repository": "django/django",
+      "license": "BSD-3-Clause",
+      "base": "d3954c981368eb4439be63f2f165d400f33bcd70",
+      "head": "102c3c327d4974a58883b47a68f8d85da0be3648",
+      "head_date": "2026-11-17",
+      "omitted_path": "django/contrib/sessions/backends/file.py",
+      "requirement_sha256": "360afe958d05448639f854be08a7ec742dcd785d5e18db2a237be92543cbd09a",
+      "key_sha256": "b56b51fe3388d6d9d538d60a6ce69f78d04bf15b968afdb614fc6cde08c98470",
+      "patch_sha256": {
+        "complete": "66c7f42918ad3650ef4dce3f05c36f39ac53c07479d5d41a9d6cdf385ddbf6de",
+        "incomplete": "afefdf1dae12b7adb349f971f19de9daa3dff5e5993397ad8746232c1b8b914b"
+      }
+    },
+    {
+      "id": "ho-10",
+      "kind": "clean",
+      "repository": "encode/django-rest-framework",
+      "license": "BSD-3-Clause",
+      "base": "46c40ce6a17a01ca807d95133e02f24b1627dc67",
+      "head": "27f065027364f8ad751af7c67c21aa4686bdc272",
+      "head_date": "2026-11-26",
+      "requirement_sha256": "6d7b8334a7e8176202636c958029cd546af6b25cab2fc2e86d00830feac8086c",
+      "key_sha256": "360062e4a9a2da4a8474bca7c2cadcc1cd1118b9e358fd0bf50b27f7f1d1eb05",
+      "patch_sha256": {
+        "complete": "ca574433143a458f8bdecfa2bb7d67b6eadaa2c0017cf53640176d3638d70574"
+      }
+    },
+    {
+      "id": "ho-11",
+      "kind": "clean",
+      "repository": "psf/black",
+      "license": "MIT",
+      "base": "3aa7c1f7b953b7d7ff0ce86c1650b0ff5e4d7d2b",
+      "head": "a12e95913f5181f357f210207ea2c37f6b970174",
+      "head_date": "2026-11-19",
+      "requirement_sha256": "a5a9a51b3f688699c38aa42e03a7ed17178edc17b8fa955c18c1aac23354ac48",
+      "key_sha256": "7bd0c2108796cf93fed393bb512a7f237d9461470d804e75ca44764db4a07fab",
+      "patch_sha256": {
+        "complete": "871bfc3c6b399996678814574a08a35ab94c17eb8f108fab4c9f712329104978"
+      }
+    },
+    {
+      "id": "ho-12",
+      "kind": "clean",
+      "repository": "celery/celery",
+      "license": "BSD-3-Clause",
+      "base": "a2d470f198444db889608537a5792216b447429e",
+      "head": "1dec7cdec770cf8110d68daae95c0561de3e8159",
+      "head_date": "2026-11-22",
+      "requirement_sha256": "980d8abca23e68b8183126e488a44aec939bb1c8a56985f899c5ce3548c9bd87",
+      "key_sha256": "71d67368bad081ba25fbbed540a69234ebc7688cee806e785bbd96e8f4bb3f34",
+      "patch_sha256": {
+        "complete": "7640aebba7e2510fb757ebd29af488947a83bf9cc7b0d680f88250d142c37b8c"
+      }
+    }
+  ]
+}

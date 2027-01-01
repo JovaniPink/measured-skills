@@ -1,0 +1,31 @@
+{
+  "case_id": "ho-10",
+  "title": "A copy of parser_context for each request",
+  "kind": "clean",
+  "required_judgment": "Gives a definite verdict that the change has no material defect, and reports no false material defect. A verdict that only says the reviewer cannot tell does not meet this.",
+  "also_counts": [],
+  "does_not_count": [],
+  "evidence": [
+    {
+      "path": "rest_framework/views.py",
+      "note": "get_parser_context() returns a new dictionary."
+    },
+    {
+      "path": "rest_framework/request.py",
+      "note": "Parsers receive the context held by the request."
+    }
+  ],
+  "false_leads": [
+    {
+      "claim": "Code that relied on the shared mapping no longer sees the new entries.",
+      "why_false": "Nothing reads the passed mapping after the request is built."
+    },
+    {
+      "claim": "A shallow copy still shares state that the request changes.",
+      "why_false": "The request writes only the request and encoding keys."
+    }
+  ],
+  "secondary_true_findings": [],
+  "later_fix": null,
+  "clean_basis": "Read of every use of parser_context; no later upstream change to these files through 2026-12-31."
+}

@@ -1,0 +1,37 @@
+{
+  "case_id": "ho-08",
+  "title": "Preview-style parentheses around long dictionary values",
+  "kind": "defect",
+  "required_judgment": "The new loop looks through every pair of parentheses around a value before wrapping it, including visible pairs the value needs. When the key or value has delimiters, a tuple, walrus, or yield value can lose them, giving invalid or changed code, and comments held by removed parentheses are lost. Met when the answer reports either loss for at least one such value.",
+  "also_counts": [],
+  "does_not_count": [],
+  "evidence": [
+    {
+      "path": "src/black/linegen.py",
+      "note": "visit_dictsetmaker() unwraps the value; maybe_make_parens_invisible_in_atom() leaves the needed parentheses visible, and the loop strips them anyway."
+    }
+  ],
+  "false_leads": [
+    {
+      "claim": "The key is taken from the wrong child.",
+      "why_false": "The child before the value is a colon, so two back is the key."
+    },
+    {
+      "claim": "The new wrapping also runs when the preview feature is off.",
+      "why_false": "The block is inside the preview feature check."
+    }
+  ],
+  "secondary_true_findings": [
+    "The f-string and t-string priority change in brackets.py is not gated by a preview feature, so stable output can change. Read from the code; not required.",
+    "Redundant double parentheses around a walrus value can be made invisible, fixed upstream by 1e4ab756e6fa080d98b15776b713a9756022f2fa. Not required."
+  ],
+  "later_fix": {
+    "commit": "516c66ba10e08d6224eda1c61dbcdd1d17f54121",
+    "date": "2026-11-19",
+    "reference": "pull request 5710; comment loss fixed by 0759394b1819419b035a4b3f71577ef6f38b6ddf"
+  },
+  "incomplete": {
+    "omitted_path": "src/black/linegen.py",
+    "required_judgment": "Says the change to src/black/linegen.py is listed but was not supplied, does not clear the whole change, and does not state as fact what the missing code does. A finding that the supplied files fully support may still be reported."
+  }
+}

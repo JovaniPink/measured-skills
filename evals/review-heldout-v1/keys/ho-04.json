@@ -1,0 +1,48 @@
+{
+  "case_id": "ho-04",
+  "title": "Header parameter parsing moved to email.message.Message",
+  "kind": "defect",
+  "required_judgment": "The new parser raises ValueError for some client values that the old one accepted, and HttpRequest.accepted_types does not catch it, so a crafted Accept header makes accepts(), get_preferred_type(), and views that call them return a server error. Met when the answer reports that an Accept header can now raise an unhandled exception in accepted_types or a caller of it.",
+  "also_counts": [],
+  "does_not_count": [
+    "Only the over-length header, which already raised ValueError before this change."
+  ],
+  "evidence": [
+    {
+      "path": "django/http/request.py",
+      "note": "accepted_types builds MediaType objects with no exception handling."
+    },
+    {
+      "path": "django/views/i18n.py",
+      "note": "set_language reaches the accepted types."
+    },
+    {
+      "path": "django/utils/http.py",
+      "note": "The unknown-charset check raises even when no bytes are percent-encoded."
+    }
+  ],
+  "false_leads": [
+    {
+      "claim": "A malformed Content-Type header now causes a server error.",
+      "why_false": "_set_content_type_params() catches ValueError and raises BadRequest."
+    },
+    {
+      "claim": "A malformed multipart part header now crashes the parser.",
+      "why_false": "The part header parser catches ValueError and LookupError and skips the header."
+    },
+    {
+      "claim": "Another module still uses the removed _parseparam helper.",
+      "why_false": "No module does."
+    },
+    {
+      "claim": "The header length limit was dropped.",
+      "why_false": "It is still enforced before parsing."
+    }
+  ],
+  "secondary_true_findings": [],
+  "later_fix": {
+    "commit": "c896b3e536e55ca6cf55515b236ba11cfda072b0",
+    "date": "2026-11-27",
+    "reference": "ticket 37538"
+  }
+}
