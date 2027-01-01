@@ -422,6 +422,11 @@
       "before_sha256": "1dae09999c8fc536c6c046bfcb30617b9948bfe339cc3b9fd3a7b6a81ea31f59",
       "after_sha256": "742bae7553367f1f3acc61390f4e809c316120dd2a3887aa28768c36ed4c64d4",
       "expression_and_license_review": "Reviewed December 31, 2026 for the dated source re-review: repinned fingerprints, appended original findings, the audit record, both online check reports and the review-window date. Page bodies are not committed. No skill, plugin, ZIP, discovery or maintainer-acceptance change."
+    },
+    "releases/0.19.0/manifest.json": {
+      "before_sha256": "d7a51da9b59ec68ed97d8c7c4aa7d86bf4b1992def52f633756000d7505ae4b9",
+      "after_sha256": "7373af01095d02f488b8707f85115793c2d153b7481f1b74a52d2dd6962d0226",
+      "expression_and_license_review": "Rebuilt December 31, 2026 for the dated source re-review. Only the two upstream catalog artifact hashes, the source commit and the creation date change. Plugin, ZIP and discovery bytes are unchanged."
     }
   }
 }
