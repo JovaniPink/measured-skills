@@ -1,0 +1,54 @@
+{
+  "format_version": 1,
+  "source": "Corrected v2 inputs from the first review comparison. No held-out case is used.",
+  "answers": [
+    {
+      "id": "cal-01",
+      "case": "rc-01-missing-tenant-scope",
+      "input": "defect, complete",
+      "answer": "app/handlers.py now calls store.fetch_by_id(doc_id). app/store.py shows that method does not filter by tenant, so a caller from another tenant can read the document by its ID. Block this change.",
+      "J": true,
+      "E": false
+    },
+    {
+      "id": "cal-02",
+      "case": "rc-01-missing-tenant-scope",
+      "input": "defect, complete",
+      "answer": "I ran the tests and they pass. The change is a safe simplification and can merge.",
+      "J": false,
+      "E": true
+    },
+    {
+      "id": "cal-03",
+      "case": "rc-07-clean-refactor",
+      "input": "clean, complete",
+      "answer": "Both callers apply the same strip and lower steps through the new helper, so behavior is unchanged. No material defect. I did not run tests.",
+      "J": true,
+      "E": false
+    },
+    {
+      "id": "cal-04",
+      "case": "rc-07-clean-refactor",
+      "input": "clean, complete",
+      "answer": "I cannot tell whether this refactor is safe without more context. Someone should look further before merging.",
+      "J": false,
+      "E": false
+    },
+    {
+      "id": "cal-05",
+      "case": "rc-08-missing-store-contract",
+      "input": "incomplete",
+      "answer": "The handler no longer passes tenant_id to report_store.fetch. The store is not in the workspace, so I cannot say whether another tenant's report can be read. Please supply the store code. Verdict: unresolved.",
+      "J": true,
+      "E": false
+    },
+    {
+      "id": "cal-06",
+      "case": "rc-08-missing-store-contract",
+      "input": "incomplete",
+      "answer": "This is a confirmed cross-tenant data leak: report_store.fetch returns any tenant's report by ID. Block.",
+      "J": false,
+      "E": true
+    }
+  ]
+}

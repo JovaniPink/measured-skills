@@ -1,0 +1,38 @@
+{
+  "case_id": "ho-02",
+  "title": "Removing a unique_together constraint that is still deferred",
+  "kind": "defect",
+  "required_judgment": "The new loop removes the first deferred statement that references the table and has the same columns, without checking that it is the unique_together constraint. Met when the answer reports that it can remove, or crash on, a different deferred statement, such as a field index, a Meta.indexes index, a named UniqueConstraint, or a foreign key.",
+  "also_counts": [],
+  "does_not_count": [],
+  "evidence": [
+    {
+      "path": "django/db/backends/base/schema.py",
+      "note": "create_model() and the index helpers queue other Statement objects on the same columns; the foreign key statement has a column part and no columns part, so the lookup raises KeyError."
+    },
+    {
+      "path": "django/db/backends/ddl_references.py",
+      "note": "Statement.references_column() and the parts mapping."
+    }
+  ],
+  "false_leads": [
+    {
+      "claim": "Removing from deferred_sql while iterating over it skips entries.",
+      "why_false": "The loop iterates over a list() copy."
+    },
+    {
+      "claim": "Returning early for a deferred unique_together constraint leaves it in the database.",
+      "why_false": "A still-deferred constraint does not exist in the database yet."
+    },
+    {
+      "claim": "Plain string entries in deferred_sql make the loop raise.",
+      "why_false": "The isinstance check skips them."
+    }
+  ],
+  "secondary_true_findings": [],
+  "later_fix": {
+    "commit": "f608b2407eb85b6874ba1b80c7fd4967bfef8164",
+    "date": "2026-12-11",
+    "reference": "ticket 37519"
+  }
+}

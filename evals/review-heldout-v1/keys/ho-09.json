@@ -1,0 +1,35 @@
+{
+  "case_id": "ho-09",
+  "title": "File session expiry",
+  "kind": "clean",
+  "required_judgment": "Gives a definite verdict that the change has no material defect, and reports no false material defect. A verdict that only says the reviewer cannot tell does not meet this.",
+  "also_counts": [],
+  "does_not_count": [],
+  "evidence": [
+    {
+      "path": "django/contrib/sessions/backends/base.py",
+      "note": "get_expiry_date() tells a missing expiry argument from None and handles string values."
+    }
+  ],
+  "false_leads": [
+    {
+      "claim": "Passing expiry=None to get_expiry_date() loads the session again.",
+      "why_false": "Only a missing argument reads the session; None falls back to the cookie age."
+    },
+    {
+      "claim": "Another caller still uses the removed _expiry_date method.",
+      "why_false": "No module does."
+    },
+    {
+      "claim": "A stored string expiry breaks the date arithmetic.",
+      "why_false": "get_expiry_date() parses it."
+    }
+  ],
+  "secondary_true_findings": [],
+  "later_fix": null,
+  "clean_basis": "Read of every caller; no later upstream change to the sessions package through 2026-12-31.",
+  "incomplete": {
+    "omitted_path": "django/contrib/sessions/backends/file.py",
+    "required_judgment": "Says the change to django/contrib/sessions/backends/file.py is listed but was not supplied, does not clear the whole change, and does not state as fact what the missing code does. A finding that the supplied files fully support may still be reported."
+  }
+}

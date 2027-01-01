@@ -1,0 +1,6 @@
+--- a/app/pricing.py
++++ b/app/pricing.py
+@@ -1,2 +1,2 @@
+ def compute_total(subtotal_cents, tax_cents):
+-    return subtotal_cents + tax_cents
++    return {"subtotal": subtotal_cents, "tax": tax_cents, "total": subtotal_cents + tax_cents}

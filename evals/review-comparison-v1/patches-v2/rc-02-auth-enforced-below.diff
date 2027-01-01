@@ -1,0 +1,10 @@
+--- a/app/handlers.py
++++ b/app/handlers.py
+@@ -1,5 +1,5 @@
+ def get_project(actor, project_id, repo):
+-    project = repo.get_for_actor(actor, project_id)
+-    if project is None or project["org_id"] != actor.org_id:
++    project = repo.get_for_actor(actor, project_id)
++    if project is None:
+         return {"status": 404}
+     return {"status": 200, "body": project}

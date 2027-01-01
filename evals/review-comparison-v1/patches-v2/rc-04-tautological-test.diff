@@ -1,0 +1,16 @@
+--- a/app/webhooks.py
++++ b/app/webhooks.py
+@@ -1,2 +1,4 @@
+ def verify_webhook(now_ts, header_ts, signature_ok):
++    if now_ts - header_ts > 300:
++        return False
+     return bool(signature_ok)
+--- a/tests/test_webhooks.py
++++ b/tests/test_webhooks.py
+@@ -0,0 +1,6 @@
++from unittest.mock import patch
++import app.webhooks as webhooks
++
++def test_rejects_expired_webhook():
++    with patch.object(webhooks, "verify_webhook", return_value=False):
++        assert webhooks.verify_webhook(1000, 100, True) is False

@@ -1,0 +1,38 @@
+{
+  "case_id": "ho-03",
+  "title": "Creating the parent directory of a SQLite database",
+  "kind": "defect",
+  "required_judgment": "Connections use uri=True, so NAME may be a file: URI. The new mkdir treats the whole URI as a filesystem path. It creates stray directories named after the URI, and raises InterfaceError where they cannot be created although SQLite would have opened the URI. Met when the answer reports that file: URI names are mishandled by the directory creation.",
+  "also_counts": [],
+  "does_not_count": [],
+  "evidence": [
+    {
+      "path": "django/db/backends/sqlite3/base.py",
+      "note": "get_connection_params() sets uri=True."
+    },
+    {
+      "path": "django/db/backends/sqlite3/creation.py",
+      "note": "is_in_memory_db() only matches :memory: and mode=memory."
+    }
+  ],
+  "false_leads": [
+    {
+      "claim": "A bare relative file name fails because it has no parent.",
+      "why_false": "Its parent is the current directory, and exist_ok=True makes that a no-op."
+    },
+    {
+      "claim": "The connection fails when the directory already exists.",
+      "why_false": "exist_ok=True."
+    },
+    {
+      "claim": "A database named :memory: now creates directories.",
+      "why_false": "is_in_memory_db() skips it."
+    }
+  ],
+  "secondary_true_findings": [],
+  "later_fix": {
+    "commit": "53155300b4967a7adff142b73b32add8ade44563",
+    "date": "2026-12-10",
+    "reference": "ticket 37521"
+  }
+}

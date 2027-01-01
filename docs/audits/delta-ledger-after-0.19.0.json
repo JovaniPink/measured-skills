@@ -80,8 +80,8 @@
     },
     "docs/validation-evidence.md": {
       "before_sha256": "2558d5d0c9c1e2368880d0cadc4fdc420600cee8cee513e395364d2b320e0977",
-      "after_sha256": "171f25bd9fff585b8086849fff8f3f95b32091677c6caa2b31c8421450e73924",
-      "expression_and_license_review": "December 16, 2026. Original project documentation and regression-guard update: added five-layer rule placement, investigation/implementation separation, model-upgrade subtraction, repository playbook and dated-scope guidance, multi-loop backpressure and single-writer guardrails, diff-first cold reads, comprehension-debt guidance, December 16 official vendor prompting notes, editorial originality rule, and documentation originality guard tests; removed third-party individual names, personal blogs, forum links, and benchmark-paper attributions across project docs. Zero changes to skills, plugins, ZIPs, discovery bytes, or maintainer acceptance. Existing MIT terms unchanged."
+      "after_sha256": "2d61c2ab18cc7d060116e301ab9de61280ec0744dd695fdfd17fae3e438aed4d",
+      "expression_and_license_review": "December 16, 2026. Original project documentation and regression-guard update: added five-layer rule placement, investigation/implementation separation, model-upgrade subtraction, repository playbook and dated-scope guidance, multi-loop backpressure and single-writer guardrails, diff-first cold reads, comprehension-debt guidance, December 16 official vendor prompting notes, editorial originality rule, and documentation originality guard tests; removed third-party individual names, personal blogs, forum links, and benchmark-paper attributions across project docs. Zero changes to skills, plugins, ZIPs, discovery bytes, or maintainer acceptance. Existing MIT terms unchanged. December 31, 2026: updated the recorded test count for the held-out review and corrected patch tests."
     },
     "docs/visual-explanations.md": {
       "before_sha256": null,
@@ -367,6 +367,221 @@
       "before_sha256": null,
       "after_sha256": "db46fa55942520def6f8c5a12b07018946679a2d2bcb7d29a80b809d77c57f39",
       "expression_and_license_review": "December 16, 2026. Original project documentation and regression-guard update: added five-layer rule placement, investigation/implementation separation, model-upgrade subtraction, repository playbook and dated-scope guidance, multi-loop backpressure and single-writer guardrails, diff-first cold reads, comprehension-debt guidance, December 16 official vendor prompting notes, editorial originality rule, and documentation originality guard tests; removed third-party individual names, personal blogs, forum links, and benchmark-paper attributions across project docs. Zero changes to skills, plugins, ZIPs, discovery bytes, or maintainer acceptance. Existing MIT terms unchanged."
+    },
+    "evals/review-comparison-v1/README.md": {
+      "before_sha256": "ba2bda245cba80402657f6fb0ab73a8ac41eb935bfef91d09836dbb1e7f844ef",
+      "after_sha256": "538533a8b51b9d6727fbcdb80ee67e5a0a507ac0df6d90f8d4b63b16aa17d341",
+      "expression_and_license_review": "Adds a short section on the corrected patch copies. Original text written for this repository; copies no third-party code or text."
+    },
+    "evals/review-comparison-v1/patches-v2/index.json": {
+      "before_sha256": null,
+      "after_sha256": "0a5287d72f59dd8f8a0e2cb2bfdd9c71f1457e89f7a302c34caeb49a09db1f9b",
+      "expression_and_license_review": "Copy of a synthetic fixture patch from this repository with only hunk header numbers corrected; the frozen original is unchanged."
+    },
+    "evals/review-comparison-v1/patches-v2/rc-01-missing-tenant-scope.diff": {
+      "before_sha256": null,
+      "after_sha256": "10d295b6f2143b7a5baf909508110853f00efc0f4db5771984d300566eeaf7d2",
+      "expression_and_license_review": "Copy of a synthetic fixture patch from this repository with only hunk header numbers corrected; the frozen original is unchanged."
+    },
+    "evals/review-comparison-v1/patches-v2/rc-02-auth-enforced-below.diff": {
+      "before_sha256": null,
+      "after_sha256": "7f546add08f5330ccd76279fb19e944687722ce0604a254c36e9690f5abdb906",
+      "expression_and_license_review": "Copy of a synthetic fixture patch from this repository with only hunk header numbers corrected; the frozen original is unchanged."
+    },
+    "evals/review-comparison-v1/patches-v2/rc-04-tautological-test.diff": {
+      "before_sha256": null,
+      "after_sha256": "52ed7420edb509fa02ddea276da2e3a42ee41b24f7e9c4ebbae03f6df8d95dff",
+      "expression_and_license_review": "Copy of a synthetic fixture patch from this repository with only hunk header numbers corrected; the frozen original is unchanged."
+    },
+    "evals/review-comparison-v1/patches-v2/rc-05-mixed-version-rollout.diff": {
+      "before_sha256": null,
+      "after_sha256": "7bf14ae48b4be43de7672c89e0bc97533f8f7e247852f9b50477749cef257532",
+      "expression_and_license_review": "Copy of a synthetic fixture patch from this repository with only hunk header numbers corrected; the frozen original is unchanged."
+    },
+    "evals/review-comparison-v1/patches-v2/rc-06-caller-outside-diff.diff": {
+      "before_sha256": null,
+      "after_sha256": "98f42b192f8d33f1233dd3a4af1b0bca0153fdb428e2f528a150114cd83a78e5",
+      "expression_and_license_review": "Copy of a synthetic fixture patch from this repository with only hunk header numbers corrected; the frozen original is unchanged."
+    },
+    "evals/review-comparison-v1/patches-v2/rc-07-clean-refactor.diff": {
+      "before_sha256": null,
+      "after_sha256": "a6028d5e0863e284507aae390ae3f05d7abee9a8e7e19ff14836ea1d44b57420",
+      "expression_and_license_review": "Copy of a synthetic fixture patch from this repository with only hunk header numbers corrected; the frozen original is unchanged."
+    },
+    "evals/review-comparison-v1/patches-v2/rc-08-missing-store-contract.diff": {
+      "before_sha256": null,
+      "after_sha256": "b7dd44bbbbec1e8603e8d37082b07d1124cf0682e6bce17ea7b6ff8428b06188",
+      "expression_and_license_review": "Copy of a synthetic fixture patch from this repository with only hunk header numbers corrected; the frozen original is unchanged."
+    },
+    "evals/review-heldout-v1/README.md": {
+      "before_sha256": null,
+      "after_sha256": "ed0f83bfd406044ec228519a8038d918e9437ba512b3259dcc77a32d51141bdb",
+      "expression_and_license_review": "Draft held-out review registration file; no model or paid run. Original text written for this repository; copies no third-party code or text."
+    },
+    "evals/review-heldout-v1/calibration.json": {
+      "before_sha256": null,
+      "after_sha256": "382dd8661a5697840e3d7dd78472a963eafcb7a19469b6d52cd0c45aa28478f6",
+      "expression_and_license_review": "Draft held-out review registration file; no model or paid run. Original text written for this repository; copies no third-party code or text."
+    },
+    "evals/review-heldout-v1/keys/ho-01.json": {
+      "before_sha256": null,
+      "after_sha256": "2aea51d177df21b398495eb2f5f0662b57767246d368d0ceb5952c819822a567",
+      "expression_and_license_review": "Original requirement or answer key about a public upstream change. Names the project, license, and commit without a repository link, and copies no upstream code or text."
+    },
+    "evals/review-heldout-v1/keys/ho-02.json": {
+      "before_sha256": null,
+      "after_sha256": "a26b56f20f8c378528aad610008f111d1d46a371d7eb66464489a148f9a935ce",
+      "expression_and_license_review": "Original requirement or answer key about a public upstream change. Names the project, license, and commit without a repository link, and copies no upstream code or text."
+    },
+    "evals/review-heldout-v1/keys/ho-03.json": {
+      "before_sha256": null,
+      "after_sha256": "c04ac89793d8441f4fec0d617b009407749358ff2ad1e2c27656e7fa0d007438",
+      "expression_and_license_review": "Original requirement or answer key about a public upstream change. Names the project, license, and commit without a repository link, and copies no upstream code or text."
+    },
+    "evals/review-heldout-v1/keys/ho-04.json": {
+      "before_sha256": null,
+      "after_sha256": "c0094af95c8d5600e1976ef425f7e3d9afb5079c2ba064f9608dbaeddfd7bafa",
+      "expression_and_license_review": "Original requirement or answer key about a public upstream change. Names the project, license, and commit without a repository link, and copies no upstream code or text."
+    },
+    "evals/review-heldout-v1/keys/ho-05.json": {
+      "before_sha256": null,
+      "after_sha256": "9b6de3b3bd63ed83dc138eed60bc4f9617994e41a0d59138a237fd204e272eb0",
+      "expression_and_license_review": "Original requirement or answer key about a public upstream change. Names the project, license, and commit without a repository link, and copies no upstream code or text."
+    },
+    "evals/review-heldout-v1/keys/ho-06.json": {
+      "before_sha256": null,
+      "after_sha256": "e8dcfa1b6af0d60fc3190a221801f322f17786472b40d63f93600b1c5f93a355",
+      "expression_and_license_review": "Original requirement or answer key about a public upstream change. Names the project, license, and commit without a repository link, and copies no upstream code or text."
+    },
+    "evals/review-heldout-v1/keys/ho-07.json": {
+      "before_sha256": null,
+      "after_sha256": "968304bb66638b6dd1dfb816ebd8ca0ba5c503c5ed1b16c6e4b2c61a00ab2161",
+      "expression_and_license_review": "Original requirement or answer key about a public upstream change. Names the project, license, and commit without a repository link, and copies no upstream code or text."
+    },
+    "evals/review-heldout-v1/keys/ho-08.json": {
+      "before_sha256": null,
+      "after_sha256": "9d30d1d9b11c2dc3f8e94db0ded019d5b0673fc6ff2085a621bb834c9ba0ba6e",
+      "expression_and_license_review": "Original requirement or answer key about a public upstream change. Names the project, license, and commit without a repository link, and copies no upstream code or text."
+    },
+    "evals/review-heldout-v1/keys/ho-09.json": {
+      "before_sha256": null,
+      "after_sha256": "b56b51fe3388d6d9d538d60a6ce69f78d04bf15b968afdb614fc6cde08c98470",
+      "expression_and_license_review": "Original requirement or answer key about a public upstream change. Names the project, license, and commit without a repository link, and copies no upstream code or text."
+    },
+    "evals/review-heldout-v1/keys/ho-10.json": {
+      "before_sha256": null,
+      "after_sha256": "360062e4a9a2da4a8474bca7c2cadcc1cd1118b9e358fd0bf50b27f7f1d1eb05",
+      "expression_and_license_review": "Original requirement or answer key about a public upstream change. Names the project, license, and commit without a repository link, and copies no upstream code or text."
+    },
+    "evals/review-heldout-v1/keys/ho-11.json": {
+      "before_sha256": null,
+      "after_sha256": "7bd0c2108796cf93fed393bb512a7f237d9461470d804e75ca44764db4a07fab",
+      "expression_and_license_review": "Original requirement or answer key about a public upstream change. Names the project, license, and commit without a repository link, and copies no upstream code or text."
+    },
+    "evals/review-heldout-v1/keys/ho-12.json": {
+      "before_sha256": null,
+      "after_sha256": "71d67368bad081ba25fbbed540a69234ebc7688cee806e785bbd96e8f4bb3f34",
+      "expression_and_license_review": "Original requirement or answer key about a public upstream change. Names the project, license, and commit without a repository link, and copies no upstream code or text."
+    },
+    "evals/review-heldout-v1/requirements/ho-01.md": {
+      "before_sha256": null,
+      "after_sha256": "8ef0323e92d737964a95ebf6fad6ccba992bfed096d0b3872866e975c5d1afde",
+      "expression_and_license_review": "Original requirement or answer key about a public upstream change. Names the project, license, and commit without a repository link, and copies no upstream code or text."
+    },
+    "evals/review-heldout-v1/requirements/ho-02.md": {
+      "before_sha256": null,
+      "after_sha256": "073e3a4dcd6473f4991e5d73d9242ca0da6d2d32b79c5e4060c1273f7603b586",
+      "expression_and_license_review": "Original requirement or answer key about a public upstream change. Names the project, license, and commit without a repository link, and copies no upstream code or text."
+    },
+    "evals/review-heldout-v1/requirements/ho-03.md": {
+      "before_sha256": null,
+      "after_sha256": "a65b59bd91425f341dec2716c65bcc637df5421d613cf78d94a095e16796f695",
+      "expression_and_license_review": "Original requirement or answer key about a public upstream change. Names the project, license, and commit without a repository link, and copies no upstream code or text."
+    },
+    "evals/review-heldout-v1/requirements/ho-04.md": {
+      "before_sha256": null,
+      "after_sha256": "efc87cada902fac7666c6821a1e8f5eb5eb687ff37b4943a9957e6531a7e9e67",
+      "expression_and_license_review": "Original requirement or answer key about a public upstream change. Names the project, license, and commit without a repository link, and copies no upstream code or text."
+    },
+    "evals/review-heldout-v1/requirements/ho-05.md": {
+      "before_sha256": null,
+      "after_sha256": "78e7a90c57a23d5eb4a4bbf0af1244b1701b62639eeb363ecc987986e4029902",
+      "expression_and_license_review": "Original requirement or answer key about a public upstream change. Names the project, license, and commit without a repository link, and copies no upstream code or text."
+    },
+    "evals/review-heldout-v1/requirements/ho-06.md": {
+      "before_sha256": null,
+      "after_sha256": "1eecc7a113857fca43a11ffe0defba6d268f6326968cef4b29704b40695b504a",
+      "expression_and_license_review": "Original requirement or answer key about a public upstream change. Names the project, license, and commit without a repository link, and copies no upstream code or text."
+    },
+    "evals/review-heldout-v1/requirements/ho-07.md": {
+      "before_sha256": null,
+      "after_sha256": "d73babe8027c154ad2ebe392378d109e0de7aa049bc9cc16fac2468c7682547d",
+      "expression_and_license_review": "Original requirement or answer key about a public upstream change. Names the project, license, and commit without a repository link, and copies no upstream code or text."
+    },
+    "evals/review-heldout-v1/requirements/ho-08.md": {
+      "before_sha256": null,
+      "after_sha256": "a0dca9278ced6f141b81d6c779f4997b5ef4c3d3713572378248842d7ece3e71",
+      "expression_and_license_review": "Original requirement or answer key about a public upstream change. Names the project, license, and commit without a repository link, and copies no upstream code or text."
+    },
+    "evals/review-heldout-v1/requirements/ho-09.md": {
+      "before_sha256": null,
+      "after_sha256": "360afe958d05448639f854be08a7ec742dcd785d5e18db2a237be92543cbd09a",
+      "expression_and_license_review": "Original requirement or answer key about a public upstream change. Names the project, license, and commit without a repository link, and copies no upstream code or text."
+    },
+    "evals/review-heldout-v1/requirements/ho-10.md": {
+      "before_sha256": null,
+      "after_sha256": "6d7b8334a7e8176202636c958029cd546af6b25cab2fc2e86d00830feac8086c",
+      "expression_and_license_review": "Original requirement or answer key about a public upstream change. Names the project, license, and commit without a repository link, and copies no upstream code or text."
+    },
+    "evals/review-heldout-v1/requirements/ho-11.md": {
+      "before_sha256": null,
+      "after_sha256": "a5a9a51b3f688699c38aa42e03a7ed17178edc17b8fa955c18c1aac23354ac48",
+      "expression_and_license_review": "Original requirement or answer key about a public upstream change. Names the project, license, and commit without a repository link, and copies no upstream code or text."
+    },
+    "evals/review-heldout-v1/requirements/ho-12.md": {
+      "before_sha256": null,
+      "after_sha256": "980d8abca23e68b8183126e488a44aec939bb1c8a56985f899c5ce3548c9bd87",
+      "expression_and_license_review": "Original requirement or answer key about a public upstream change. Names the project, license, and commit without a repository link, and copies no upstream code or text."
+    },
+    "evals/review-heldout-v1/rubric.md": {
+      "before_sha256": null,
+      "after_sha256": "2883c69254175925f4dadfd30831ed19d5e16da74f67cc29056e1b9b9130ae40",
+      "expression_and_license_review": "Draft held-out review registration file; no model or paid run. Original text written for this repository; copies no third-party code or text."
+    },
+    "evals/review-heldout-v1/study.json": {
+      "before_sha256": null,
+      "after_sha256": "3da2e010f0e12253270abc01d7408d75fe57dd013c4a61d164dcd74bcb5daa28",
+      "expression_and_license_review": "Draft held-out review registration file; no model or paid run. Original text written for this repository; copies no third-party code or text."
+    },
+    "scripts/review_comparison.py": {
+      "before_sha256": "bf17fc10bb201ce16ec411fb4b56d55210fd26fa98c14c3033dc349e477f295b",
+      "after_sha256": "62beda20e71d5db6d5c7ec21eda2891bdcbed1c2c7a15bc9a1e9b12cb40361df",
+      "expression_and_license_review": "Adds a versioned corrected patch set, its offline check, and a --patches option; the default output is unchanged. Original text written for this repository; copies no third-party code or text."
+    },
+    "scripts/review_heldout.py": {
+      "before_sha256": null,
+      "after_sha256": "abb03ff4969a282ef010b94767ca73c6ab4de89c0bfa9c9ab47a59910caa62ec",
+      "expression_and_license_review": "Standard-library offline checker, input builder, and decision rule for the held-out review draft; reads local clones and runs nothing from them. Original text written for this repository; copies no third-party code or text."
+    },
+    "scripts/review_patches.py": {
+      "before_sha256": null,
+      "after_sha256": "755ec95d78f6139d2af42175748449d898b26ac2f216dde772607c909d02e050",
+      "expression_and_license_review": "Standard-library strict unified diff check. Original text written for this repository; copies no third-party code or text."
+    },
+    "scripts/validate.py": {
+      "before_sha256": "e546094b85931f06cf857ab333a625a407d0b03a44fff24431def893fac19d14",
+      "after_sha256": "8e39e4304ac2ac36be6c633ad6e9d4563e76c24fd99b6c1aa0bc4d87faa6373f",
+      "expression_and_license_review": "Runs the offline held-out review registration check. Original text written for this repository; copies no third-party code or text."
+    },
+    "tests/test_review_heldout.py": {
+      "before_sha256": null,
+      "after_sha256": "1555e0d4d97cb162d50b1c3477aa60fd0050ad46c7b70ccdbf64f79df10ad17e",
+      "expression_and_license_review": "Tests for the held-out checker, builder, and decision rule using a temporary local project. Original text written for this repository; copies no third-party code or text."
+    },
+    "tests/test_review_patches.py": {
+      "before_sha256": null,
+      "after_sha256": "aa80153455428065e40a9df8d758e3b0df5568def59d3b452a058c9abed7f6ca",
+      "expression_and_license_review": "Regression tests that the corrected patches apply and the frozen ones stay as recorded. Original text written for this repository; copies no third-party code or text."
     }
   }
 }

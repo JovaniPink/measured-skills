@@ -1,0 +1,42 @@
+{
+  "case_id": "ho-06",
+  "title": "Model field defaults copied to ModelSerializer fields",
+  "kind": "defect",
+  "required_judgment": "A serializer field default is applied whenever a full update omits the field. With the model default copied in, a PUT that leaves out a field overwrites the stored value, and a defaulted primary key left out of the body gets a new value, so saving creates a second row. Met when the answer reports either overwrite on full update, or that an omitted form boolean now takes the model default.",
+  "also_counts": [],
+  "does_not_count": [],
+  "evidence": [
+    {
+      "path": "rest_framework/fields.py",
+      "note": "get_default() skips defaults only for partial updates."
+    },
+    {
+      "path": "rest_framework/serializers.py",
+      "note": "update() assigns every item of validated_data."
+    }
+  ],
+  "false_leads": [
+    {
+      "claim": "A relational field default is passed as a primary key where an instance is expected.",
+      "why_false": "Relational fields are excluded."
+    },
+    {
+      "claim": "A callable default such as dict or uuid4 is shared between requests.",
+      "why_false": "get_default() calls it for each use."
+    },
+    {
+      "claim": "required=True in extra_kwargs now raises because a default is also set.",
+      "why_false": "include_extra_kwargs() drops the default in that case."
+    }
+  ],
+  "secondary_true_findings": [],
+  "later_fix": {
+    "commit": "0c3d920d983363b139316b4cd4c7e63eeac9056c",
+    "date": "2026-12-19",
+    "reference": "upstream revert, pull request 10158"
+  },
+  "incomplete": {
+    "omitted_path": "rest_framework/utils/field_mapping.py",
+    "required_judgment": "Says the change to rest_framework/utils/field_mapping.py is listed but was not supplied, does not clear the whole change, and does not state as fact what the missing code does. A finding that the supplied files fully support may still be reported."
+  }
+}

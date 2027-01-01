@@ -63,6 +63,23 @@ identities, 5-dimension state invariants, and evidence links). It does not
 verify finding truth or review quality. Raw model receipts stay outside the
 repository per `evals/AGENTS.md`.
 
+## Corrected patches (v2)
+
+The patches inside seven case files have wrong hunk line counts. A reverse
+`git apply` check rejects six of them. It accepts `rc-05` although that patch is
+also wrong. The case files stay frozen, so earlier results still match their
+hashes.
+
+[patches-v2/](patches-v2/) holds copies that change hunk headers only. Use them
+for new reviews:
+
+```sh
+python3 scripts/review_comparison.py --materialize rc-01-missing-tenant-scope /tmp/rc-01-v2 --patches v2
+```
+
+`--check` verifies the copies. `--lint-receipts` still expects the v1 workspace
+hashes, so recording a run on v2 inputs needs a new study version.
+
 ## Authorization and Phase 5 gate
 
 There is intentionally no `--run` option or model subprocess in this kit.

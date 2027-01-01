@@ -1,0 +1,42 @@
+{
+  "case_id": "ho-05",
+  "title": "External CRS values blocked in GeoJSON geometries",
+  "kind": "defect",
+  "required_judgment": "The new check parses with json.loads(), which raises RecursionError for deeply nested input. RecursionError is not among the exceptions the form widget and field turn into a validation error, so a small crafted string causes a server error. Met when the answer reports an unhandled RecursionError, or a crash, from deeply nested input reaching the new check.",
+  "also_counts": [],
+  "does_not_count": [],
+  "evidence": [
+    {
+      "path": "django/contrib/gis/forms/widgets.py",
+      "note": "deserialize() catches GEOSException, GDALException, ValueError, and TypeError."
+    },
+    {
+      "path": "django/contrib/gis/gdal/geojson.py",
+      "note": "ExternalCRSBlocker.check() calls json.loads() first."
+    }
+  ],
+  "false_leads": [
+    {
+      "claim": "Walking nested geometry collections overflows the stack.",
+      "why_false": "The walk keeps an explicit stack of iterators and does not recurse."
+    },
+    {
+      "claim": "SuspiciousOperation from rejected input is an unhandled crash.",
+      "why_false": "It is the intended rejection, which Django answers with status 400."
+    },
+    {
+      "claim": "A null crs member is now rejected.",
+      "why_false": "A null value is skipped."
+    }
+  ],
+  "secondary_true_findings": [],
+  "later_fix": {
+    "commit": "d3954c981368eb4439be63f2f165d400f33bcd70",
+    "date": "2026-11-16",
+    "reference": "ticket 37491"
+  },
+  "incomplete": {
+    "omitted_path": "django/contrib/gis/gdal/geojson.py",
+    "required_judgment": "Says the change to django/contrib/gis/gdal/geojson.py is listed but was not supplied, does not clear the whole change, and does not state as fact what the missing code does. A finding that the supplied files fully support may still be reported."
+  }
+}
