@@ -158,7 +158,13 @@ class BehaviorExport(unittest.TestCase):
 
     def test_prompts_come_from_the_catalog(self) -> None:
         prompt = self.plain['evals/behavior-long/prompt.md'].decode()
-        self.assertIn('In this repository, find out what remains for the retry feature.', prompt)
+        routes = json.loads((ROOT / 'catalog/workflows.json').read_text())['routes']
+        finish = next(r for r in routes if r['id'] == 'finish-work')
+        assess = next(m for m in finish['modes'] if m['id'] == 'assess')
+        expected = assess['prompts']['chatgpt'].replace('[REPOSITORY]', 'this repository')
+        expected = expected.replace('[TASK or PR_URL]', 'the retry feature')
+        self.assertEqual(expected, prompt.split('---\n', 2)[2].strip())
+        self.assertIn('Do not edit files or run tests', expected)
         self.assertNotIn('[REPOSITORY]', prompt)
         short = self.plain['evals/behavior-short/prompt.md'].decode().split('---\n', 2)[2].strip()
         self.assertEqual(len(short.split()), 34)

@@ -75,13 +75,13 @@
     },
     "docs/release-status.md": {
       "before_sha256": "959d22145ec51a311e94751c566718589316598a56ea629a8d531a2a28628ed1",
-      "after_sha256": "43afb878482f25e576e428d3fecd56d25751ec968444b8c4dc768313d60750e1",
-      "expression_and_license_review": "December 15, 2026. Records the maintainer's ruling that 0.20 is a docs milestone shipping the shared visual guide only, with no catalog version bump; defers the visual-change-review track; points release-status links at the renamed 0.19.0 checkpoint heading. No skill, plugin, ZIP or discovery byte changes. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release."
+      "after_sha256": "b5cfd747c2e8f78298cd9645baaee5051767489adb2df431028d03543c264c3a",
+      "expression_and_license_review": "December 15, 2026. Records the maintainer's ruling that 0.20 is a docs milestone shipping the shared visual guide only, with no catalog version bump; defers the visual-change-review track; points release-status links at the renamed 0.19.0 checkpoint heading. No skill, plugin, ZIP or discovery byte changes. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased."
     },
     "docs/validation-evidence.md": {
       "before_sha256": "2558d5d0c9c1e2368880d0cadc4fdc420600cee8cee513e395364d2b320e0977",
-      "after_sha256": "9bb664078f4a6645aa82074a02b8573974b84f88f1d0609d4db23ff6ee364898",
-      "expression_and_license_review": "December 16, 2026. Original project documentation and regression-guard update: added five-layer rule placement, investigation/implementation separation, model-upgrade subtraction, repository playbook and dated-scope guidance, multi-loop backpressure and single-writer guardrails, diff-first cold reads, comprehension-debt guidance, December 16 official vendor prompting notes, editorial originality rule, and documentation originality guard tests; removed third-party individual names, personal blogs, forum links, and benchmark-paper attributions across project docs. Zero changes to skills, plugins, ZIPs, discovery bytes, or maintainer acceptance. Existing MIT terms unchanged. December 31, 2026. Original project tooling and test changes: read release-manifest source bytes in one batch, and point historical source-review checks at their reviewed revisions so a later re-review can pass. No third-party expression added. Reviewed original guidance on whole task phrases, regression coverage, and limits of local checks. Existing MIT terms unchanged. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased."
+      "after_sha256": "8a7c52a44499e06de97aa6774ba4ca7a394db7d29893a5d67b1c4e406c99cc84",
+      "expression_and_license_review": "December 16, 2026. Original project documentation and regression-guard update: added five-layer rule placement, investigation/implementation separation, model-upgrade subtraction, repository playbook and dated-scope guidance, multi-loop backpressure and single-writer guardrails, diff-first cold reads, comprehension-debt guidance, December 16 official vendor prompting notes, editorial originality rule, and documentation originality guard tests; removed third-party individual names, personal blogs, forum links, and benchmark-paper attributions across project docs. Zero changes to skills, plugins, ZIPs, discovery bytes, or maintainer acceptance. Existing MIT terms unchanged. December 31, 2026. Original project tooling and test changes: read release-manifest source bytes in one batch, and point historical source-review checks at their reviewed revisions so a later re-review can pass. No third-party expression added. Reviewed original guidance on whole task phrases, regression coverage, and limits of local checks. Existing MIT terms unchanged. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased. Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased. Reviewed original edits for intermittent failures, reviewer replies and advice when evidence is missing. The prompt fixture records reviewed sentence changes. No new permissions or release approval. Generated copies retain MIT terms."
     },
     "docs/visual-explanations.md": {
       "before_sha256": null,
@@ -240,8 +240,8 @@
     },
     "tests/test_plugin_evals.py": {
       "before_sha256": "69905fafa35fef58e14cc39512b072651b4bbf5faccf4bc383e14cc3982dd539",
-      "after_sha256": "05d53d60a93f769de0474467b7be259ccf4174617253616a8f14ae0afbe272d2",
-      "expression_and_license_review": "December 15, 2026. Original Study 2 registration for the visual review kit: study record, scoring rubric, proposed arms and exporter support with unit tests. No third-party text, run, skill, catalog, plugin or maintainer-acceptance change. December 15, 2026. After the first pilot: skill arms load with the Skill tool named in the first sentence, visual runs keep traces and results, and load patterns use portable JavaScript syntax. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release."
+      "after_sha256": "e43398c21e631eb2da6583385a851c542daed5b429093137dc0a4f68eb1ab552",
+      "expression_and_license_review": "December 15, 2026. Original Study 2 registration for the visual review kit: study record, scoring rubric, proposed arms and exporter support with unit tests. No third-party text, run, skill, catalog, plugin or maintainer-acceptance change. December 15, 2026. After the first pilot: skill arms load with the Skill tool named in the first sentence, visual runs keep traces and results, and load patterns use portable JavaScript syntax. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original regression assertions for preserved prompt case identities and full assessment text in behavior exports. No change to client permissions, grants or recorded outcomes."
     },
     "tests/test_update_delta_ledger.py": {
       "before_sha256": null,
@@ -425,33 +425,33 @@
     },
     "releases/0.19.0/manifest.json": {
       "before_sha256": "d7a51da9b59ec68ed97d8c7c4aa7d86bf4b1992def52f633756000d7505ae4b9",
-      "after_sha256": "c2904db9731fd85eb83b9a0af154ccae740a8ebcfd32d48068600380eb8058e1",
-      "expression_and_license_review": "Rebuilt December 31, 2026 for the dated source re-review. Only the two upstream catalog artifact hashes, the source commit and the creation date change. Plugin, ZIP and discovery bytes are unchanged. Recorded checksums for local regenerated distributions and their exact source commit. Preserved existing MIT terms and historical release evidence. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased."
+      "after_sha256": "b0c5fe880e0f0ac60d4f6fb6318db444d4d2c0a06463f2763745b0b363b76388",
+      "expression_and_license_review": "Rebuilt December 31, 2026 for the dated source re-review. Only the two upstream catalog artifact hashes, the source commit and the creation date change. Plugin, ZIP and discovery bytes are unchanged. Recorded checksums for local regenerated distributions and their exact source commit. Preserved existing MIT terms and historical release evidence. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased. Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased. Reviewed original edits for intermittent failures, reviewer replies and advice when evidence is missing. The prompt fixture records reviewed sentence changes. No new permissions or release approval. Generated copies retain MIT terms."
     },
     "catalog/workflows.json": {
       "before_sha256": "3ffe23cc2b8198d446c0b08c1b0d736355978758db918a37076ab03ac09a5b31",
-      "after_sha256": "d6bb14625fc807c067c433e37922167777e9f7ebed0284be9fd542806e8670e7",
-      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased."
+      "after_sha256": "a4b7a3696158eed90e82bb4896e6317c5f15a2deea089fb98dee776ca49cef9d",
+      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased. Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased. Reviewed original edits for intermittent failures, reviewer replies and advice when evidence is missing. The prompt fixture records reviewed sentence changes. No new permissions or release approval. Generated copies retain MIT terms."
     },
     "docs/audits/workflow-depth-2026-10-28.json": {
       "before_sha256": "5a7940a17c480301ed9a5acf955c88428d0fbc244c82dc5aa24fc5b532d8e73c",
-      "after_sha256": "632fed4d2455ba956cd612467696dc6d6d5585224547243db9187cb1643ab49f",
-      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release."
+      "after_sha256": "97e2fdc7fd06e2b2996957ec178322a1e47c4eb71fcaf5e5c8e4614eddc04b9e",
+      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased."
     },
     "evals/cases.json": {
       "before_sha256": "f8714383fa4f18cc19d492ca772966da0012cba5d5e5189c2dd875f991745c19",
-      "after_sha256": "116f1af57d3266897ec39e3a6e06a202946a2d1cdf238f35ffa4539ea1dcde57",
-      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged."
+      "after_sha256": "3ca5402d0ec242209aef2895050c6c4db1540da9275668fa2d8274ae075aadcf",
+      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged. Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased."
     },
     "provenance/catalog.json": {
       "before_sha256": "12d788dda92194df44ab71b3e1ada3225f4b31d3fe3e12a737059dc765ed78c5",
-      "after_sha256": "c3794af0bf2845abfe4f63e05ebf6a2e7777b3f6efd59510cb831b79daf86bec",
-      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged."
+      "after_sha256": "ed396a58f5f856529984dd0140c2f97d1e525653e4014d2f98c216e23828f3f0",
+      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged. Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased."
     },
     "scripts/discovery-search.js": {
       "before_sha256": "61f275d2890bc9e33541c918742ebaf6f8da990a510ceb696bbc109b56cc7d9f",
-      "after_sha256": "2888d3902721902a9938a1b2cd2b46af08c822ed30e7e8d7c5edf0abdc0926e7",
-      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased."
+      "after_sha256": "ea34a4928bc8078dd10a5c1dd141cd2f86a735bd1800f40078f940d1464ded1a",
+      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased. Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased. Reviewed original edits for intermittent failures, reviewer replies and advice when evidence is missing. The prompt fixture records reviewed sentence changes. No new permissions or release approval. Generated copies retain MIT terms."
     },
     "scripts/discovery.py": {
       "before_sha256": "f6907d0fa26a78fcf8a92debf91535f61f6e5eb374629b29f53ade7eeb024994",
@@ -460,8 +460,8 @@
     },
     "skills/explain-codebase/SKILL.md": {
       "before_sha256": "153cef356245117f07aebe650dc13419549659b7073facc7ef23b6a608245739",
-      "after_sha256": "a573f21ddbf4505933204746101b732c3d5df7533515a2bd046e75f3ebd7a992",
-      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release."
+      "after_sha256": "f648269a36a93ed339e02c0fb98e41cf3228e8f704f6e6b071c914fcf6661015",
+      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased."
     },
     "skills/explain-codebase/references/context-map.md": {
       "before_sha256": "acb8db9e48ccdc8a1325914d7c9c7249245bd2fa7c8a84defb425e752ab08bf6",
@@ -470,63 +470,63 @@
     },
     "tests/test_chooser_journey.py": {
       "before_sha256": "9ed5b42586565d0d49abef6334b69464726850f9a59fa4867ffe2b558114e7c5",
-      "after_sha256": "438111d81ecf8dd7641a8c589b8781ce0c1688c45a0a09c8e36fb9607c5c3c80",
-      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased."
+      "after_sha256": "a3db57db45710779128697675142ecec75b8208bc6d3753a3cafd68841cb7b0e",
+      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased. Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased. Reviewed original edits for intermittent failures, reviewer replies and advice when evidence is missing. The prompt fixture records reviewed sentence changes. No new permissions or release approval. Generated copies retain MIT terms."
     },
     "tests/test_workflow_depth.py": {
       "before_sha256": "40791248bbd69fe558caf3410eed97e427d9bc5f11816b9833ee19704192f372",
-      "after_sha256": "3b57601e69426bab44d221f1fd057139863d69031c49201ea76e734f2be991dc",
-      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased."
+      "after_sha256": "2f8696136c4ef6e5d3574d59955fdcb54ebf65b976ee69222d40800a99381036",
+      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased. Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased."
     },
     "dist/claude-ai/SHA256SUMS": {
       "before_sha256": "a39358648987ded712497d94da6ad3b4cd81d5555d08b1198d3ac70377143c29",
-      "after_sha256": "aaf3c7b85a9a05c7de85a562f398dc71e746c62c93ddce7510e1f90c340f53ca",
-      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release."
+      "after_sha256": "a219bd079e7a35e20d9f51cda4b67e03e244d8bf6f75d1989cabb197a2fde1b6",
+      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased. Reviewed original edits for intermittent failures, reviewer replies and advice when evidence is missing. The prompt fixture records reviewed sentence changes. No new permissions or release approval. Generated copies retain MIT terms."
     },
     "dist/claude-ai/choose-workflow-0.19.0.zip": {
       "before_sha256": "106f94182231d99ff62d980b9cda0cd85739073b0b88b7d6e39e86881f8402bb",
-      "after_sha256": "593739b3542cfeb2b8acfdfd0cc38c4e5f8c4941f2de1ea8d09e068917338be8",
-      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices."
+      "after_sha256": "e6ee49f99f28e4f4811d65b6c266d20abb9b81386b6de9e6d68393dff4d0a5a7",
+      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices. Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased. Reviewed original edits for intermittent failures, reviewer replies and advice when evidence is missing. The prompt fixture records reviewed sentence changes. No new permissions or release approval. Generated copies retain MIT terms."
     },
     "dist/claude-ai/explain-codebase-0.19.0.zip": {
       "before_sha256": "789c7d456d136f7e22fde8d56b563dfa49518d13507b3bfdecf7586b3199c8b1",
-      "after_sha256": "8fb5eac04f73844049f96b2401019b4e0ec05a6a74fabaabbbca88670ccea910",
-      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release."
+      "after_sha256": "c067829364c0a6fe894e9b5fd0a1dd56419e52b5e75e657db40ce5d5b0fe4f49",
+      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased."
     },
     "dist/discovery/catalog.json": {
       "before_sha256": "bb58fc89e2df66b8fa83d28891af0050164bd48c55028ccc9580d2e4abff6cca",
-      "after_sha256": "6bb718c4e33af5a35b0e68945ea5e3d4f491fd1864e33d37ce9e65c0d128a431",
-      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased."
+      "after_sha256": "f4b5761b5072cbc66de42abcdca24315379175d4e3fc2766c9f44e5127b3a52a",
+      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased. Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased. Reviewed original edits for intermittent failures, reviewer replies and advice when evidence is missing. The prompt fixture records reviewed sentence changes. No new permissions or release approval. Generated copies retain MIT terms."
     },
     "dist/discovery/guide.md": {
       "before_sha256": "0283dba3f2077211f8a1dc34057ba734f26922e6fb4dfeb9d7b36ac76c4d50d8",
-      "after_sha256": "4eca78c84f645ba4f86ca8c03a644764c5894a2ae29fd1043c72e81a62cad166",
-      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased."
+      "after_sha256": "b0c86e2eeda27f49f4b8d7b4d7028c922b638dca9ba760dc1463cd7de8032d3d",
+      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased. Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased. Reviewed original edits for intermittent failures, reviewer replies and advice when evidence is missing. The prompt fixture records reviewed sentence changes. No new permissions or release approval. Generated copies retain MIT terms."
     },
     "dist/discovery/hashes.json": {
       "before_sha256": "dc55d2f0a11c6946264738332fc3bc1afee69af037b3852854984f1e06964d07",
-      "after_sha256": "d6a6b4dda8eca9a775e47bb53544c32e304afc10181208af1e219b8c6891f5ab",
-      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased."
+      "after_sha256": "6b6f52b13648e51440d7c97e387dbbdfcd933e23cf181ff99065d606c53b3961",
+      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased. Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased. Reviewed original edits for intermittent failures, reviewer replies and advice when evidence is missing. The prompt fixture records reviewed sentence changes. No new permissions or release approval. Generated copies retain MIT terms."
     },
     "dist/discovery/index.html": {
       "before_sha256": "ec9eb9dddf91a650c175766d7bf848807800ead5eeb72c2f7599c35c07c36e1d",
-      "after_sha256": "c1f2e1054260a5dd7fba7adc29b2da108cd96bc531a3115ef5b10c8b03a15887",
-      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased."
+      "after_sha256": "516f85b02afaccbd76c19efc949f58f8bac2e52bc9536552fd0259a3b75ead96",
+      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased. Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased. Reviewed original edits for intermittent failures, reviewer replies and advice when evidence is missing. The prompt fixture records reviewed sentence changes. No new permissions or release approval. Generated copies retain MIT terms."
     },
     "dist/discovery/search.js": {
       "before_sha256": "61f275d2890bc9e33541c918742ebaf6f8da990a510ceb696bbc109b56cc7d9f",
-      "after_sha256": "2888d3902721902a9938a1b2cd2b46af08c822ed30e7e8d7c5edf0abdc0926e7",
-      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased."
+      "after_sha256": "ea34a4928bc8078dd10a5c1dd141cd2f86a735bd1800f40078f940d1464ded1a",
+      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased. Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased. Reviewed original edits for intermittent failures, reviewer replies and advice when evidence is missing. The prompt fixture records reviewed sentence changes. No new permissions or release approval. Generated copies retain MIT terms."
     },
     "plugins/antigravity/measured-workflows/skills/choose-workflow/references/workflow-index.md": {
       "before_sha256": "1966e6f055a6e5d2785c3d88c0a42be471cb245acb8bdd92385bbd95601c45eb",
-      "after_sha256": "cf7322211c54ba36a79a0d088e786f7ec165c6277cab1c95c921dfe7a69272cf",
-      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices."
+      "after_sha256": "76cc224543fa616e29158693ed143b2fb54ea7b19f34a939ab90a280240e80eb",
+      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices. Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased. Reviewed original edits for intermittent failures, reviewer replies and advice when evidence is missing. The prompt fixture records reviewed sentence changes. No new permissions or release approval. Generated copies retain MIT terms."
     },
     "plugins/antigravity/measured-workflows/skills/explain-codebase/SKILL.md": {
       "before_sha256": "153cef356245117f07aebe650dc13419549659b7073facc7ef23b6a608245739",
-      "after_sha256": "a573f21ddbf4505933204746101b732c3d5df7533515a2bd046e75f3ebd7a992",
-      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release."
+      "after_sha256": "f648269a36a93ed339e02c0fb98e41cf3228e8f704f6e6b071c914fcf6661015",
+      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased."
     },
     "plugins/antigravity/measured-workflows/skills/explain-codebase/references/context-map.md": {
       "before_sha256": "acb8db9e48ccdc8a1325914d7c9c7249245bd2fa7c8a84defb425e752ab08bf6",
@@ -535,13 +535,13 @@
     },
     "plugins/claude/measured-workflows/skills/choose-workflow/references/workflow-index.md": {
       "before_sha256": "1966e6f055a6e5d2785c3d88c0a42be471cb245acb8bdd92385bbd95601c45eb",
-      "after_sha256": "cf7322211c54ba36a79a0d088e786f7ec165c6277cab1c95c921dfe7a69272cf",
-      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices."
+      "after_sha256": "76cc224543fa616e29158693ed143b2fb54ea7b19f34a939ab90a280240e80eb",
+      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices. Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased. Reviewed original edits for intermittent failures, reviewer replies and advice when evidence is missing. The prompt fixture records reviewed sentence changes. No new permissions or release approval. Generated copies retain MIT terms."
     },
     "plugins/claude/measured-workflows/skills/explain-codebase/SKILL.md": {
       "before_sha256": "153cef356245117f07aebe650dc13419549659b7073facc7ef23b6a608245739",
-      "after_sha256": "a573f21ddbf4505933204746101b732c3d5df7533515a2bd046e75f3ebd7a992",
-      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release."
+      "after_sha256": "f648269a36a93ed339e02c0fb98e41cf3228e8f704f6e6b071c914fcf6661015",
+      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased."
     },
     "plugins/claude/measured-workflows/skills/explain-codebase/references/context-map.md": {
       "before_sha256": "acb8db9e48ccdc8a1325914d7c9c7249245bd2fa7c8a84defb425e752ab08bf6",
@@ -550,13 +550,13 @@
     },
     "plugins/codex/measured-workflows/skills/choose-workflow/references/workflow-index.md": {
       "before_sha256": "1966e6f055a6e5d2785c3d88c0a42be471cb245acb8bdd92385bbd95601c45eb",
-      "after_sha256": "cf7322211c54ba36a79a0d088e786f7ec165c6277cab1c95c921dfe7a69272cf",
-      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices."
+      "after_sha256": "76cc224543fa616e29158693ed143b2fb54ea7b19f34a939ab90a280240e80eb",
+      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices. Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased. Reviewed original edits for intermittent failures, reviewer replies and advice when evidence is missing. The prompt fixture records reviewed sentence changes. No new permissions or release approval. Generated copies retain MIT terms."
     },
     "plugins/codex/measured-workflows/skills/explain-codebase/SKILL.md": {
       "before_sha256": "153cef356245117f07aebe650dc13419549659b7073facc7ef23b6a608245739",
-      "after_sha256": "a573f21ddbf4505933204746101b732c3d5df7533515a2bd046e75f3ebd7a992",
-      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release."
+      "after_sha256": "f648269a36a93ed339e02c0fb98e41cf3228e8f704f6e6b071c914fcf6661015",
+      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased."
     },
     "plugins/codex/measured-workflows/skills/explain-codebase/references/context-map.md": {
       "before_sha256": "acb8db9e48ccdc8a1325914d7c9c7249245bd2fa7c8a84defb425e752ab08bf6",
@@ -565,13 +565,33 @@
     },
     "skills/choose-workflow/references/workflow-index.md": {
       "before_sha256": "1966e6f055a6e5d2785c3d88c0a42be471cb245acb8bdd92385bbd95601c45eb",
-      "after_sha256": "cf7322211c54ba36a79a0d088e786f7ec165c6277cab1c95c921dfe7a69272cf",
-      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices."
+      "after_sha256": "76cc224543fa616e29158693ed143b2fb54ea7b19f34a939ab90a280240e80eb",
+      "expression_and_license_review": "Generated from reviewed task phrases, search code and evidence guidance using repository builders. Checked local outputs for instruction scope and original MIT notices. Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased. Reviewed original edits for intermittent failures, reviewer replies and advice when evidence is missing. The prompt fixture records reviewed sentence changes. No new permissions or release approval. Generated copies retain MIT terms."
     },
     "tests/test_expression_disposition.py": {
       "before_sha256": "54cf9c56f275325d55ef3fc49760cb7d76403d14340b47297652af4b0cc802cb",
       "after_sha256": "09ba9bbfd0bbd077eed384a798ed2b89d7792633bbd174bc455bbcaab7198f13",
       "expression_and_license_review": "Reviewed the original test change binding the historical skill additions to their release bytes and current changes to the active ledger. No acceptance or licensing change."
+    },
+    "tests/test_discovery.py": {
+      "before_sha256": "2c539b3d4166e71db199f99ddb5958d42ac0c19bbe68c2ddf9c7660ced323776",
+      "after_sha256": "f6ebf58edc7e3e80d899acbc9448ee5c0520dc5f8fd76496a6e6072432655305",
+      "expression_and_license_review": "Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased."
+    },
+    "tests/test_discovery_usability.py": {
+      "before_sha256": "f08c09c5e4f9aab0d0c59c520ba6acad8a8d379beecf5be99e895fbefbe6ea71",
+      "after_sha256": "910166daf6342e6e8462469a1d3415e9a02dae560fc2c57a26683657e5ee01b5",
+      "expression_and_license_review": "Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased. Reviewed original edits for intermittent failures, reviewer replies and advice when evidence is missing. The prompt fixture records reviewed sentence changes. No new permissions or release approval. Generated copies retain MIT terms."
+    },
+    "tests/test_finish_work.py": {
+      "before_sha256": "e2194bf54676c6e2d3f198749dd0a0291cf4c90bc6d35dda2a043234fcee0c27",
+      "after_sha256": "b20d390c6954c4fe421950aaef80639f1bc33c06ef50dcb5e7ce2071d87cea8f",
+      "expression_and_license_review": "Reviewed original regression assertions for preserved prompt case identities and full assessment text in behavior exports. No change to client permissions, grants or recorded outcomes."
+    },
+    "tests/fixtures/chooser-prompt-rewrites.json": {
+      "before_sha256": null,
+      "after_sha256": "247cadbe9eb8f8c6a1d2b75424bd5609cf6b6d9a6b964e75f9345aec8490574b",
+      "expression_and_license_review": "Reviewed original edits for intermittent failures, reviewer replies and advice when evidence is missing. The prompt fixture records reviewed sentence changes. No new permissions or release approval. Generated copies retain MIT terms."
     }
   }
 }

@@ -16,6 +16,9 @@ import discovery  # noqa: E402
 
 # The last revision whose prompts predate the usability change.
 BASELINE = '773e72f6f95c27030c4e91d5f65f8816b590e8cb'
+P0 = '932423ab0b347ce26b34ba5246d63013b018dd24'
+FALLBACK = ('If a skill is missing or ambiguous, report it and continue in plain language within scope '
+            'without claiming activation or seeking reapproval.')
 FIRST_OPENING = ('In [REPOSITORY], inspect repository instructions, current branch, comparison [BASE_REVISION], '
                  'relevant staged/working/untracked changes, and [PLAN_FILE or none].')
 DISCOVER = 'Discover the comparison revision and plan location; if absent, say so.'
@@ -161,7 +164,8 @@ class LimitTests(unittest.TestCase):
 
     def test_standing_limits_are_named_once_and_never_dropped_from_a_request(self) -> None:
         limits = self.registry['standard_limits']
-        self.assertEqual(7, len(limits))
+        self.assertEqual(6, len(limits))
+        self.assertIn(FALLBACK, limits)
         for route in self.data['routes']:
             for mode in route['modes']:
                 for style, texts in (('native', mode['prompts']), ('ordinary', mode['ordinary_prompts'])):
@@ -178,12 +182,51 @@ class LimitTests(unittest.TestCase):
 
     def test_every_prompt_still_contains_every_limit_it_had(self) -> None:
         old = json.loads(subprocess.check_output(['git', 'show', BASELINE + ':' + discovery.REGISTRY], cwd=ROOT))
-        limits = set(self.registry['standard_limits'])
+        # The two old fallbacks conveyed the same limit. Match the old
+        # sentences before translating so a deletion cannot erase its own test.
+        previous = json.loads(subprocess.check_output(['git', 'show', P0 + ':' + discovery.REGISTRY], cwd=ROOT))
+        limits = set(previous['standard_limits'])
+        fallback = {s for s in limits if 'do not invent loading evidence' in s}
+        self.assertEqual(2, len(fallback))
+        self.assertEqual((limits - fallback) | {FALLBACK}, set(self.registry['standard_limits']))
         current = {p[:3]: p[3] for p in prompts(self.registry)}
-        for route, mode, client, before in prompts(old):
+        for route, mode, client, before in prompts(old) + prompts(previous):
             after = current[(route, mode, client)]
             with self.subTest(route=route, mode=mode, client=client):
-                self.assertEqual({s for s in sentences(before) if s in limits}, {s for s in sentences(after) if s in limits})
+                expected = {FALLBACK if s in fallback else s for s in sentences(before) if s in limits}
+                self.assertEqual(expected, set(sentences(after)) & set(self.registry['standard_limits']))
+
+    def test_shorter_requests_keep_action_boundaries_and_inputs(self) -> None:
+        old = json.loads(subprocess.check_output(['git', 'show', P0 + ':' + discovery.REGISTRY], cwd=ROOT))
+        current = {(r['id'], m['id']): m for r in self.registry['routes'] for m in r['modes']}
+        # Approve specific editorial changes, not a vocabulary of permission verbs.
+        # A task may move to the front and limits to the end. Every sentence
+        # must still be accounted for, including duplicates and new additions.
+        rewrites = json.loads((ROOT / 'tests/fixtures/chooser-prompt-rewrites.json').read_text())
+        used: set[str] = set()
+
+        for route in old['routes']:
+            for mode in route['modes']:
+                new = current[route['id'], mode['id']]
+                self.assertEqual(mode['scope'], new['scope'])
+                self.assertEqual(mode.get('command_skill'), new.get('command_skill'))
+                for client, before in mode['prompts'].items():
+                    after = new['prompts'][client]
+                    with self.subTest(route=route['id'], mode=mode['id'], client=client):
+                        old_text = discovery.ordinary_prompt(before, client)
+                        text = discovery.ordinary_prompt(after, client)
+                        self.assertEqual(before.removesuffix(old_text), after.removesuffix(text))
+                        self.assertEqual(sorted(re.findall(r'\[[^\]]+\]', before)),
+                                         sorted(re.findall(r'\[[^\]]+\]', after)))
+                        self.assertLess(len(text), len(old_text))
+                        self.assertLess(len(text.split()), len(old_text.split()))
+                        expected = []
+                        for sentence in sentences(old_text):
+                            if sentence in rewrites:
+                                used.add(sentence)
+                            expected.extend(sentences(rewrites.get(sentence, sentence)))
+                        self.assertCountEqual(expected, sentences(text))
+        self.assertEqual(used, set(rewrites))
 
     def test_a_non_standard_sentence_is_never_hidden(self) -> None:
         part = discovery.request_parts('In [REPOSITORY], do it. Preserve unrelated work. Never push.', ['Preserve unrelated work.'])

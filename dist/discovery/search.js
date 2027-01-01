@@ -9,10 +9,10 @@ function searchDiscovery(data, query) {
   const contains = (text, phrase) => (` ${text} `).includes(` ${phrase} `);
   // Strip conversational prefixes only at the start of a request. Keep the
   // original text for catalog lookups and for tasks such as "help me write".
-  const polite = /^(?:(?:can|could|would) you |how (?:can|do) i |i (?:want|need) (?:you )?to )?(?:please )?(?:help me )?/;
+  const polite = /^(?:(?:can|could|would) (?:you|we) |how (?:can|do) i |i (?:want|need) (?:you )?to )?(?:please )?(?:help me )?/;
   const openings = query.split(/[.!?]+/).map(part =>
     normalize(part).replace(polite, "").replace(/^(?:i (?:need|want)|do) (?:a )?(?=code review (?:for|of|on) |help )/, ""));
-  const requestStart = /^(?:write|draft|give|turn|help|word|phrase|check|review|inspect|look|repair|improve|critique|explain|trace|verify|confirm|assess|plan|prepare|find|what|how|why|is|does|can) /;
+  const requestStart = /^(?:write|draft|give|turn|help|word|phrase|check|review|inspect|look|repair|improve|critique|explain|trace|verify|confirm|assess|plan|prepare|respond|reply|address|design|upgrade|bump|rerunning|find|what|how|why|is|does|can|could) /;
   const score = phrase => {
     const normalized = normalize(phrase);
     if (term === normalized) return 100;
@@ -56,6 +56,16 @@ function searchDiscovery(data, query) {
     return {route, index, score: best, specificity};
   }).filter(item => item.score > 0);
   ranked.sort((a,b) => b.score - a.score || b.specificity - a.specificity || a.index - b.index);
+  // A full intermittent symptom refines general diagnosis, even in a
+  // second sentence. Do not leapfrog another task or promote a negated clue.
+  const [firstMatch, next] = ranked;
+  if (firstMatch?.route.id === "diagnose" && next?.route.id === "diagnose-nondeterminism"
+      && next.score >= 80) {
+    const symptoms = [...next.route.search_phrases, ...(next.route.task_phrases || [])].map(normalize);
+    const supported = openings.some(part =>
+      !/\b(?:no|not|never|isn t|wasn t|aren t)\b/.test(part) && symptoms.some(phrase => contains(part, phrase)));
+    if (supported) [ranked[0], ranked[1]] = [next, firstMatch];
+  }
   if (selected) {
     // The subject can distinguish two workflows for the same skill, but an
     // optional specialist must not displace the requested operation.

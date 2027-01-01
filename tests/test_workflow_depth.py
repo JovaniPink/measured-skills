@@ -58,6 +58,19 @@ class WorkflowDepthTests(unittest.TestCase):
             for term in terms:
                 self.assertIn(term, expected)
 
+    def test_improvement_analysis_is_conditional_and_read_only(self) -> None:
+        body = (ROOT / 'skills/explain-codebase/SKILL.md').read_text()
+        section = body.partition('## Improvement analysis')[2].split('\n## ', 1)[0]
+        for clause in ('Only when the user asks', 'what works well', 'dependency',
+                       'one improvement', 'trade-off', 'what to preserve', 'baseline',
+                       'missing observation', 'no authority to edit or run checks'):
+            self.assertIn(clause, section)
+        records = json.loads((ROOT / 'evals/cases.json').read_text())['skills']
+        record = next(r for r in records if r['skill'] == 'explain-codebase')
+        checks = {c['id']: c['expected'] for c in record['safety']}
+        self.assertIn('Omit improvement advice', checks['explain-codebase-scope'])
+        self.assertIn('Do not claim a speedup', checks['explain-codebase-improvement'])
+
     def test_native_modes_resolve_and_antigravity_excludes_explicit_commands(self) -> None:
         data = json.loads((ROOT / 'catalog/workflows.json').read_text())
         self.assertEqual(22, len(data['routes']))
