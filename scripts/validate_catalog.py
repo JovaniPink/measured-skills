@@ -999,18 +999,28 @@ def validate_marketplaces(errors: list[str]) -> None:
     antigravity_path = ROOT / ".gemini" / "plugins" / "marketplace.json"
     antigravity = _load_json(antigravity_path, errors)
     if isinstance(antigravity, dict):
+        expected_antigravity = antigravity_groups()
         plugins = antigravity.get("plugins")
-        if antigravity.get("name") != CATALOG_NAME or not isinstance(plugins, list) or len(plugins) != len(skills_by_plugin()):
+        if antigravity.get("name") != CATALOG_NAME or not isinstance(plugins, list) or len(plugins) != len(expected_antigravity):
             errors.append(f"{antigravity_path.relative_to(ROOT)}: malformed plugin marketplace")
         else:
+            seen_antigravity: set[str] = set()
             for entry in plugins:
                 if not isinstance(entry, dict):
                     errors.append(f"{antigravity_path.relative_to(ROOT)}: malformed Antigravity plugin entry")
                     continue
                 plugin = entry.get("name")
                 expected_source = {"source": "local", "path": f"./plugins/antigravity/{plugin}"}
-                if plugin not in skills_by_plugin() or entry.get("version") != VERSION or entry.get("source") != expected_source:
+                if (
+                    not isinstance(plugin, str)
+                    or plugin not in expected_antigravity
+                    or plugin in seen_antigravity
+                    or entry.get("version") != VERSION
+                    or entry.get("source") != expected_source
+                ):
                     errors.append(f"{antigravity_path.relative_to(ROOT)}: Antigravity plugin name, version, or source is incorrect")
+                else:
+                    seen_antigravity.add(plugin)
 
 
 def validate_packages(errors: list[str]) -> None:

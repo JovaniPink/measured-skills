@@ -3,7 +3,9 @@
 
 from __future__ import annotations
 
+import argparse
 import hashlib
+import tempfile
 import zipfile
 from pathlib import Path
 
@@ -48,8 +50,82 @@ def package(output_dir: Path | None = None) -> list[Path]:
     return archives
 
 
-def main() -> int:
-    archives = package()
+def _display_label(path: Path) -> str:
+    try:
+        return path.absolute().relative_to(ROOT.resolve()).as_posix()
+    except ValueError:
+        try:
+            return path.resolve().relative_to(ROOT.resolve()).as_posix()
+        except ValueError:
+            return path.as_posix()
+
+
+def check(output_dir: Path | None = None) -> list[str]:
+    """Compare packaged archives and SHA256SUMS against a temporary build without writing."""
+
+    raw_target = output_dir if output_dir is not None else ROOT / "dist" / "claude-ai"
+    label = _display_label(raw_target)
+    if raw_target.is_symlink():
+        return [f"{label}: packaged archives directory must not be a symlink"]
+    target_dir = raw_target.resolve()
+    if not target_dir.is_dir():
+        return [f"{label}: missing packaged archives directory"]
+
+    with tempfile.TemporaryDirectory(prefix="measured-skills-claude-ai-") as temporary:
+        expected_dir = Path(temporary) / "claude-ai"
+        try:
+            package(expected_dir)
+        except FileNotFoundError as error:
+            return [f"{label}: {error}"]
+
+        expected_paths = {
+            path.relative_to(expected_dir).as_posix(): path
+            for path in sorted(expected_dir.rglob("*"))
+            if path.is_file()
+        }
+        actual_paths: dict[str, Path] = {}
+        errors: list[str] = []
+        for entry in sorted(target_dir.rglob("*")):
+            relative = entry.relative_to(target_dir).as_posix()
+            if entry.is_symlink():
+                errors.append(f"{label}: unexpected symlink: {relative}")
+            elif entry.is_dir():
+                errors.append(f"{label}: unexpected directory: {relative}")
+            elif entry.is_file():
+                actual_paths[relative] = entry
+
+        for relative in sorted(set(expected_paths) - set(actual_paths)):
+            errors.append(f"{label}: packaged file missing: {relative}")
+        for relative in sorted(set(actual_paths) - set(expected_paths)):
+            errors.append(f"{label}: packaged file unexpected: {relative}")
+        for relative in sorted(set(expected_paths) & set(actual_paths)):
+            if expected_paths[relative].read_bytes() != actual_paths[relative].read_bytes():
+                errors.append(f"{label}: packaged file drifted: {relative}")
+        return errors
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=None,
+        help="Directory for Claude.ai skill archives (defaults to dist/claude-ai).",
+    )
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Compare tracked archives and SHA256SUMS against a temporary build without writing.",
+    )
+    args = parser.parse_args(argv)
+    if args.check:
+        errors = check(args.output_dir)
+        if errors:
+            print("\n".join(f"ERROR: {error}" for error in errors))
+            return 1
+        print("Packaged Claude.ai skill archives match generated Claude distributions.")
+        return 0
+    archives = package(args.output_dir)
     print(f"Packaged {len(archives)} Claude.ai skill archives.")
     return 0
 

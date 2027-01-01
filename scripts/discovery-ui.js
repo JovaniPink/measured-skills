@@ -11,6 +11,18 @@ if (typeof document !== "undefined") (() => {
     parent.append(node);
     return node;
   };
+  const kbd = text => {
+    const node = document.createElement("kbd");
+    node.textContent = text;
+    return node;
+  };
+  const starterExamples = [
+    "Explain this codebase",
+    "Review this pull request",
+    "Diagnose a failing build",
+    "Plan a change",
+    "Verify completion claims",
+  ];
   make("h2", "Choose a task, then its scope", host);
   const controls = make("div", "", host);
   controls.className = "controls";
@@ -25,10 +37,16 @@ if (typeof document !== "undefined") (() => {
   };
   const search = addField("discovery-search", "Search a task or skill name", "input", "search-field");
   search.type = "search";
+  search.placeholder = "Describe a task, e.g. review a pull request";
   search.autocomplete = "off";
   search.spellcheck = false;
   search.setAttribute("autocorrect", "off");
   search.setAttribute("autocapitalize", "none");
+  search.setAttribute("aria-describedby", "discovery-search-hint");
+  const searchHint = make("span", "", controls.children[0]);
+  searchHint.id = "discovery-search-hint";
+  searchHint.className = "field-hint";
+  searchHint.append("Press ", kbd("/"), " to search, ", kbd("Esc"), " to clear.");
   const client = addField("discovery-client", "Client", "select");
   Object.entries(data.clients).forEach(([id, title]) => {
     const o = make("option", title, client); o.value = id;
@@ -42,20 +60,35 @@ if (typeof document !== "undefined") (() => {
     const o = make("option", title, style); o.value = id;
   });
   const invocationHelp = make("p", "", host);
+  invocationHelp.className = "invocation-help";
   const result = make("div", "", host);
   const status = make("p", "", host);
+  status.className = "live-status";
   status.setAttribute("role", "status");
+  status.setAttribute("aria-live", "polite");
+  status.setAttribute("aria-atomic", "true");
   const openScopes = new Set([
     ...data.routes.filter(r => r.modes.length === 1).map(r => `${r.id}:${r.modes[0].id}`),
     `${data.default_route}:assess`,
   ]);
+  const copyTimers = new Map();
+  const clearCopyTimers = () => {
+    copyTimers.forEach((timer, btn) => {
+      clearTimeout(timer);
+      btn.removeAttribute("data-copied");
+      btn.removeAttribute("data-failed");
+      btn.textContent = "Copy request";
+    });
+    copyTimers.clear();
+  };
   let viewVersion = 0;
   let copyVersion = 0;
   let searchAnnouncement;
   const render = () => {
     const currentView = ++viewVersion;
     clearTimeout(searchAnnouncement);
-    // Keep the live region when replacing cards after a selection change.
+    clearCopyTimers();
+    // Keep the live region mounted when replacing cards after a selection change.
     host.append(status);
     result.replaceChildren();
     status.textContent = "";
@@ -64,9 +97,28 @@ if (typeof document !== "undefined") (() => {
     invocationHelp.textContent = (data.client_notes[client.value] || "") + " " + (style.value === "ordinary"
       ? "Copy an ordinary request when the skill is missing or its source is uncertain. This does not claim that a skill loaded. Keep your current constraints when filling in placeholders."
       : "Select this exact installed entry before sending its native command. A matching name alone does not verify its source or loading.");
-    const term = search.value.toLowerCase().trim();
+    const rawQuery = search.value.trim();
+    const term = rawQuery.toLowerCase();
     const {matching, routes} = searchDiscovery(data, term);
-    make("p", `${routes.length} possible ${routes.length === 1 ? "route" : "routes"}. Choose the action scope below; matching words do not grant permission. Search stays on this page.`, result);
+    const summaryBar = make("div", "", result);
+    summaryBar.className = "results-bar";
+    const summaryText = !rawQuery
+      ? `Showing all ${routes.length} workflows. Choose the action scope below; matching words do not grant permission. Search stays on this page.`
+      : routes.length
+        ? `${routes.length} matching ${routes.length === 1 ? "workflow" : "workflows"} of ${data.routes.length}. Choose the action scope below; matching words do not grant permission. Search stays on this page.`
+        : `0 matching workflows of ${data.routes.length}. Search stays on this page.`;
+    const summaryCount = make("p", summaryText, summaryBar);
+    summaryCount.className = "results-summary";
+    if (rawQuery) {
+      const clearButton = make("button", "Clear search", summaryBar);
+      clearButton.type = "button";
+      clearButton.className = "clear-search";
+      clearButton.addEventListener("click", () => {
+        search.value = "";
+        updateSearch();
+        search.focus();
+      });
+    }
     routes.forEach(r => {
       const article = make("article", "", result);
       article.id = "choice-" + r.id;
@@ -86,27 +138,49 @@ if (typeof document !== "undefined") (() => {
           else openScopes.delete(scopeKey);
         });
         const summary = make("summary", m.label, detail);
-        summary.addEventListener("click", () => { copyVersion += 1; status.textContent = ""; });
+        summary.id = `scope-${r.id}-${m.id}`;
+        summary.addEventListener("click", () => { copyVersion += 1; clearCopyTimers(); status.textContent = ""; });
         make("p", m.scope, detail);
         make("p", m.action_guidance[client.value], detail);
         const option = data.stack_options[stack.value];
         const prompts = style.value === "native" ? m.prompts : m.ordinary_prompts;
         const text = prompts[client.value] + (option.skill ? ` Apply ${option.skill} guidance if available and relevant after repository discovery; report whether it loaded.` : "");
         const pre = make("pre", text, detail); pre.tabIndex = 0;
-        const copy = make("button", "Copy request", detail); copy.type = "button";
+        const copy = make("button", "Copy request", detail);
+        copy.type = "button";
+        copy.className = "copy-button";
+        copy.setAttribute("aria-describedby", summary.id);
         copy.addEventListener("click", async () => {
           clearTimeout(searchAnnouncement);
           const currentCopy = ++copyVersion;
+          clearCopyTimers();
           copy.after(status);
           status.textContent = "";
           const stillCurrent = () => currentView === viewVersion && currentCopy === copyVersion;
           try {
             await navigator.clipboard.writeText(text);
-            if (stillCurrent()) status.textContent = "Copied. Sending the request authorizes its stated scope.";
+            if (!stillCurrent()) return;
+            copy.setAttribute("data-copied", "true");
+            copy.textContent = "Copied";
+            status.textContent = "Copied. Sending the request authorizes its stated scope.";
+            copyTimers.set(copy, setTimeout(() => {
+              copyTimers.delete(copy);
+              if (currentView !== viewVersion) return;
+              copy.removeAttribute("data-copied");
+              copy.textContent = "Copy request";
+            }, 2000));
           } catch {
             if (!stillCurrent()) return;
+            copy.setAttribute("data-failed", "true");
+            copy.textContent = "Copy failed";
             status.textContent = "Clipboard unavailable. Select and copy the request text above.";
             pre.focus();
+            copyTimers.set(copy, setTimeout(() => {
+              copyTimers.delete(copy);
+              if (currentView !== viewVersion) return;
+              copy.removeAttribute("data-failed");
+              copy.textContent = "Copy request";
+            }, 2000));
           }
         });
       });
@@ -120,24 +194,54 @@ if (typeof document !== "undefined") (() => {
       });
     }
     if (!routes.length) {
-      make("h3", "No task matched that search", result);
-      make("p", "Try a task below, or clear the search to browse every task. Search suggestions do not choose an action scope.", result);
-      const recovery = make("div", "", result);
+      const empty = make("div", "", result);
+      empty.className = "empty-state";
+      make("h3", rawQuery ? `No workflow matched "${rawQuery}"` : "No workflow matched that search", empty);
+      make("p", `Try one of these starter tasks, or clear the search to browse all ${data.routes.length} workflows. Search suggestions do not choose an action scope.`, empty);
+      const recovery = make("div", "", empty);
       recovery.className = "recovery-actions";
-      ["CI is red and the cause is unknown", "Explain the save path before changing it", ""].forEach(query => {
+      [...starterExamples, ""].forEach(query => {
         const button = make("button", query || "Clear search and browse all tasks", recovery);
         button.type = "button";
+        button.className = query ? "chip" : "chip chip-clear";
         button.addEventListener("click", () => { search.value = query; updateSearch(); search.focus(); });
       });
     }
   };
   const updateSearch = () => {
     render();
+    const rawQuery = search.value.trim();
     const count = searchDiscovery(data, search.value).routes.length;
     searchAnnouncement = setTimeout(() => {
-      status.textContent = count ? `${count} possible ${count === 1 ? "task" : "tasks"}. Choose the scope below.` : "No task matched. Recovery examples and a clear-search action follow.";
+      if (!rawQuery) {
+        status.textContent = `Showing all ${count} workflows.`;
+      } else {
+        status.textContent = count
+          ? `${count} matching ${count === 1 ? "workflow" : "workflows"} of ${data.routes.length}. Choose the scope below.`
+          : "0 matching workflows. Starter examples and a clear-search action follow.";
+      }
     }, 250);
   };
+  const isEditable = target => {
+    if (!target) return false;
+    const tag = String(target.tagName || "").toUpperCase();
+    return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || Boolean(target.isContentEditable);
+  };
+  if (typeof document.addEventListener === "function") {
+    document.addEventListener("keydown", event => {
+      if (event.key !== "/" || event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (isEditable(event.target) || isEditable(document.activeElement)) return;
+      if (typeof event.preventDefault === "function") event.preventDefault();
+      search.focus();
+      if (typeof search.select === "function") search.select();
+    });
+  }
+  search.addEventListener("keydown", event => {
+    if (event.key !== "Escape" || !search.value) return;
+    if (typeof event.preventDefault === "function") event.preventDefault();
+    search.value = "";
+    updateSearch();
+  });
   search.addEventListener("input", updateSearch); client.addEventListener("change", render); stack.addEventListener("change", render); style.addEventListener("change", render);
   const fallback = document.getElementById("static-guide");
   // The visible enhancement owns these IDs once the static guide is hidden.

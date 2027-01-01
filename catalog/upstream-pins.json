@@ -1,6 +1,6 @@
 {
   "$schema": "./upstream-pins-schema.json",
-  "catalog_version": "0.18.0",
+  "catalog_version": "0.19.0",
   "reviewed_on": "2026-12-31",
   "max_review_age_days": 90,
   "sources": [

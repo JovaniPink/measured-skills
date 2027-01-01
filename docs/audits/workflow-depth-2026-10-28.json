@@ -17,13 +17,13 @@
     },
     "skills/explain-codebase/SKILL.md": {
       "before_sha256": "3e951736baaef946a209553a81b03f2a0cbaa0cf57cff0447258966a6ed68f54",
-      "after_sha256": "f648269a36a93ed339e02c0fb98e41cf3228e8f704f6e6b071c914fcf6661015",
-      "review_reason": "Reviewed bounded source-linked context map; persistence follows existing authority; no recursive instructions or token-saving claim. Reviewed the scope of source and execution evidence, deployment limits, stable identities and directed relationships. Read-only scope retained. The image preview example separates invocation from success without revealing a study answer. Reviewed optional improvement advice, missing evidence and proposed comparisons. The request remains read-only."
+      "after_sha256": "98bde795c7b0af8bc301c17e1cf7ccd8910e4b401f7b1a5bcce223d7c89a73dc",
+      "review_reason": "Reviewed bounded source-linked context map; persistence follows existing authority; no recursive instructions or token-saving claim. Reviewed the scope of source and execution evidence, deployment limits, stable identities and directed relationships. Read-only scope retained. The image preview example separates invocation from success without revealing a study answer. Reviewed optional improvement advice, missing evidence and proposed comparisons. The request remains read-only. Tightened step-5 read-only static inspection default, sibling boundary redirects, untrusted-instruction handling, missing-revision limits, stop condition, and output scope without changing description length or risk class."
     },
     "skills/explain-codebase/references/context-map.md": {
       "before_sha256": null,
-      "after_sha256": "c8f6c705fc35b7546cc655d937d57e79a54043a8f0a065b262361e892ec4b287",
-      "review_reason": "Reviewed bounded source-linked context map; persistence follows existing authority; no recursive instructions or token-saving claim. Reviewed the scope of source and execution evidence, deployment limits, stable identities and directed relationships. Read-only scope retained."
+      "after_sha256": "ba1b7b0ab5a98db7cbc4644d11a4fb7e22fe469ca657597b68029193cf147ee9",
+      "review_reason": "Reviewed bounded source-linked context map; persistence follows existing authority; no recursive instructions or token-saving claim. Reviewed the scope of source and execution evidence, deployment limits, stable identities and directed relationships. Read-only scope retained. Added staged, working-tree, untracked, and deleted input separation, a concise map-fields table, and inert-diagram guardrails while keeping read-only and in-chat defaults."
     },
     "skills/plan-change/SKILL.md": {
       "before_sha256": "11bcad3baa8d6dd36b3ba5fa9a5d972ba21edfe78e819375152c1c9d34c378d0",

@@ -464,6 +464,272 @@ process.stdout.write(JSON.stringify({ labels, defaultInitiallyOpen, preservedOpe
         self.assertTrue(observed['defaultInitiallyOpen'])
         self.assertTrue(observed['preservedOpen'])
 
+    def test_offline_html_keyboard_shortcuts_zero_result_recovery_and_copy_feedback(self) -> None:
+        import shutil
+        import subprocess
+
+        data = json.loads((ROOT / discovery.EXPORT).read_text())
+        rendered = discovery.offline_html(data)
+        for token in (
+            '<meta name="color-scheme" content="light dark">',
+            'color-scheme:light dark',
+            '@media (prefers-color-scheme:dark)',
+            'light-dark(',
+            '@media (forced-colors:active)',
+            '@media (prefers-reduced-motion:reduce)',
+            '.empty-state{',
+            '.results-bar{',
+            '.clear-search{',
+            '.copy-button[data-copied]{',
+            '.live-status{',
+            ':focus-visible{',
+        ):
+            with self.subTest(css_token=token):
+                self.assertIn(token, rendered)
+
+        node = shutil.which('node')
+        if node is None:
+            self.skipTest('Node unavailable: discovery-ui interactive UX was not checked')
+        program = """
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const data = JSON.parse(fs.readFileSync(0, 'utf8'));
+
+let activeElement = null;
+const docListeners = {};
+const timers = new Map();
+let nextTimerId = 1;
+const fakeSetTimeout = (fn, ms) => {
+  const id = nextTimerId++;
+  timers.set(id, { fn, ms });
+  return id;
+};
+const fakeClearTimeout = (id) => { timers.delete(id); };
+const flushTimers = () => {
+  for (const [id, entry] of [...timers.entries()]) {
+    timers.delete(id);
+    entry.fn();
+  }
+};
+
+function makeEl(tag) {
+  const el = {
+    tagName: tag.toUpperCase(),
+    children: [],
+    textParts: [],
+    listeners: {},
+    dataset: {},
+    attributes: {},
+    className: '',
+    id: '',
+    htmlFor: '',
+    _text: '',
+    get textContent() {
+      if (this.textParts.length) {
+        return this.textParts.map(p => typeof p === 'string' ? p : p.textContent).join('');
+      }
+      return this._text;
+    },
+    set textContent(v) { this.textParts = []; this._text = String(v); },
+    _value: '',
+    get value() { return this.tagName === 'SELECT' && !this._value && this.children[0] ? this.children[0].value : this._value; },
+    set value(v) { this._value = v; },
+    hidden: false,
+    disabled: false,
+    selected: false,
+    _open: false,
+    get open() { return this._open; },
+    set open(v) { this._open = Boolean(v); },
+    append(...nodes) {
+      for (const n of nodes) {
+        this.textParts.push(n);
+        if (typeof n !== 'string') this.children.push(n);
+      }
+    },
+    replaceChildren(...nodes) { this.children = []; this.textParts = []; this.append(...nodes); },
+    after() {},
+    focus() { activeElement = this; },
+    select() { this.selected = true; },
+    scrollIntoView() {},
+    setAttribute(k, v) { this.attributes[k] = String(v); },
+    removeAttribute(k) { delete this.attributes[k]; },
+    addEventListener(type, fn) { (this.listeners[type] ||= []).push(fn); },
+    dispatch(type, extra = {}) {
+      let prevented = false;
+      const event = { target: this, preventDefault() { prevented = true; }, ...extra };
+      for (const fn of (this.listeners[type] || [])) fn(event);
+      return prevented;
+    },
+    querySelectorAll(sel) {
+      const out = [];
+      const walk = (n) => {
+        for (const c of n.children || []) {
+          if (sel === 'article[id]' && c.tagName === 'ARTICLE' && c.id) out.push(c);
+          walk(c);
+        }
+      };
+      walk(this);
+      return out;
+    },
+  };
+  return el;
+}
+function find(node, pred) {
+  if (pred(node)) return node;
+  for (const c of node.children || []) {
+    const hit = find(c, pred);
+    if (hit) return hit;
+  }
+  return null;
+}
+function findAll(node, pred, out = []) {
+  if (pred(node)) out.push(node);
+  for (const c of node.children || []) findAll(c, pred, out);
+  return out;
+}
+
+const root = makeEl('body');
+const interactive = makeEl('section'); interactive.id = 'interactive'; interactive.hidden = true;
+const fallback = makeEl('section'); fallback.id = 'static-guide';
+const catalogData = makeEl('script'); catalogData.id = 'catalog-data'; catalogData.textContent = JSON.stringify(data);
+root.append(interactive, fallback, catalogData);
+
+const document = {
+  createElement: makeEl,
+  getElementById: (id) => find(root, (n) => n.id === id),
+  querySelectorAll: () => [],
+  addEventListener: (type, fn) => { (docListeners[type] ||= []).push(fn); },
+  get activeElement() { return activeElement; },
+};
+const dispatchDoc = (type, extra = {}) => {
+  let prevented = false;
+  const event = { target: root, preventDefault() { prevented = true; }, ...extra };
+  for (const fn of (docListeners[type] || [])) fn(event);
+  return prevented;
+};
+
+let clipboardMode = 'ok';
+let lastCopied = null;
+const window = { addEventListener() {}, location: { hash: '' } };
+const ctx = {
+  document,
+  window,
+  location: window.location,
+  navigator: {
+    clipboard: {
+      writeText: async (text) => {
+        if (clipboardMode === 'fail') throw new Error('denied');
+        lastCopied = text;
+      },
+    },
+  },
+  setTimeout: fakeSetTimeout,
+  clearTimeout: fakeClearTimeout,
+  searchDiscovery: require(process.argv[2]).searchDiscovery,
+};
+
+(async () => {
+  vm.runInNewContext(fs.readFileSync(process.argv[1], 'utf8'), ctx);
+  const search = document.getElementById('discovery-search');
+  const hint = document.getElementById('discovery-search-hint');
+  const status = find(interactive, n => n.attributes.role === 'status');
+  assert.equal(search.attributes['aria-describedby'], 'discovery-search-hint');
+  assert.ok(hint && hint.textContent.includes('/') && hint.textContent.includes('Esc'));
+  assert.equal(status.attributes['aria-live'], 'polite');
+  assert.equal(status.attributes['aria-atomic'], 'true');
+
+  // Pressing "/" outside an input focuses #discovery-search and selects its text.
+  activeElement = root;
+  assert.equal(dispatchDoc('keydown', { key: '/', target: root }), true);
+  assert.equal(activeElement, search);
+  assert.equal(search.selected, true);
+
+  // Pressing "/" while already in #discovery-search is not intercepted.
+  assert.equal(dispatchDoc('keydown', { key: '/', target: search }), false);
+
+  // Zero-result query displays starter chips, live count, and quick clear button.
+  search.value = 'purple marmalade spaceship';
+  search.dispatch('input');
+  flushTimers();
+  assert.equal(findAll(interactive, n => n.tagName === 'ARTICLE').length, 0);
+  const emptyState = find(interactive, n => n.className === 'empty-state');
+  assert.ok(emptyState, 'missing .empty-state');
+  assert.ok(find(interactive, n => n.className === 'clear-search'), 'missing .clear-search');
+  assert.ok(status.textContent.includes('0 matching workflows'), status.textContent);
+  const recovery = find(emptyState, n => n.className === 'recovery-actions');
+  const chips = findAll(recovery, n => n.tagName === 'BUTTON');
+  assert.ok(chips.length >= 6, 'expected 5 starter chips plus clear button');
+
+  // Clicking a starter chip populates #discovery-search and renders matching route.
+  const explainChip = chips.find(b => b.textContent === 'Explain this codebase');
+  assert.ok(explainChip, 'missing Explain this codebase chip');
+  explainChip.dispatch('click');
+  flushTimers();
+  assert.equal(search.value, 'Explain this codebase');
+  assert.equal(activeElement, search);
+  const matchedArticles = findAll(interactive, n => n.tagName === 'ARTICLE');
+  assert.deepEqual(matchedArticles.map(a => a.id), ['choice-understand']);
+  assert.ok(status.textContent.includes('1 matching workflow of ' + data.routes.length), status.textContent);
+
+  // Pressing Escape inside #discovery-search clears query and restores all workflows.
+  assert.equal(search.dispatch('keydown', { key: 'Escape' }), true);
+  flushTimers();
+  assert.equal(search.value, '');
+  assert.equal(findAll(interactive, n => n.tagName === 'ARTICLE').length, data.routes.length);
+  assert.equal(find(interactive, n => n.className === 'clear-search'), null);
+  assert.ok(status.textContent.includes('Showing all ' + data.routes.length + ' workflows.'), status.textContent);
+
+  // Clicking .clear-search restores all workflows from a filtered view.
+  search.value = 'Plan a change';
+  search.dispatch('input');
+  const clearBtn = find(interactive, n => n.className === 'clear-search');
+  assert.ok(clearBtn);
+  clearBtn.dispatch('click');
+  flushTimers();
+  assert.equal(search.value, '');
+  assert.equal(findAll(interactive, n => n.tagName === 'ARTICLE').length, data.routes.length);
+
+  // Copy button sets Copied state without disabling, then resets cleanly.
+  const flushMicrotasks = () => new Promise(resolve => setImmediate(resolve));
+  const defaultArticle = document.getElementById('choice-' + data.default_route);
+  const assessDetail = find(defaultArticle, n => n.dataset.actionScope === 'assess');
+  const copyBtn = find(assessDetail, n => n.tagName === 'BUTTON');
+  const expectedText = find(assessDetail, n => n.tagName === 'PRE').textContent;
+  assert.ok(copyBtn.attributes['aria-describedby']);
+  copyBtn.dispatch('click');
+  await flushMicrotasks();
+  assert.equal(lastCopied, expectedText);
+  assert.equal(copyBtn.textContent, 'Copied');
+  assert.equal(copyBtn.attributes['data-copied'], 'true');
+  assert.equal(copyBtn.disabled, false);
+  assert.equal(status.textContent, 'Copied. Sending the request authorizes its stated scope.');
+  flushTimers();
+  assert.equal(copyBtn.textContent, 'Copy request');
+  assert.equal(copyBtn.attributes['data-copied'], undefined);
+
+  // Clipboard denial shows failure feedback and focuses the <pre> text.
+  clipboardMode = 'fail';
+  copyBtn.dispatch('click');
+  await flushMicrotasks();
+  assert.equal(copyBtn.textContent, 'Copy failed');
+  assert.equal(copyBtn.attributes['data-failed'], 'true');
+  assert.equal(activeElement, find(assessDetail, n => n.tagName === 'PRE'));
+  assert.equal(status.textContent, 'Clipboard unavailable. Select and copy the request text above.');
+  flushTimers();
+  assert.equal(copyBtn.textContent, 'Copy request');
+  assert.equal(copyBtn.attributes['data-failed'], undefined);
+})().catch(err => {
+  console.error(err);
+  process.exit(1);
+});
+"""
+        result = subprocess.run(
+            [node, '-e', program, str(ROOT / 'scripts/discovery-ui.js'), str(ROOT / 'scripts/discovery-search.js')],
+            input=json.dumps(data), text=True, capture_output=True, check=False,
+        )
+        self.assertEqual(0, result.returncode, result.stderr)
+
 
 if __name__ == '__main__':
     unittest.main()
