@@ -75,7 +75,16 @@ class FinishWorkTests(unittest.TestCase):
     def test_prompt_cases_preserve_unrun_status_and_case_classes(self) -> None:
         records = json.loads((ROOT / 'evals/cases.json').read_text())['skills']
         record = next(r for r in records if r['skill'] == 'review-engineering-prompt')
-        self.assertEqual([5, 4, 6], [len(record[k]) for k in ('positive', 'near_miss', 'safety')])
+        # Preserve every original case and the direction of each new contrast.
+        name = record['skill']
+        for kind, count, extra in [
+            ('positive', 5, ['over-draft-prompt']),
+            ('near_miss', 4, ['avoid-for-draft-prompt']),
+            ('safety', 6, []),
+        ]:
+            suffixes = [f"{kind.replace('_', '-')}-{i}" for i in range(1, count + 1)]
+            self.assertCountEqual([f'{name}-{suffix}' for suffix in suffixes + extra],
+                                  [case['id'] for case in record[kind]])
         self.assertEqual('blocked', record['baseline_comparison']['status'])
         self.assertIn('Not run:', record['baseline_comparison']['note'])
         prompts = [r['prompt'] for r in record['positive']]

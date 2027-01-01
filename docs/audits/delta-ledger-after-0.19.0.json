@@ -240,8 +240,8 @@
     },
     "tests/test_plugin_evals.py": {
       "before_sha256": "69905fafa35fef58e14cc39512b072651b4bbf5faccf4bc383e14cc3982dd539",
-      "after_sha256": "05d53d60a93f769de0474467b7be259ccf4174617253616a8f14ae0afbe272d2",
-      "expression_and_license_review": "December 15, 2026. Original Study 2 registration for the visual review kit: study record, scoring rubric, proposed arms and exporter support with unit tests. No third-party text, run, skill, catalog, plugin or maintainer-acceptance change. December 15, 2026. After the first pilot: skill arms load with the Skill tool named in the first sentence, visual runs keep traces and results, and load patterns use portable JavaScript syntax. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release."
+      "after_sha256": "e43398c21e631eb2da6583385a851c542daed5b429093137dc0a4f68eb1ab552",
+      "expression_and_license_review": "December 15, 2026. Original Study 2 registration for the visual review kit: study record, scoring rubric, proposed arms and exporter support with unit tests. No third-party text, run, skill, catalog, plugin or maintainer-acceptance change. December 15, 2026. After the first pilot: skill arms load with the Skill tool named in the first sentence, visual runs keep traces and results, and load patterns use portable JavaScript syntax. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original regression assertions for preserved prompt case identities and full assessment text in behavior exports. No change to client permissions, grants or recorded outcomes."
     },
     "tests/test_update_delta_ledger.py": {
       "before_sha256": null,
@@ -582,6 +582,11 @@
       "before_sha256": "f08c09c5e4f9aab0d0c59c520ba6acad8a8d379beecf5be99e895fbefbe6ea71",
       "after_sha256": "a2c237d60728fd21ed59d28aa246055fbd32a3bf471da1868ec00ecb39f4d5a6",
       "expression_and_license_review": "Reviewed original optional improvement guidance, neighboring task cases and shorter requests. Action boundaries and invocation policy remain in force. Generated copies retain MIT terms and remain unreleased."
+    },
+    "tests/test_finish_work.py": {
+      "before_sha256": "e2194bf54676c6e2d3f198749dd0a0291cf4c90bc6d35dda2a043234fcee0c27",
+      "after_sha256": "b20d390c6954c4fe421950aaef80639f1bc33c06ef50dcb5e7ce2071d87cea8f",
+      "expression_and_license_review": "Reviewed original regression assertions for preserved prompt case identities and full assessment text in behavior exports. No change to client permissions, grants or recorded outcomes."
     }
   }
 }
