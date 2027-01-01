@@ -453,7 +453,23 @@
         "review my changes",
         "check this diff",
         "look for bugs",
-        "review my pull request"
+        "review my pull request",
+        "review this change",
+        "review my PR",
+        "review a PR",
+        "review the PR",
+        "check my PR",
+        "review this code",
+        "review the patch",
+        "review my patch",
+        "review this pull request",
+        "review the pull request",
+        "review my code",
+        "review our PR",
+        "review a patch",
+        "review our changes",
+        "review this change set",
+        "review my diff"
       ],
       "required_inputs": [
         "REPOSITORY",
@@ -700,7 +716,9 @@
         "give me a prompt",
         "word a request",
         "write me instructions",
-        "turn this into a request"
+        "turn this into a request",
+        "help drafting a prompt",
+        "help writing a prompt"
       ],
       "required_inputs": [
         "task description"
@@ -757,7 +775,8 @@
         "critique this prompt",
         "repair prompt",
         "is this prompt safe",
-        "critique my prompt"
+        "critique my prompt",
+        "improve my prompt"
       ],
       "required_inputs": [
         "PROMPT",

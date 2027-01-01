@@ -136,6 +136,77 @@ class JourneySearchTests(unittest.TestCase):
             'Please prepare my change for code review.': 'prepare-review',
         })
 
+    def test_prompt_requests_outrank_embedded_tasks_after_conversational_prefixes(self) -> None:
+        self.assert_first_routes({
+            'Help me draft a prompt to review this patch.': 'draft-prompt',
+            'Can you help me draft a prompt to explain this codebase?': 'draft-prompt',
+            'I want to draft a prompt to update my draft pull request.': 'draft-prompt',
+            'How do I write a prompt to review this patch?': 'draft-prompt',
+            'Please help me check this prompt: update my draft pull request.': 'prompt-review',
+            'I need you to check this prompt: why did the build break?': 'prompt-review',
+            'Improve my prompt: update my draft pull request.': 'prompt-review',
+            'Help me draft a prompt to update my draft pull request.': 'draft-prompt',
+            'I need help drafting a prompt to review my PR.': 'draft-prompt',
+            'I need help writing a prompt to review my PR.': 'draft-prompt',
+            'Help me phrase a reusable instruction to review my pull request': 'draft-prompt',
+            'Help me word a request to update my draft pull request': 'draft-prompt',
+            'Repair prompt: update my draft pull request': 'prompt-review',
+            'Please review this patch that mentions draft-prompt.': 'review',
+            'Check this prompt: use draft-prompt to review this patch.': 'prompt-review',
+        })
+
+    def test_explicit_skill_selection_precedes_the_embedded_operation(self) -> None:
+        cases = [
+            ('Use `draft-prompt` to review this change', 'draft-prompt'),
+            ('Use draft-prompt to update my draft pull request', 'draft-prompt'),
+            ('$measured-workflows:draft-prompt update my draft pull request', 'draft-prompt'),
+            ('/measured-workflows:draft-prompt review this patch', 'draft-prompt'),
+            ('Please use review-code-change to check for duplicate writes', 'review'),
+            ('Invoke code-change-review on this latency regression', 'review'),
+            ('Use review-engineering-prompt to review this patch', 'prompt-review'),
+        ]
+        results = search_routes([query for query, _ in cases])
+        for (query, expected), found in zip(cases, results, strict=True):
+            with self.subTest(query=query):
+                self.assertEqual([expected], found)
+
+    def test_shared_selectors_keep_relevant_workflows_and_exclude_unrelated_tasks(self) -> None:
+        self.assert_first_routes({
+            'Use verify-claims to review this patch': 'verify',
+            'Use verify-claims to check whether the docs match the code': 'reconcile',
+            'Use diagnose-failure for the flaky test in this new wrapper': 'diagnose-nondeterminism',
+            'Use diagnose-failure for this latency regression': 'diagnose',
+            'Use plan-change to plan a feature to review my PR': 'plan',
+        })
+        queries = ['Use verify-claims to review this patch', 'Use plan-change to review my PR']
+        for query, found in zip(queries, search_routes(queries), strict=True):
+            self.assertTrue(found, query)
+            self.assertNotIn('review', found, query)
+            self.assertNotIn('maintain-pr', found, query)
+
+    def test_review_keeps_priority_over_technical_topics(self) -> None:
+        requests = ['Review this change', 'Review my PR', 'Review a PR',
+                    'Check my PR', 'Review this code', 'Review the patch']
+        topics = ['a latency regression', 'duplicate writes', 'a new wrapper', 'a blank screen']
+        self.assert_first_routes({f'{request} for {topic}': 'review'
+                                  for request in requests for topic in topics})
+        self.assert_first_routes({
+            'Please review this change to update the draft PR': 'review',
+            'Can you review this change to rerun this pipeline?': 'review',
+            'Review my PR to update the draft PR': 'review',
+            'Inspect this change to update my draft pull request': 'review',
+            'Look over this patch to update my draft pull request': 'review',
+            'I need a code review for a latency regression': 'review',
+            'Review my code for a latency regression': 'review',
+            'Review our PR for a new wrapper': 'review',
+            'Can you review a patch for duplicate writes?': 'review',
+            'Diagnose this latency regression': 'diagnose',
+            'Could rerunning this job cause duplicate writes?': 'review-data-replay',
+            'Prepare my change for code review': 'prepare-review',
+            'Address code review feedback': 'resolve-feedback',
+            'Review my prompt about a new wrapper': 'prompt-review',
+        })
+
     def test_each_task_phrase_finds_its_declared_route(self) -> None:
         catalog = current_catalog()
         pairs = [(phrase, route['id']) for route in catalog['routes']

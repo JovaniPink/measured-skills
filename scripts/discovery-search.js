@@ -7,16 +7,18 @@ function searchDiscovery(data, query) {
   const tokens = value => new Set(normalize(value).split(" ").filter(word => !stop.has(word)));
   const words = tokens(term);
   const contains = (text, phrase) => (` ${text} `).includes(` ${phrase} `);
-  // In "draft a prompt to review this patch", the second task is the
-  // subject of the first. Only boost a request, not context like "CI failed".
+  // Strip conversational prefixes only at the start of a request. Keep the
+  // original text for catalog lookups and for tasks such as "help me write".
+  const polite = /^(?:(?:can|could|would) you |how (?:can|do) i |i (?:want|need) (?:you )?to )?(?:please )?(?:help me )?/;
   const openings = query.split(/[.!?]+/).map(part =>
-    normalize(part).replace(/^(?:(?:can|could|would) you )?(?:please )?/, ""));
-  const requestStart = /^(?:write|draft|give|turn|help|check|review|improve|critique|explain|trace|verify|confirm|assess|plan|prepare|find|what|how|why|is|does|can) /;
+    normalize(part).replace(polite, "").replace(/^(?:i (?:need|want)|do) (?:a )?(?=code review (?:for|of|on) |help )/, ""));
+  const requestStart = /^(?:write|draft|give|turn|help|word|phrase|check|review|inspect|look|repair|improve|critique|explain|trace|verify|confirm|assess|plan|prepare|find|what|how|why|is|does|can) /;
   const score = phrase => {
     const normalized = normalize(phrase);
     if (term === normalized) return 100;
     if (normalized.includes(term)) return 60;
     if (normalized.includes(" ") && contains(term, normalized)) {
+      if (normalized === "code review" && /^code review (?:for|of|on) /.test(openings[0])) return 90;
       if (!requestStart.test(normalized)) return 80;
       const at = openings.findIndex(part => (part + " ").startsWith(normalized + " "));
       if (at === 0) return 90;
@@ -31,6 +33,14 @@ function searchDiscovery(data, query) {
     const normalized = normalize(name);
     return normalized.includes(term) || (normalized.includes(" ") && contains(term, normalized));
   }) || normalize(s.description).includes(term));
+  // A leading skill selector names the requested workflow. A skill
+  // mentioned inside a prompt or a review is only part of its subject.
+  const first = query.trim().toLowerCase().replace(/\s+/g, " ").replace(polite, "");
+  const selector = first.match(/^(?:(?:use|invoke|with) )?`?[$/]?(?:([a-z0-9-]+):)?([a-z0-9]+(?:-[a-z0-9]+)+)`?(?=[ ,:]|$)/);
+  // A bare lookup still shows all related entries, including optional skills.
+  const selected = selector && first !== selector[2] && data.skills.find(s =>
+    (!selector[1] || s.pack === selector[1]) &&
+    (s.id === selector[2] || s.historical_names.includes(selector[2])));
   const ranked = data.routes.map((route, index) => {
     // Only score a task phrase when it occurs in full. Sharing words with
     // "trace request flow" must not turn "fix the request flow" into a match.
@@ -46,6 +56,13 @@ function searchDiscovery(data, query) {
     return {route, index, score: best, specificity};
   }).filter(item => item.score > 0);
   ranked.sort((a,b) => b.score - a.score || b.specificity - a.specificity || a.index - b.index);
+  if (selected) {
+    // The subject can distinguish two workflows for the same skill, but an
+    // optional specialist must not displace the requested operation.
+    const owners = ranked.map(item => item.route).filter(route =>
+      route.primary_skill === selected.id || (route.modes || []).some(m => m.command_skill === selected.id));
+    if (owners.length) return {matching, routes: owners};
+  }
   const confident = ranked.some(item => item.score >= 60);
   const named = matching.length > 0;
   return {matching, routes: ranked.filter(item => confident ? item.score >= 60 : (!named || matching.some(s => item.route.search_skills.includes(s.id)))).map(item => item.route)};
