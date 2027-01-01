@@ -233,6 +233,20 @@ class LimitTests(unittest.TestCase):
         self.assertEqual(['Preserve unrelated work.'], part['limits'])
         self.assertEqual('In [REPOSITORY], do it. Never push.', part['task'])
 
+    def test_offline_html_preserves_ascii_csp_and_every_prompt_without_external_deps(self) -> None:
+        rendered = discovery.offline_html(self.data)
+        self.assertTrue(rendered.isascii())
+        self.assertIn("default-src 'none'", rendered)
+        self.assertIn("connect-src 'none'", rendered)
+        self.assertIn('<meta name="color-scheme" content="light dark">', rendered)
+        for route in self.data['routes']:
+            for mode in route['modes']:
+                for client, prompt in mode['prompts'].items():
+                    with self.subTest(route=route['id'], mode=mode['id'], client=client):
+                        ordinary = mode['ordinary_prompts'][client]
+                        self.assertIn(ordinary, rendered)
+                        self.assertIn(prompt, rendered)
+
 
 class ActionTests(unittest.TestCase):
     def test_action_facts_come_from_catalog_data_not_prose(self) -> None:

@@ -2018,4 +2018,4 @@ In [REPOSITORY], assess outcomes for [RELEASE and EVIDENCE]. Read applicable ins
 
 Package availability, invocation policy, and observed behavior are separate. Client support is recorded by date in docs/client-candidate-v0.19.0.md. Historical names are lookup terms, never extra installed copies.
 
-Source revision: `b0efcb52827d98e53c8d462e630e35e76f92fa66`. File hashes: `catalog.json` alongside this guide.
+Source revision: `83cc4c98b557e2c33719f5aa584434cfea659e90`. File hashes: `catalog.json` alongside this guide.

@@ -1,7 +1,7 @@
 {
   "$schema": "../manifest-schema.json",
   "catalog_version": "0.19.0",
-  "source_commit": "0ec9b47df71b6f49ff6cd8c7176f37d396b7797f",
+  "source_commit": "969872800987c1583160cd85fe60cbb81222607d",
   "created_on": "2027-01-01",
   "artifacts": [
     {
@@ -67,12 +67,12 @@
     {
       "kind": "file",
       "path": "catalog/skills.json",
-      "sha256": "1912cfdf1c011a9a6460c9fee0ae750d8647e12b62a5ec46ea3235fc8a2d84a8"
+      "sha256": "a6377d5b1467944c1c564b81900436d7311788478e89c2515765a72235f364b6"
     },
     {
       "kind": "file",
       "path": "catalog/upstream-pins.json",
-      "sha256": "226ac54c87644d32cc2e90b290c01bfcaf52c73d96680299cd29182666dbe9d0"
+      "sha256": "2bb8c38742c9652240b61c57990b13e38252f3410d4c2806a236844471081928"
     },
     {
       "kind": "file",
@@ -212,7 +212,7 @@
     {
       "kind": "zip",
       "path": "dist/claude-ai/explain-codebase-0.19.0.zip",
-      "sha256": "c067829364c0a6fe894e9b5fd0a1dd56419e52b5e75e657db40ce5d5b0fe4f49"
+      "sha256": "f19890e01df818918e39df372ebe18af0289c5cd983316ea340c75f0be62d9b2"
     },
     {
       "kind": "zip",
@@ -542,12 +542,12 @@
     {
       "kind": "tree",
       "path": "dist/discovery",
-      "sha256": "65930adf54d18fd45b931693784383b324b999fe72f634e247ad2c618a53db65"
+      "sha256": "582acf425e718e9496b34d45a9328ef737056de293a8ee32df5a24c53ef45550"
     },
     {
       "kind": "file",
       "path": "evals/cases.json",
-      "sha256": "3ca5402d0ec242209aef2895050c6c4db1540da9275668fa2d8274ae075aadcf"
+      "sha256": "c42bc301d57246de9350dcdf77c11cdcf46d2d5b4b1573a4b8a7fd9f17022518"
     },
     {
       "kind": "file",
@@ -577,7 +577,7 @@
     {
       "kind": "tree",
       "path": "plugins/antigravity/measured-workflows",
-      "sha256": "32e6e9a46036d4bdff9e4453a2653679c73aac45b96d2d81a5e57f0212d00d81"
+      "sha256": "5177babed4f67a2e2d9e38de673142bcc1ed32403b0a53ed67271b596e9b4566"
     },
     {
       "kind": "tree",
@@ -597,7 +597,7 @@
     {
       "kind": "tree",
       "path": "plugins/claude/measured-workflows",
-      "sha256": "89c7829375a7a2cee63123c8e035677bba147ab2cba5a9e2b4e74d8fa209387f"
+      "sha256": "69409048be6287cd9dfe7c2474501bc89142c8b5b553d744c541ec6145a0bf3e"
     },
     {
       "kind": "tree",
@@ -617,7 +617,7 @@
     {
       "kind": "tree",
       "path": "plugins/codex/measured-workflows",
-      "sha256": "b2bb16656780f82306a7339479de90ccf31dcf0276605c8b1117390a0e134811"
+      "sha256": "c5f6c6af84ded7fcaf994d2434e67fac13829e7a7593a336a83503d242235b56"
     },
     {
       "kind": "file",

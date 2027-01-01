@@ -1452,7 +1452,7 @@
       ],
       "baseline_comparison": {
         "status": "blocked",
-        "note": "Installed-versus-baseline activation comparison requires an observed client run and is blocked until the v0.5 package is installed in that client."
+        "note": "A controlled installed-versus-baseline client comparison has not been run for the exact 0.19.0 package; no new client observation is claimed."
       }
     },
     {

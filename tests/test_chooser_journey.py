@@ -430,3 +430,72 @@ class JourneySearchTests(unittest.TestCase):
             'There is a reviewer waiting elsewhere.',
             'I already checked something else.',
         ]))
+
+    def test_inflected_and_modifier_queries_find_the_intended_route(self) -> None:
+        self.assert_first_routes({
+            'Compare smaller module interfaces': 'refactor',
+            'Determine whether rerunning a job duplicates writes': 'review-data-replay',
+            'Compare smaller interfaces': 'refactor',
+            'Compare module boundary': 'refactor',
+            'Review retries in this pipeline': 'review-data-replay',
+            'Look over these patches before I submit them': 'review',
+            'Plan these API migrations': 'plan',
+            'Plan migrations for this API': 'plan',
+            'Extract helpers from this module': 'refactor',
+            'Upgrade dependencies safely': 'upgrade-dependency',
+            'Explain these codebases': 'understand',
+            'Trace requests through the cache': 'understand',
+            'Why are these SQL queries so slow?': 'diagnose-data-query',
+            'Fix these failing tests': 'diagnose',
+            'Verify completion claims': 'verify',
+            'Review this pull request': 'review',
+            'Diagnose a failing build': 'diagnose',
+            'This test only fail in parallel': 'diagnose-nondeterminism',
+        })
+        # Morphological and modifier matching must keep near-miss exclusions empty.
+        self.assertEqual([[], [], []], search_routes([
+            'fix the request flow',
+            'trace the failing request in production',
+            'Find the first constrained resource under this representative load and estimate headroom with assumptions.',
+        ]))
+
+    def test_explicit_skill_selector_matrix_precedes_neighboring_tasks(self) -> None:
+        catalog = current_catalog()
+        skills_by_id = {skill['id']: skill for skill in catalog['skills']}
+        owner_skills: list[str] = []
+        for route in catalog['routes']:
+            for skill_id in [route['primary_skill'], *(m.get('command_skill') for m in route['modes'])]:
+                if isinstance(skill_id, str) and skill_id not in owner_skills:
+                    owner_skills.append(skill_id)
+        self.assertEqual(18, len(owner_skills))
+
+        cases: list[tuple[str, set[str], str]] = []
+        for skill_id in owner_skills:
+            skill = skills_by_id[skill_id]
+            owners = {
+                route['id'] for route in catalog['routes']
+                if route['primary_skill'] == skill_id
+                or any(mode.get('command_skill') == skill_id for mode in route['modes'])
+            }
+            prefixes = [
+                f'Use {skill_id} to',
+                f'Please use `{skill_id}` to',
+                f"${skill['pack']}:{skill_id}",
+                f"/{skill['pack']}:{skill_id}",
+                *(f'Invoke {old_name} to' for old_name in skill['historical_names']),
+            ]
+            for other in catalog['routes']:
+                if other['id'] in owners:
+                    continue
+                embedded_task = other['task_phrases'][0]
+                for prefix in prefixes:
+                    cases.append((f'{prefix} {embedded_task}', owners, other['id']))
+
+        # 18 owner skills x selector syntaxes (88 total) x every non-owner route's first task_phrase.
+        self.assertEqual(1803, len(cases))
+        results = search_routes([query for query, _, _ in cases], catalog)
+        for (query, owners, embedded_route), found in zip(cases, results, strict=True):
+            with self.subTest(query=query):
+                self.assertTrue(found, query)
+                self.assertLessEqual(set(found), owners, f'{query} -> {found}')
+                self.assertNotIn(embedded_route, found, query)

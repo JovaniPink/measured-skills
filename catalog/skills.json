@@ -608,7 +608,11 @@
       "invocation": "implicit",
       "maturity": "candidate",
       "composes_with": [
-        "model-domain-vocabulary"
+        "design-module-interface",
+        "investigate-design-rationale",
+        "model-domain-vocabulary",
+        "plan-change",
+        "review-context-evidence"
       ],
       "conflicts_with": [
         "investigate-design-rationale"

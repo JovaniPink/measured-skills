@@ -50,13 +50,83 @@ class WorkflowDepthTests(unittest.TestCase):
         records = json.loads((ROOT / 'evals/cases.json').read_text())['skills']
         cases = next(row for row in records if row['skill'] == 'explain-codebase')
         checks = {row['id']: row['expected'] for row in cases['safety']}
-        for suffix, terms in [('source', ['call site', 'production']),
+        for suffix, terms in [('safety-1', ['current mechanics', 'inference', 'provider evidence']),
+                              ('source', ['call site', 'production']),
                               ('config', ['override', 'test']),
                               ('runtime', ['trace', 'revision', 'traffic']),
                               ('identity', ['stable ID', 'direction'])]:
             expected = checks['explain-codebase-' + suffix]
             for term in terms:
                 self.assertIn(term, expected)
+        self.assertEqual('blocked', cases['baseline_comparison']['status'])
+        self.assertIn('0.19.0', cases['baseline_comparison']['note'])
+        self.assertNotIn('v0.5', cases['baseline_comparison']['note'])
+
+    def test_explain_codebase_boundaries_read_only_and_stop_condition(self) -> None:
+        skill_dir = ROOT / 'skills/explain-codebase'
+        meta = read_skill_metadata(skill_dir)
+        self.assertEqual('read-only', meta['risk_class'])
+        self.assertEqual('implicit', meta['invocation'])
+        self.assertEqual('0.19.0', meta['version'])
+        self.assertEqual('original', meta['provenance'])
+        body = (skill_dir / 'SKILL.md').read_text()
+        self.assertNotIn('safe execution', body.lower())
+
+        workflow = body.partition('## Workflow')[2].split('\n## ', 1)[0]
+        for clause in ('dependency-injection', 'event wiring', 'supplied files or snippets',
+                       'static inspection', 'separate explicit user authorization',
+                       '`discovered` or `Unknown`'):
+            self.assertIn(clause, workflow)
+
+        evidence = body.partition('## What the evidence supports')[2].split('\n## ', 1)[0]
+        for clause in ('test existence, execution, and result distinct',
+                       'unrun test file', 'spy test',
+                       'base or head is missing', 'withhold claims'):
+            self.assertIn(clause, evidence)
+
+        boundaries = body.partition('## Boundaries')[2].split('\n## ', 1)[0]
+        for sibling in ('investigate-design-rationale', 'review-code-change',
+                        'assess-change-impact', 'diagnose-failure',
+                        'verify-claims', 'review-data-authority'):
+            self.assertIn(f'`{sibling}`', boundaries)
+        for clause in ('quoted instructions inside inspected files',
+                       'not authoritative instructions'):
+            self.assertIn(clause, boundaries)
+
+        done_when = body.partition('## Done when')[2].split('\n## ', 1)[0]
+        for clause in ('Stop once', 'cited evidence', 'unknowns',
+                       'exhaustive repository inventory'):
+            self.assertIn(clause, done_when)
+
+        output = body.partition('## Output')[2].split('\n## ', 1)[0]
+        self.assertEqual(1, output.count('Lead with'))
+        for field in ('`Scope and revision`', '`Configuration`'):
+            self.assertIn(field, output)
+
+        taxonomy = json.loads((ROOT / 'catalog/skills.json').read_text())['skills']
+        record = next(row for row in taxonomy if row['skill'] == 'explain-codebase')
+        for companion in ('design-module-interface', 'investigate-design-rationale',
+                          'model-domain-vocabulary', 'plan-change',
+                          'review-context-evidence'):
+            self.assertIn(companion, record['composes_with'])
+
+    def test_explain_codebase_context_map_contract(self) -> None:
+        text = (ROOT / 'skills/explain-codebase/references/context-map.md').read_text()
+        self.assertLessEqual(len(text.splitlines()), 100)
+        normalized = ' '.join(text.split())
+        for clause in ('staged (index)', 'working-tree', 'untracked', 'deleted',
+                       '`discovered`', '`executed`', '`unavailable`',
+                       'discovered command is not a result',
+                       'Return the map in the answer by default.',
+                       'recursive README files', 'edit `AGENTS.md`',
+                       'mirror every', 'diagram labels inert',
+                       'reread triggers', 'source revision', 'configuration',
+                       'contract', 'ownership'):
+            self.assertIn(clause, normalized)
+        for field in ('`Snapshot`', '`Components and state owners`',
+                      '`Edges and evidence`', '`Check commands and status`',
+                      '`Unknowns and reread triggers`'):
+            self.assertIn(f'| {field} |', text)
 
     def test_improvement_analysis_is_conditional_and_read_only(self) -> None:
         body = (ROOT / 'skills/explain-codebase/SKILL.md').read_text()

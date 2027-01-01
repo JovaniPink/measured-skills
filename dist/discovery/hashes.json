@@ -1,8 +1,8 @@
 {
-  "dist/discovery/search.js": "ea34a4928bc8078dd10a5c1dd141cd2f86a735bd1800f40078f940d1464ded1a",
-  "dist/discovery/catalog.json": "f4b5761b5072cbc66de42abcdca24315379175d4e3fc2766c9f44e5127b3a52a",
-  "dist/discovery/guide.md": "b0c86e2eeda27f49f4b8d7b4d7028c922b638dca9ba760dc1463cd7de8032d3d",
-  "dist/discovery/index.html": "516f85b02afaccbd76c19efc949f58f8bac2e52bc9536552fd0259a3b75ead96",
+  "dist/discovery/search.js": "4f23dbcf101c29bcdd36a5b0e0beb5721469ed2403b156f0acc981bc50aee2dc",
+  "dist/discovery/catalog.json": "a06a0e7271d176a3dc9864155c8d728d99cbf844181636d8051acd4b3b225fc9",
+  "dist/discovery/guide.md": "6633126fd4c9581d34f564cae5288d4225e0c8eb881df09d0031256e9ddce240",
+  "dist/discovery/index.html": "e8a4f29d6668ab6340da98532d12de5c6410892f1e002f6acd5a7c69ec1fac20",
   "skills/choose-workflow/references/workflow-index.md": "76cc224543fa616e29158693ed143b2fb54ea7b19f34a939ab90a280240e80eb",
   "docs/skill-catalog-reader-guide.md": "1dd104e84080f6f83c6eec861d0fbf3f49d189b9d541e043d2a05037cfd88074"
 }
