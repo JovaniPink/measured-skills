@@ -57,7 +57,7 @@ uses this mode. Keep changed or unavailable sources visible; an offline pass or
 a green catalog job does not clear an online freshness hold. This distinction
 does not change the existing freshness policy or authorize pin replacement.
 
-The review age is 90 days from `reviewed_on`, which is now 2026-11-05. The offline check, and so `scripts/validate.py` and CI, fails from 2027-02-04 unless a new review advances that date.
+The review age is 90 days from `reviewed_on`, which is now 2026-12-31. The offline check, and so `scripts/validate.py` and CI, fails from 2027-04-01 unless a new review advances that date.
 
 Content hashes cover complete document bytes after declared HTTP content decoding.
 The fetcher requests identity encoding and also decodes gzip when the publisher

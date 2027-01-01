@@ -9,6 +9,13 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 PR106_BASE = '6b6022ce53cedbba1614e96c44a9db8e8cb1ecfd'
+# Where the PR 106 ledger's pins and reviews ended up. Later re-reviews move the
+# live files, so the historical checks read this revision instead.
+PR106_REVIEWED = 'c5d1429e675eaced9dc0dc380a0a270753892ce0'
+
+
+def _at(revision: str, path: str) -> bytes:
+    return subprocess.check_output(['git', 'show', revision + ':' + path], cwd=ROOT)
 
 
 class NovemberSourceCloseoutTests(unittest.TestCase):
@@ -31,7 +38,7 @@ class NovemberSourceCloseoutTests(unittest.TestCase):
         self.assertEqual(changed, {r['source_url'] for r in ledger['records']})
         late = [r for r in reports['intermediate_report']['records'] if r['result'] != 'pass']
         self.assertEqual(['https://genai.owasp.org/wp-json/wp/v2/pages/50812'], [r['source_url'] for r in late])
-        reviews = json.loads((ROOT / 'catalog/upstream-reviews.json').read_text())['reviews']
+        reviews = json.loads(_at(PR106_BASE, 'catalog/upstream-reviews.json'))['reviews']
         affected = {r['url']: r['affected_skills'] for r in reviews}
         for record in ledger['records']:
             old, new = record['before_pin'], record['after_pin']
@@ -66,7 +73,7 @@ class NovemberSourceCloseoutTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256(baseline).hexdigest(), ledger['pins_before_sha256'])
         expected = json.loads(baseline)
         pins = {r['source_url']: r for r in expected['sources']}
-        reviews = {r['url']: r for r in json.loads((ROOT / 'catalog/upstream-reviews.json').read_bytes())['reviews']}
+        reviews = {r['url']: r for r in json.loads(_at(PR106_REVIEWED, 'catalog/upstream-reviews.json'))['reviews']}
         records = ledger['records']
         self.assertEqual(5, len(records))
         self.assertEqual(5, len({r['source_url'] for r in records}))
@@ -87,6 +94,6 @@ class NovemberSourceCloseoutTests(unittest.TestCase):
                 self.assertEqual((row['marker_kind'], row['reviewed_value']),
                                  (observation['marker_kind'], observation['marker_value']))
             pin.update(marker_kind=row['marker_kind'], marker_value=row['reviewed_value'])
-        live = (ROOT / 'catalog/upstream-pins.json').read_bytes()
-        self.assertEqual(expected, json.loads(live))
-        self.assertEqual(hashlib.sha256(live).hexdigest(), ledger['pins_after_sha256'])
+        reviewed = _at(PR106_REVIEWED, 'catalog/upstream-pins.json')
+        self.assertEqual(expected, json.loads(reviewed))
+        self.assertEqual(hashlib.sha256(reviewed).hexdigest(), ledger['pins_after_sha256'])

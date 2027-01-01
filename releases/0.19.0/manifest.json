@@ -1,8 +1,8 @@
 {
   "$schema": "../manifest-schema.json",
   "catalog_version": "0.19.0",
-  "source_commit": "c5d1429e675eaced9dc0dc380a0a270753892ce0",
-  "created_on": "2026-11-27",
+  "source_commit": "f80372c837c8d0d1890333f73ed285b714eae531",
+  "created_on": "2026-12-31",
   "artifacts": [
     {
       "kind": "file",
@@ -72,12 +72,12 @@
     {
       "kind": "file",
       "path": "catalog/upstream-pins.json",
-      "sha256": "685f49e90e23631b3225cf53829c39d7c766c7ca38b3bcb50e0eaf8e1ea55890"
+      "sha256": "226ac54c87644d32cc2e90b290c01bfcaf52c73d96680299cd29182666dbe9d0"
     },
     {
       "kind": "file",
       "path": "catalog/upstream-reviews.json",
-      "sha256": "4667d832b2704f0627a058d9f321d64adfee926e15ab75faee3c5c508ad6487f"
+      "sha256": "589bb5f3a9dcf9450a2ed68f226326470b06224891c11a73dde908f9f2eaed71"
     },
     {
       "kind": "file",
