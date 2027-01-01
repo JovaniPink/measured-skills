@@ -5,11 +5,11 @@
     "revision": "33abe1bcfcb6e66e0cc00e14b2d7744b6d76a052",
     "closed_ledger": "docs/audits/post-acceptance-delta-2026-10-20.json"
   },
-  "reviewed_on": "2026-12-16",
+  "reviewed_on": "2026-12-31",
   "status": "scoped_technical_delta_review",
   "reviewer": "Codex-assisted technical review",
   "new_maintainer_acceptance": false,
-  "review_method": "One ledger per release, by the maintainer ruling of December 15, 2026. This ledger records every file that changed after the v0.19.0 tag; before hashes come from that commit. The previous ledger closed at the tag with its tag bytes and accounts for the tagged tree from the accepted 0.18 payload; it stays as the record of that span. Review notes written after the tag moved here unchanged. December 10, 2026. Compared the architecture proposal and follow-up with 8f13c329. Reviewed the two earlier Python selector edits against 33abe1bc for file accounting only. Checked original public guidance, incubator drafts, synthetic data, proposed answer keys and offline code. No change to CI, hash policy, release scope or maintainer acceptance. Hosted dependency compatibility and candidate behavior remain open. December 11, 2026. Restored the two workflow selectors to the reviewed Python 3.12 configuration and corresponding change records. Locked versions, hashes and release artifacts are unchanged. Reviewed the original visual explanation guide, incubator draft, synthetic views, offline generator, tests and related links for expression, provenance and scope. No new maintainer acceptance, behavior measurement or skill promotion. Check the scoped distribution walkthrough against pinned project sources and the packaged index. Retain existing release scope and accepted payload. Verify common Python indentation in walkthrough excerpts. December 12, 2026. Froze the visualize-code-change draft for the 0.20 comparison: skill folder, version, in-folder reference extracted word for word from the shared guide, and tests binding both. No promotion, model run or maintainer acceptance. Later on December 12, 2026: added the draft's roadmap track and linked it from the incubator README. The draft text and its reference are unchanged. December 15, 2026. Added standard-library delta-ledger check, stats, and mechanical hash-sync script with unit tests. Existing per-file reviews, generated packages, skills, and maintainer acceptance remain unchanged. December 15, 2026. Registered Study 2 for the visual review kit before any run; the draft text and its reference are unchanged. December 16, 2026. Updated prompting, review, systems, editorial-style, research, study-prep, and validation-evidence docs in original project voice, removed third-party personal names, blogs, forum links, and paper attributions across project docs, added documentation originality guard tests, and recorded December 16 official vendor prompting shifts. No skill, plugin, ZIP, discovery, or maintainer-acceptance change.",
+  "review_method": "One ledger per release, by the maintainer ruling of December 15, 2026. This ledger records every file that changed after the v0.19.0 tag; before hashes come from that commit. The previous ledger closed at the tag with its tag bytes and accounts for the tagged tree from the accepted 0.18 payload; it stays as the record of that span. Review notes written after the tag moved here unchanged. December 10, 2026. Compared the architecture proposal and follow-up with 8f13c329. Reviewed the two earlier Python selector edits against 33abe1bc for file accounting only. Checked original public guidance, incubator drafts, synthetic data, proposed answer keys and offline code. No change to CI, hash policy, release scope or maintainer acceptance. Hosted dependency compatibility and candidate behavior remain open. December 11, 2026. Restored the two workflow selectors to the reviewed Python 3.12 configuration and corresponding change records. Locked versions, hashes and release artifacts are unchanged. Reviewed the original visual explanation guide, incubator draft, synthetic views, offline generator, tests and related links for expression, provenance and scope. No new maintainer acceptance, behavior measurement or skill promotion. Check the scoped distribution walkthrough against pinned project sources and the packaged index. Retain existing release scope and accepted payload. Verify common Python indentation in walkthrough excerpts. December 12, 2026. Froze the visualize-code-change draft for the 0.20 comparison: skill folder, version, in-folder reference extracted word for word from the shared guide, and tests binding both. No promotion, model run or maintainer acceptance. Later on December 12, 2026: added the draft's roadmap track and linked it from the incubator README. The draft text and its reference are unchanged. December 15, 2026. Added standard-library delta-ledger check, stats, and mechanical hash-sync script with unit tests. Existing per-file reviews, generated packages, skills, and maintainer acceptance remain unchanged. December 15, 2026. Registered Study 2 for the visual review kit before any run; the draft text and its reference are unchanged. December 16, 2026. Updated prompting, review, systems, editorial-style, research, study-prep, and validation-evidence docs in original project voice, removed third-party personal names, blogs, forum links, and paper attributions across project docs, added documentation originality guard tests, and recorded December 16 official vendor prompting shifts. No skill, plugin, ZIP, discovery, or maintainer-acceptance change. December 31, 2026. One Claude session compared the 47 sources that failed the online check with retained earlier copies and two matching captures, repinned them and recorded the evidence. No second review, skill change or new maintainer acceptance.",
   "limits": "This records the delta review required by the accepted contract; it is not a new maintainer acceptance, independent legal review, independent human grading, catalog qualification, or release authorization. Credible conflicting expression/licensing evidence reopens the affected scope.",
   "self_exclusion": "This ledger is excluded from its own payload hashes. The closed ledger and every other path at the release commit are part of the baseline, so any later change to them needs an entry here.",
   "changes": {
@@ -392,6 +392,41 @@
       "before_sha256": "69d895731cd06a318817fccf40fd119d979a5d0158ddc3ced093429f967487df",
       "after_sha256": "3013c26806dc6e3c8520b012dd4c2982588f6a674a7f940ec37aabe64b642e2a",
       "expression_and_license_review": "December 31, 2026. Original project tooling and test changes: read release-manifest source bytes in one batch, and point historical source-review checks at their reviewed revisions so a later re-review can pass. No third-party expression added."
+    },
+    "catalog/upstream-pins.json": {
+      "before_sha256": "685f49e90e23631b3225cf53829c39d7c766c7ca38b3bcb50e0eaf8e1ea55890",
+      "after_sha256": "226ac54c87644d32cc2e90b290c01bfcaf52c73d96680299cd29182666dbe9d0",
+      "expression_and_license_review": "Reviewed December 31, 2026 for the dated source re-review: repinned fingerprints, appended original findings, the audit record, both online check reports and the review-window date. Page bodies are not committed. No skill, plugin, ZIP, discovery or maintainer-acceptance change."
+    },
+    "catalog/upstream-reviews.json": {
+      "before_sha256": "4667d832b2704f0627a058d9f321d64adfee926e15ab75faee3c5c508ad6487f",
+      "after_sha256": "589bb5f3a9dcf9450a2ed68f226326470b06224891c11a73dde908f9f2eaed71",
+      "expression_and_license_review": "Reviewed December 31, 2026 for the dated source re-review: repinned fingerprints, appended original findings, the audit record, both online check reports and the review-window date. Page bodies are not committed. No skill, plugin, ZIP, discovery or maintainer-acceptance change."
+    },
+    "docs/audits/source-check-final-2026-12-31.json": {
+      "before_sha256": null,
+      "after_sha256": "fa9b962e85f671f64c754ed5e46224ed1a4afb88b22b2003fb7cb43427828dc0",
+      "expression_and_license_review": "Reviewed December 31, 2026 for the dated source re-review: repinned fingerprints, appended original findings, the audit record, both online check reports and the review-window date. Page bodies are not committed. No skill, plugin, ZIP, discovery or maintainer-acceptance change."
+    },
+    "docs/audits/source-check-initial-2026-12-31.json": {
+      "before_sha256": null,
+      "after_sha256": "36891a84059a6060ea6e3c4d914c944b72ef216761eb769296f72dc2db0ba80f",
+      "expression_and_license_review": "Reviewed December 31, 2026 for the dated source re-review: repinned fingerprints, appended original findings, the audit record, both online check reports and the review-window date. Page bodies are not committed. No skill, plugin, ZIP, discovery or maintainer-acceptance change."
+    },
+    "docs/audits/source-review-2026-12-31.json": {
+      "before_sha256": null,
+      "after_sha256": "0927c3f27c2199b18f165218df4a7f66066d4f1b52e2e556e62f22dab5c44390",
+      "expression_and_license_review": "Reviewed December 31, 2026 for the dated source re-review: repinned fingerprints, appended original findings, the audit record, both online check reports and the review-window date. Page bodies are not committed. No skill, plugin, ZIP, discovery or maintainer-acceptance change."
+    },
+    "docs/testing.md": {
+      "before_sha256": "1dae09999c8fc536c6c046bfcb30617b9948bfe339cc3b9fd3a7b6a81ea31f59",
+      "after_sha256": "742bae7553367f1f3acc61390f4e809c316120dd2a3887aa28768c36ed4c64d4",
+      "expression_and_license_review": "Reviewed December 31, 2026 for the dated source re-review: repinned fingerprints, appended original findings, the audit record, both online check reports and the review-window date. Page bodies are not committed. No skill, plugin, ZIP, discovery or maintainer-acceptance change."
+    },
+    "releases/0.19.0/manifest.json": {
+      "before_sha256": "d7a51da9b59ec68ed97d8c7c4aa7d86bf4b1992def52f633756000d7505ae4b9",
+      "after_sha256": "7373af01095d02f488b8707f85115793c2d153b7481f1b74a52d2dd6962d0226",
+      "expression_and_license_review": "Rebuilt December 31, 2026 for the dated source re-review. Only the two upstream catalog artifact hashes, the source commit and the creation date change. Plugin, ZIP and discovery bytes are unchanged."
     }
   }
 }

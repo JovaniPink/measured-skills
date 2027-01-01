@@ -1,0 +1,471 @@
+{
+  "catalog_version": "0.19.0",
+  "checked_on": "2026-12-31",
+  "online": true,
+  "result": "fail",
+  "records": [
+    {
+      "source_url": "https://a2a-protocol.org/v1.0.0/specification/",
+      "expected_marker": "content-sha256:f5d15f00006b7e25b8a3a2766b309b661fff36dbd4330933ed61bfc8d435f05b",
+      "observed_marker": "content-sha256:f5d15f00006b7e25b8a3a2766b309b661fff36dbd4330933ed61bfc8d435f05b",
+      "result": "pass"
+    },
+    {
+      "source_url": "https://adk-labs.github.io/adk-docs/",
+      "expected_marker": "content-sha256:6ff8fbbc53cffff74b285eab19f9d0ad0b1114fad13832e855dc3cab7819334d",
+      "observed_marker": "content-sha256:6ff8fbbc53cffff74b285eab19f9d0ad0b1114fad13832e855dc3cab7819334d",
+      "result": "pass"
+    },
+    {
+      "source_url": "https://adk-labs.github.io/adk-docs/safety/",
+      "expected_marker": "content-sha256:cd09fd8d948e870dab6e41bbc4685566f0b226e97d3bd447cb2c531b1c2087c2",
+      "observed_marker": "content-sha256:cd09fd8d948e870dab6e41bbc4685566f0b226e97d3bd447cb2c531b1c2087c2",
+      "result": "pass"
+    },
+    {
+      "source_url": "https://adk-labs.github.io/adk-docs/sessions/",
+      "expected_marker": "content-sha256:ac1e141f8123bd1a3eda68c876f1e3d77a12df48c97cd84d6bf65534de3edd1c",
+      "observed_marker": "content-sha256:ac1e141f8123bd1a3eda68c876f1e3d77a12df48c97cd84d6bf65534de3edd1c",
+      "result": "pass"
+    },
+    {
+      "source_url": "https://agent-plugins.org/specification",
+      "expected_marker": "etag:\"11838183e656f67c5343e7c4128600f2\"",
+      "observed_marker": "etag:\"f556bd53c896fd43055b62fd9718192b\"",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://agentskills.io/specification",
+      "expected_marker": "content-sha256:4cd22e9cd58ca852ce77cd94ceafcce92ad477544b3b13c446096187e60f2432",
+      "observed_marker": "content-sha256:d6a5d30b7598eb91cf96aa75b7b7e8c4a29147182db2f60ac666abeda102a7d3",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://ai.google.dev/gemini-api/docs/agents.md.txt",
+      "expected_marker": "content-sha256:8e0417439cf7313c81f4b5652047adbf9d8fba6f89275bcb52b8fc7af64f6f35",
+      "observed_marker": "content-sha256:93f93c595e9e4c85c66801b97c8751403805eaf042935c738ec6376d56505c36",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://ai.google.dev/gemini-api/docs/latest-model.md.txt",
+      "expected_marker": "content-sha256:29747bc7f75ac709525539f5c97c4e4c3e559f81ffd75d4b84ba363918e6f776",
+      "observed_marker": "content-sha256:f54030963b375d63fbea4f089e741c38607c8ebf0122a4f9213adb43d9f719c6",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://airc.nist.gov/",
+      "expected_marker": "normalized-content-sha256:a10065ab3cecf5e2e23824105b61913546f4121ea5bbdd77d027320bf79bf23e",
+      "observed_marker": "normalized-content-sha256:ccd58ba836cd6ce4e30d2019aba7a678c4852225e020232b32b072440e4b619e",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html",
+      "expected_marker": "etag:\"17496a7be7c5ebef88e9dc80c952f35a\"",
+      "observed_marker": "etag:\"9c83de3b78055a50be7604e9a730660c\"",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://antigravity.google/docs/cli/headless.md",
+      "expected_marker": "content-sha256:6e07596ffb50fb4b475380bf016fb719500467196972746061b841979febecbe",
+      "observed_marker": "content-sha256:adf52b74b88e05fe730642d1782b16494b63c123eaeb4c55cae71d3bd996cebb",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://antigravity.google/docs/plugins.md",
+      "expected_marker": "content-sha256:a6ce5caa3bdaae7627b10221f7b464a0f81f3e1cdd0ecc283878afe715298d96",
+      "observed_marker": "content-sha256:f56a09a4fd5845414f02f62d90e9e6c3a91aae3b506a66d7cfd1b8f4735611f0",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://antigravity.google/docs/sdk/overview.md",
+      "expected_marker": "content-sha256:6fb4afa9b3fb938f7fa38ecdb0a436a41dcf48e177c6601c98bf462eb3479b38",
+      "observed_marker": "content-sha256:a26e47c5fabc80e0b632405b4b8a12da211ab741852c55554a016834331566d9",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://antigravity.google/docs/skills.md",
+      "expected_marker": "content-sha256:db3d1d4f7e01a1f33cd53e3fc9027527a2123ae81b5bf63efcf533e305b9cfdc",
+      "observed_marker": "content-sha256:717761b0b9f4f00bc468de60c1082e34aca0e9a37500ba7873eba1a1b0220ed4",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://developer.apple.com/documentation/xcode/gathering-information-about-memory-use.md",
+      "expected_marker": "content-sha256:85f785f00741d67f386a4fc70056f5e1c2f0ba5ee8ad7bd4e4270272a604e421",
+      "observed_marker": "content-sha256:85f785f00741d67f386a4fc70056f5e1c2f0ba5ee8ad7bd4e4270272a604e421",
+      "result": "pass"
+    },
+    {
+      "source_url": "https://developer.apple.com/documentation/xcode/understanding-and-improving-swiftui-performance.md",
+      "expected_marker": "content-sha256:10c91224352ebdb11060e1029c7d03c6c9dc14257138678ebe55e6cace96f7b3",
+      "observed_marker": "content-sha256:10c91224352ebdb11060e1029c7d03c6c9dc14257138678ebe55e6cace96f7b3",
+      "result": "pass"
+    },
+    {
+      "source_url": "https://developer.apple.com/tutorials/data/documentation/swiftdata/modelactor.json",
+      "expected_marker": "content-sha256:c7e203eeacfd855c82e403e2f322f32e1119b127bf708dbe899641b1bc141a6f",
+      "observed_marker": "content-sha256:c7e203eeacfd855c82e403e2f322f32e1119b127bf708dbe899641b1bc141a6f",
+      "result": "pass"
+    },
+    {
+      "source_url": "https://developer.apple.com/tutorials/data/documentation/swiftui/managing-model-data-in-your-app.json",
+      "expected_marker": "content-sha256:68c4a1c0c07da76b234eba7a2ca9683aa2c2bc70b714864f3f78efb743f098dc",
+      "observed_marker": "content-sha256:68c4a1c0c07da76b234eba7a2ca9683aa2c2bc70b714864f3f78efb743f098dc",
+      "result": "pass"
+    },
+    {
+      "source_url": "https://developer.apple.com/tutorials/data/documentation/testing/migratingfromxctest.json",
+      "expected_marker": "content-sha256:f5d35aa467fc1affb984b2799e3a59d020172417e992d144ab797c488a1ae347",
+      "observed_marker": "content-sha256:f5d35aa467fc1affb984b2799e3a59d020172417e992d144ab797c488a1ae347",
+      "result": "pass"
+    },
+    {
+      "source_url": "https://developer.hashicorp.com/terraform/language",
+      "expected_marker": "etag:\"4778062552b0be0dc6bb2f64646b698f\"",
+      "observed_marker": "etag:\"hbv1dy01jg4rq8\"",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://developers.googleblog.com/agents-cli-in-agent-platform-create-to-production-in-one-cli/",
+      "expected_marker": "normalized-content-sha256:ed5ab698e5444ae46d5506e805b75b970d483bce3aa16c18ae9f565166bb62a9",
+      "observed_marker": "normalized-content-sha256:1529d7b1294ffc4ad6315be150c4b06324fbc929c757df74cd3dca6bf224abc3",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/",
+      "expected_marker": "normalized-content-sha256:3467433ccf11b942e38bf73bea6febdf97ca416f551009eb1aebc3791884a7e0",
+      "observed_marker": "normalized-content-sha256:b03883488af6e4b176481e9edd726a23a8ae9494f6dc198c5922528e340e2ef5",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://developers.openai.com/api/docs/guides/prompt-engineering.md",
+      "expected_marker": "content-sha256:ed60eff7670e1c2a1b111843eacac730e696f78713c85e7ea9f9573b5dee3c2f",
+      "observed_marker": "content-sha256:c6346dee048d95b8a2c1e71cb114d7198b8b64f8d20338dac3b03fc06ba18f0d",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://docs.cloud.google.com/bigquery/docs/best-practices-performance-compute",
+      "expected_marker": "last-modified:Tue, 10 Nov 2026 21:02:15 GMT",
+      "observed_marker": "last-modified:Tue, 29 Dec 2026 17:53:39 GMT",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://docs.cloud.google.com/data-agent-kit/overview",
+      "expected_marker": "last-modified:Tue, 10 Nov 2026 21:02:15 GMT",
+      "observed_marker": "last-modified:Thu, 10 Dec 2026 18:02:47 GMT",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://docs.cloud.google.com/dataflow/docs/concepts/exactly-once",
+      "expected_marker": "last-modified:Tue, 10 Nov 2026 21:02:15 GMT",
+      "observed_marker": "last-modified:Mon, 28 Dec 2026 15:21:16 GMT",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://docs.cloud.google.com/dataform/docs/create-tables",
+      "expected_marker": "last-modified:Tue, 10 Nov 2026 21:02:15 GMT",
+      "observed_marker": "last-modified:Thu, 10 Dec 2026 18:02:47 GMT",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/overview",
+      "expected_marker": "last-modified:Fri, 20 Nov 2026 00:22:04 GMT",
+      "observed_marker": "last-modified:Wed, 23 Dec 2026 17:53:48 GMT",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-version-lists",
+      "expected_marker": "last-modified:Tue, 24 Nov 2026 05:39:10 GMT",
+      "observed_marker": "last-modified:Wed, 30 Dec 2026 20:27:51 GMT",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://docs.cloud.google.com/storage/docs/metadata",
+      "expected_marker": "last-modified:Tue, 17 Nov 2026 20:11:09 GMT",
+      "observed_marker": "last-modified:Thu, 17 Dec 2026 20:47:30 GMT",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://docs.getdbt.com/docs/build/incremental-models.md",
+      "expected_marker": "content-sha256:ca78829394c5bb0752771a0ff3f304056f0653c1f1304638d2750520d72e56bb",
+      "observed_marker": "content-sha256:bf3e1d04458d836f76ab5670558d6befcb2b9d52bba65af2f8dd1203b48ce5f1",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://docs.github.com/en/pull-requests/reference/pull-request-reviews.md",
+      "expected_marker": "content-sha256:96ec4e47ff85e07eaa79d6776a05d31102338b7c9b5b3b0f27c26852783a2dc3",
+      "observed_marker": "content-sha256:96ec4e47ff85e07eaa79d6776a05d31102338b7c9b5b3b0f27c26852783a2dc3",
+      "result": "pass"
+    },
+    {
+      "source_url": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html",
+      "expected_marker": "last-modified:Sun, 05 Apr 2026 14:01:15 GMT",
+      "observed_marker": "last-modified:Sun, 05 Apr 2026 14:01:15 GMT",
+      "result": "pass"
+    },
+    {
+      "source_url": "https://docs.spring.io/spring-boot/",
+      "expected_marker": "last-modified:Fri, 27 Nov 2026 10:18:22 GMT",
+      "observed_marker": "last-modified:Wed, 30 Dec 2026 09:25:55 GMT",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://docs.swift.org/latest/data/documentation.json",
+      "expected_marker": "content-sha256:3d33ee89ce68cfed0894801a83c7937802f8705f4061aaec29a49a479fd71ee7",
+      "observed_marker": "content-sha256:373d32852d04ffd0c9da4d5a125369017780324075cc322ab063bd4a3068261c",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://docs.swift.org/latest/documentation/",
+      "expected_marker": "content-sha256:9acbe722f571acba4b5b9a5063cd297f4186a17a4de316d1d5657a345fe2c9dd",
+      "observed_marker": "content-sha256:9acbe722f571acba4b5b9a5063cd297f4186a17a4de316d1d5657a345fe2c9dd",
+      "result": "pass"
+    },
+    {
+      "source_url": "https://experienceleague.adobe.com/en/docs/experience-manager",
+      "expected_marker": "last-modified:Wed, 18 Nov 2026 14:22:53 GMT",
+      "observed_marker": "last-modified:Tue, 15 Dec 2026 14:57:13 GMT",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://genai.owasp.org/wp-json/wp/v2/llmrisk/254",
+      "expected_marker": "content-sha256:9d4c62198e38f9f6426568ba43c8f36d7f800769c222cb6fdfc042937f3cc86b",
+      "observed_marker": "content-sha256:52973bf5bba5c99d6f76dfa52f5a7647442b0f6e858ff7d794104cc69e399bab",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://genai.owasp.org/wp-json/wp/v2/pages/50812",
+      "expected_marker": "normalized-content-sha256:5cc780080a660b60c9bf5b5f59adf0a16c8e61ba8ba8ba6fbbac967ccbac1328",
+      "observed_marker": "normalized-content-sha256:1161b230c74a5533ae1b0ec9e425c0ce6935cc074b6079160493084550c13483",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://git-scm.com/docs/git-merge",
+      "expected_marker": "last-modified:Thu, 26 Nov 2026 04:34:49 GMT",
+      "observed_marker": "last-modified:Thu, 31 Dec 2026 04:35:30 GMT",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://git-scm.com/docs/git-worktree",
+      "expected_marker": "content-sha256:068bf150dcb4b6a138a039b6978999e1df4d04f892c34c90c3334152dcf4d292",
+      "observed_marker": "content-sha256:b8e34fc1efffa8e0671fbc5b3a38c1082589d52418e2bb970b2d5559ee74888e",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://go.dev/doc/",
+      "expected_marker": "content-sha256:63b6d9acdfd3759cbd0ed7547f1c44fd62a5aeb8fd70ad9cf7ea0c70c1d0a509",
+      "observed_marker": "content-sha256:63b6d9acdfd3759cbd0ed7547f1c44fd62a5aeb8fd70ad9cf7ea0c70c1d0a509",
+      "result": "pass"
+    },
+    {
+      "source_url": "https://learn.chatgpt.com/docs/agent-configuration/subagents.md",
+      "expected_marker": "content-sha256:cd2b9d3a74eff357c4bc58dd6c58498c6b8f1291200309292b4e34d2c74dfa39",
+      "observed_marker": "content-sha256:baccaf46d742b71e6c5fce89f3eb0d3d9769f4542dd84c5687fa470454561bb2",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://learn.microsoft.com/en-us/dotnet/",
+      "expected_marker": "etag:\"cGtD0UT5dESPOlkT2j+Lx/L4wpw=\"",
+      "observed_marker": "etag:\"eBPXn11OXyUaN4b3Z6Wl/+MI148=\"",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://martinfowler.com/bliki/DefinitionOfRefactoring.html",
+      "expected_marker": "content-sha256:6a7c69baf0f86febf7114a26fd2504cb362a796f1402a159e3320df4d2eda0a4",
+      "observed_marker": "content-sha256:6a7c69baf0f86febf7114a26fd2504cb362a796f1402a159e3320df4d2eda0a4",
+      "result": "pass"
+    },
+    {
+      "source_url": "https://nextjs.org/docs/app/guides/ai-agents.md",
+      "expected_marker": "content-sha256:b0586577009083e7ad24bdbb9e6c7570c6a05b9af92be43dd220ac315bda7b22",
+      "observed_marker": "content-sha256:121045ba37f2725bb0b9c8a882018c5e657bd7b1d2b622f523b1bc63a1b8c0f1",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://nextjs.org/docs/app/guides/authentication.md",
+      "expected_marker": "content-sha256:f4608252c172e3e104a8c5339b06abba629945afc16184f7b749fdc688e17e3a",
+      "observed_marker": "content-sha256:5294b950dabf967e6b0f953a961ee89b6b12bb2e3cab52d252939fecb697787c",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://nextjs.org/docs/app/guides/upgrading/version-16",
+      "expected_marker": "content-sha256:03bacca672adf7bf1a96ed8d3eeea9ded09b0e581425fd5e54ef58b0dbbdc3cc",
+      "observed_marker": "content-sha256:7b5c606e1d884ba797784c14be6d9559ed06eec7bd165b84213cb3bbc1c06e2b",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://opentelemetry.io/docs/concepts/signals/",
+      "expected_marker": "normalized-content-sha256:c8e91faa8163ab8b93e175614ea7507d92bf19df7c1985ce9026b35f803184ae",
+      "observed_marker": "normalized-content-sha256:0626f7fa0baeca68ccb7feb342aefdba7d3f7fb82bc571b4991f6e1e46a56ee8",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+      "expected_marker": "content-sha256:f10184ae3290220ecbb2463bb484332da856ef725123b5e4819b3e32339cccf3",
+      "observed_marker": "content-sha256:fd3fbd64a7aa86fa805da9d849c1170efcb49f6834ee35364b6ea1bc1f7faad1",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://raw.githubusercontent.com/OWASP/ASVS/master/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json",
+      "expected_marker": "content-sha256:bcdbec214d70abcfad9284a31d4f9e5134305831d628aad3aa85d7e26626cb35",
+      "observed_marker": "content-sha256:bcdbec214d70abcfad9284a31d4f9e5134305831d628aad3aa85d7e26626cb35",
+      "result": "pass"
+    },
+    {
+      "source_url": "https://raw.githubusercontent.com/python/cpython/3.15/Doc/contents.rst",
+      "expected_marker": "content-sha256:6d973f2c8d0ce0be153f0bcc88aea8018e30e06e0de044e52c6d9abf32c11adc",
+      "observed_marker": "content-sha256:71c68ec0d8bf9e82f62514defed7172ad886dde71ef083235cb1708bc9952207",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://raw.githubusercontent.com/python/cpython/3.15/Doc/library/unittest.rst",
+      "expected_marker": "content-sha256:4ee87268dff189a34a57536b7133fd841fee511ef66480ff5021ea593c8e155b",
+      "observed_marker": "content-sha256:4ee87268dff189a34a57536b7133fd841fee511ef66480ff5021ea593c8e155b",
+      "result": "pass"
+    },
+    {
+      "source_url": "https://react.dev/learn/you-might-not-need-an-effect",
+      "expected_marker": "content-sha256:f8a777fb647f2d7b50f80d7a0f0cae86addb2cf7804258fed2c2fb30c724b543",
+      "observed_marker": "content-sha256:793a48044c3147fac04445895a66a9fb17b4fcd095b55d4c9912e0ecccf2bbc6",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://slsa.dev/spec/v1.2/provenance",
+      "expected_marker": "etag:\"404df5e45085af8c862d3388dd7f8529-ssl\"",
+      "observed_marker": "etag:\"0a17299183752778279751157ab9cb67-ssl\"",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://spark.apache.org/docs/latest/sql-performance-tuning.html",
+      "expected_marker": "etag:\"11ccb-65f10a0e6ceae\"",
+      "observed_marker": "etag:\"11ccb-65f10a0e6ceae\"",
+      "result": "pass"
+    },
+    {
+      "source_url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+      "expected_marker": "last-modified:Thu, 08 Oct 2026 04:48:00 GMT",
+      "observed_marker": "last-modified:Thu, 08 Oct 2026 04:48:00 GMT",
+      "result": "pass"
+    },
+    {
+      "source_url": "https://sre.google/sre-book/postmortem-culture/",
+      "expected_marker": "last-modified:Thu, 08 Oct 2026 04:48:00 GMT",
+      "observed_marker": "last-modified:Thu, 08 Oct 2026 04:48:00 GMT",
+      "result": "pass"
+    },
+    {
+      "source_url": "https://trailhead.salesforce.com/content/learn/modules/apex_database/apex_database_intro",
+      "expected_marker": "normalized-content-sha256:f7640e4cb9674bdaa665f38c12ae4342945f4b74682c688be3e0a2d928a777f8",
+      "observed_marker": "normalized-content-sha256:1c966296afefb61780e1fcce37814dc0db75bfe9ef7b2368b6755a63fa2cd906",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://www.drupal.org/docs/develop",
+      "expected_marker": "normalized-content-sha256:910434d31cb07771a11da75b2f51e78f66b3131391ea4f356e08d7af084a9d33",
+      "observed_marker": "normalized-content-sha256:b19300247911b70fb1471aca87383cebf29f632c0e72c9b0aa62f3a166ea4318",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://www.postgresql.org/docs/18/sql-explain.html",
+      "expected_marker": "content-sha256:1d3ebccdf539c320a932deb65c54136f295dd1fc256f538fd0f230651dedf516",
+      "observed_marker": "content-sha256:72524058cf3f09cc35aae813728261c9086f40429249604f825b2717ed437e82",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://www.postgresql.org/docs/current/",
+      "expected_marker": "content-sha256:e37d3d655b704389087f789a2c6bace0f99619c960ef432cbfe5859ba32aafbc",
+      "observed_marker": "content-sha256:ccc114c6e9496fad23cb75f986074c0ae3a953717d49b901f043e4c46f15d8a0",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://www.rfc-editor.org/rfc/rfc9110.txt",
+      "expected_marker": "content-sha256:21c1cdce6ab0e5509b04d84a28000836c7a087cf786efe6f04877ebfff47232a",
+      "observed_marker": "content-sha256:21c1cdce6ab0e5509b04d84a28000836c7a087cf786efe6f04877ebfff47232a",
+      "result": "pass"
+    },
+    {
+      "source_url": "https://www.swift.org/swift-evolution/",
+      "expected_marker": "content-sha256:0fe0b43d54b2840d4b431baea9c9ea066c04ba56a4136f64dc06e3b45f3b7e86",
+      "observed_marker": "content-sha256:9bb555a229146a8d25a6944403d3d0a180c39a75b4c3cd93b9db13d0cc5ce7d5",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://www.typescriptlang.org/docs/",
+      "expected_marker": "content-sha256:0cf5d39dbda3cd48f105f76a9c77880c178fb4a6cbdddc8bcf433deb4fb0cf3a",
+      "observed_marker": "content-sha256:0f4240ccc8b4aa2e72d8dc2a917af75c7a7695a1188e5100da29fc494d0d7bb8",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://www.w3.org/TR/WCAG22/",
+      "expected_marker": "last-modified:Thu, 12 Dec 2024 10:36:22 GMT",
+      "observed_marker": "last-modified:Thu, 12 Dec 2024 10:36:22 GMT",
+      "result": "pass"
+    },
+    {
+      "source_url": "https://www.w3.org/TR/prov-n/",
+      "expected_marker": "last-modified:Mon, 02 Oct 2017 10:47:12 GMT",
+      "observed_marker": "last-modified:Mon, 02 Oct 2017 10:47:12 GMT",
+      "result": "pass"
+    },
+    {
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
+      "expected_marker": "last-modified:Thu, 03 Sep 2026 15:17:59 GMT",
+      "observed_marker": "last-modified:Thu, 03 Dec 2026 09:06:02 GMT",
+      "result": "changed"
+    },
+    {
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
+      "expected_marker": "last-modified:Fri, 06 Nov 2026 08:56:14 GMT",
+      "observed_marker": "last-modified:Thu, 03 Dec 2026 09:06:02 GMT",
+      "result": "changed"
+    }
+  ],
+  "errors": [
+    "upstream content changed: https://agent-plugins.org/specification",
+    "upstream content changed: https://agentskills.io/specification",
+    "upstream content changed: https://ai.google.dev/gemini-api/docs/agents.md.txt",
+    "upstream content changed: https://ai.google.dev/gemini-api/docs/latest-model.md.txt",
+    "upstream content changed: https://airc.nist.gov/",
+    "upstream content changed: https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html",
+    "upstream content changed: https://antigravity.google/docs/cli/headless.md",
+    "upstream content changed: https://antigravity.google/docs/plugins.md",
+    "upstream content changed: https://antigravity.google/docs/sdk/overview.md",
+    "upstream content changed: https://antigravity.google/docs/skills.md",
+    "upstream content changed: https://developer.hashicorp.com/terraform/language",
+    "upstream content changed: https://developers.googleblog.com/agents-cli-in-agent-platform-create-to-production-in-one-cli/",
+    "upstream content changed: https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/",
+    "upstream content changed: https://developers.openai.com/api/docs/guides/prompt-engineering.md",
+    "upstream content changed: https://docs.cloud.google.com/bigquery/docs/best-practices-performance-compute",
+    "upstream content changed: https://docs.cloud.google.com/data-agent-kit/overview",
+    "upstream content changed: https://docs.cloud.google.com/dataflow/docs/concepts/exactly-once",
+    "upstream content changed: https://docs.cloud.google.com/dataform/docs/create-tables",
+    "upstream content changed: https://docs.cloud.google.com/gemini-enterprise-agent-platform/overview",
+    "upstream content changed: https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-version-lists",
+    "upstream content changed: https://docs.cloud.google.com/storage/docs/metadata",
+    "upstream content changed: https://docs.getdbt.com/docs/build/incremental-models.md",
+    "upstream content changed: https://docs.spring.io/spring-boot/",
+    "upstream content changed: https://docs.swift.org/latest/data/documentation.json",
+    "upstream content changed: https://experienceleague.adobe.com/en/docs/experience-manager",
+    "upstream content changed: https://genai.owasp.org/wp-json/wp/v2/llmrisk/254",
+    "upstream content changed: https://genai.owasp.org/wp-json/wp/v2/pages/50812",
+    "upstream content changed: https://git-scm.com/docs/git-merge",
+    "upstream content changed: https://git-scm.com/docs/git-worktree",
+    "upstream content changed: https://learn.chatgpt.com/docs/agent-configuration/subagents.md",
+    "upstream content changed: https://learn.microsoft.com/en-us/dotnet/",
+    "upstream content changed: https://nextjs.org/docs/app/guides/ai-agents.md",
+    "upstream content changed: https://nextjs.org/docs/app/guides/authentication.md",
+    "upstream content changed: https://nextjs.org/docs/app/guides/upgrading/version-16",
+    "upstream content changed: https://opentelemetry.io/docs/concepts/signals/",
+    "upstream content changed: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+    "upstream content changed: https://raw.githubusercontent.com/python/cpython/3.15/Doc/contents.rst",
+    "upstream content changed: https://react.dev/learn/you-might-not-need-an-effect",
+    "upstream content changed: https://slsa.dev/spec/v1.2/provenance",
+    "upstream content changed: https://trailhead.salesforce.com/content/learn/modules/apex_database/apex_database_intro",
+    "upstream content changed: https://www.drupal.org/docs/develop",
+    "upstream content changed: https://www.postgresql.org/docs/18/sql-explain.html",
+    "upstream content changed: https://www.postgresql.org/docs/current/",
+    "upstream content changed: https://www.swift.org/swift-evolution/",
+    "upstream content changed: https://www.typescriptlang.org/docs/",
+    "upstream content changed: https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
+    "upstream content changed: https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html"
+  ]
+}

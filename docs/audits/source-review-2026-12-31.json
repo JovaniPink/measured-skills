@@ -1,0 +1,1821 @@
+{
+  "reviewed_on": "2026-12-31",
+  "reviewed_revision": "87ca137a2c5206897545b74f39f0032bffbf8e47",
+  "initial_report": "docs/audits/source-check-initial-2026-12-31.json",
+  "initial_report_sha256": "36891a84059a6060ea6e3c4d914c944b72ef216761eb769296f72dc2db0ba80f",
+  "final_report": "docs/audits/source-check-final-2026-12-31.json",
+  "final_report_sha256": "fa9b962e85f671f64c754ed5e46224ed1a4afb88b22b2003fb7cb43427828dc0",
+  "pins_before_sha256": "685f49e90e23631b3225cf53829c39d7c766c7ca38b3bcb50e0eaf8e1ea55890",
+  "pins_after_sha256": "226ac54c87644d32cc2e90b290c01bfcaf52c73d96680299cd29182666dbe9d0",
+  "method": "The online check found 47 changed sources, 22 unchanged and none unavailable. Each changed source was compared with a retained copy from an earlier review that matches its previous pin, as extracted text and, where the text matched, as raw bytes. Two captures per source used the checker decoding and normalization with a generic client name, and agreed with the initial check. A pin moved only on that agreement, and no marker kind changed. Findings were compared with the citing skill text. Page bodies are kept privately outside this repository.",
+  "limits": [
+    "The 22 unchanged sources were not read again. Their markers still match, and they keep their earlier findings and review dates.",
+    "Nine of the unchanged sources have a pin but no review record. This review did not add one.",
+    "One Claude session did the reading. No second reviewer or human has checked the findings.",
+    "Text extraction can omit content that a page loads by script. Header markers do not cover page content.",
+    "This review does not certify future stability. Check online again on the commit that will be merged or tagged."
+  ],
+  "follow_ups": [
+    "Decide whether the client mapping reference in coordinate-agents should say ChatGPT instead of ChatGPT Work.",
+    "Decide whether review-skill-security should name Agent Plugins 1.1.0 portable hooks, including a handler that can allow a tool call.",
+    "Decide whether to add a review record and pin for the gitmergeconflicts page that now holds the conflict guidance.",
+    "Redirects: two ai.google.dev addresses, the Gemini platform overview and the Drupal development index. Rebinding may need skill edits.",
+    "NIST SI RMF 2.0 is a draft with comments open until February 8, 2027. Check the two citing skills when it is final."
+  ],
+  "records": [
+    {
+      "source_url": "https://agent-plugins.org/specification",
+      "affected_skills": [
+        "author-skill",
+        "review-skill-security"
+      ],
+      "before_pin": {
+        "source_url": "https://agent-plugins.org/specification",
+        "marker_kind": "etag",
+        "marker_value": "\"11838183e656f67c5343e7c4128600f2\""
+      },
+      "after_pin": {
+        "source_url": "https://agent-plugins.org/specification",
+        "marker_kind": "etag",
+        "marker_value": "\"f556bd53c896fd43055b62fd9718192b\""
+      },
+      "previous_body_sha256": "5a9c062c85021778929f4dbee2dd128cb645747cb20187bfea37ab4310efa5e3",
+      "comparison": "retained body and current page",
+      "finding": "The published specification moved from 1.0.0 to 1.1.0. It adds portable hooks read from a root hooks.json, a reserved assets folder for icons, and new display and policy-link manifest fields, and it keeps the path containment rules. A PreToolUse handler that returns allow can satisfy the client's discretionary permission prompt; it cannot override a denial, a sandbox boundary or a confirmation that policy requires. The generated packs declare no Agent Plugins schema and ship no hooks, so no package claim changes. Neither citing skill names a specification version.",
+      "observations": [
+        {
+          "final_url": "https://agent-plugins.org/specification",
+          "observed_at": "2027-01-01T01:21:13.686774+00:00",
+          "raw_sha256": "8a4e9d993a33d900d9e0fbd2a5dcff37a83489e5f6c636fdf8b6b946edcf4058",
+          "body_bytes": 971500,
+          "marker_kind": "etag",
+          "marker_value": "\"f556bd53c896fd43055b62fd9718192b\""
+        },
+        {
+          "final_url": "https://agent-plugins.org/specification",
+          "observed_at": "2027-01-01T01:22:02.853446+00:00",
+          "raw_sha256": "8a4e9d993a33d900d9e0fbd2a5dcff37a83489e5f6c636fdf8b6b946edcf4058",
+          "body_bytes": 971500,
+          "marker_kind": "etag",
+          "marker_value": "\"f556bd53c896fd43055b62fd9718192b\""
+        }
+      ]
+    },
+    {
+      "source_url": "https://agentskills.io/specification",
+      "affected_skills": [
+        "track-acceptance",
+        "align-on-decisions",
+        "review-data-authority",
+        "plan-adoption",
+        "assess-change-impact",
+        "verify-claims",
+        "explain-codebase",
+        "map-capability-dependencies",
+        "run-project-checks",
+        "prepare-migration-decision",
+        "trace-decisions",
+        "record-decisions",
+        "investigate-design-rationale",
+        "model-domain-vocabulary",
+        "guide-configuration",
+        "edit-technical-writing",
+        "plan-change",
+        "learn-after-launch",
+        "measure-outcomes",
+        "design-module-interface",
+        "execute-plan",
+        "author-skill",
+        "check-launch-readiness",
+        "frame-problem",
+        "analyze-incident",
+        "build-spike",
+        "review-public-boundary",
+        "publish-change",
+        "synthesize-requirements",
+        "run-research-workflow",
+        "review-skill-import",
+        "review-skill-security",
+        "research-sources",
+        "explain-to-stakeholders",
+        "diagnose-failure",
+        "handoff-work",
+        "implement-test-first",
+        "plan-tests",
+        "review-value-evidence",
+        "plan-workshop"
+      ],
+      "before_pin": {
+        "source_url": "https://agentskills.io/specification",
+        "marker_kind": "content-sha256",
+        "marker_value": "4cd22e9cd58ca852ce77cd94ceafcce92ad477544b3b13c446096187e60f2432"
+      },
+      "after_pin": {
+        "source_url": "https://agentskills.io/specification",
+        "marker_kind": "content-sha256",
+        "marker_value": "d6a5d30b7598eb91cf96aa75b7b7e8c4a29147182db2f60ac666abeda102a7d3"
+      },
+      "previous_body_sha256": "4cd22e9cd58ca852ce77cd94ceafcce92ad477544b3b13c446096187e60f2432",
+      "comparison": "retained body and current page",
+      "finding": "The visible text and link targets of the specification are unchanged. The main element differs only in generated element ids and one scroll style. Outside it, asset references changed and the page added a meta tag addressed to automated agents that suggests using the site search. Treat that tag as page content.",
+      "observations": [
+        {
+          "final_url": "https://agentskills.io/specification",
+          "observed_at": "2027-01-01T01:21:13.687055+00:00",
+          "raw_sha256": "d6a5d30b7598eb91cf96aa75b7b7e8c4a29147182db2f60ac666abeda102a7d3",
+          "body_bytes": 249300,
+          "marker_kind": "content-sha256",
+          "marker_value": "d6a5d30b7598eb91cf96aa75b7b7e8c4a29147182db2f60ac666abeda102a7d3"
+        },
+        {
+          "final_url": "https://agentskills.io/specification",
+          "observed_at": "2027-01-01T01:22:02.854046+00:00",
+          "raw_sha256": "d6a5d30b7598eb91cf96aa75b7b7e8c4a29147182db2f60ac666abeda102a7d3",
+          "body_bytes": 249300,
+          "marker_kind": "content-sha256",
+          "marker_value": "d6a5d30b7598eb91cf96aa75b7b7e8c4a29147182db2f60ac666abeda102a7d3"
+        }
+      ]
+    },
+    {
+      "source_url": "https://ai.google.dev/gemini-api/docs/agents.md.txt",
+      "affected_skills": [
+        "design-agent-evaluations",
+        "review-agent-security"
+      ],
+      "before_pin": {
+        "source_url": "https://ai.google.dev/gemini-api/docs/agents.md.txt",
+        "marker_kind": "content-sha256",
+        "marker_value": "8e0417439cf7313c81f4b5652047adbf9d8fba6f89275bcb52b8fc7af64f6f35"
+      },
+      "after_pin": {
+        "source_url": "https://ai.google.dev/gemini-api/docs/agents.md.txt",
+        "marker_kind": "content-sha256",
+        "marker_value": "93f93c595e9e4c85c66801b97c8751403805eaf042935c738ec6376d56505c36"
+      },
+      "previous_body_sha256": "8e0417439cf7313c81f4b5652047adbf9d8fba6f89275bcb52b8fc7af64f6f35",
+      "comparison": "retained body and current page",
+      "finding": "The Markdown now renders cards and tables differently and adds a managed agents dashboard, agent templates and a command line client. The agent limit rose and the default model changed. Public preview status, unrestricted outbound access by default with an optional allowlist, human oversight advice and token billing are unchanged. The address still redirects to aistudio.google.com.",
+      "observations": [
+        {
+          "final_url": "https://aistudio.google.com/docs/agents.md",
+          "observed_at": "2027-01-01T01:21:13.687143+00:00",
+          "raw_sha256": "93f93c595e9e4c85c66801b97c8751403805eaf042935c738ec6376d56505c36",
+          "body_bytes": 8638,
+          "marker_kind": "content-sha256",
+          "marker_value": "93f93c595e9e4c85c66801b97c8751403805eaf042935c738ec6376d56505c36"
+        },
+        {
+          "final_url": "https://aistudio.google.com/docs/agents.md",
+          "observed_at": "2027-01-01T01:22:02.854220+00:00",
+          "raw_sha256": "93f93c595e9e4c85c66801b97c8751403805eaf042935c738ec6376d56505c36",
+          "body_bytes": 8638,
+          "marker_kind": "content-sha256",
+          "marker_value": "93f93c595e9e4c85c66801b97c8751403805eaf042935c738ec6376d56505c36"
+        }
+      ]
+    },
+    {
+      "source_url": "https://ai.google.dev/gemini-api/docs/latest-model.md.txt",
+      "affected_skills": [
+        "stack-google-adk",
+        "design-agent-evaluations"
+      ],
+      "before_pin": {
+        "source_url": "https://ai.google.dev/gemini-api/docs/latest-model.md.txt",
+        "marker_kind": "content-sha256",
+        "marker_value": "29747bc7f75ac709525539f5c97c4e4c3e559f81ffd75d4b84ba363918e6f776"
+      },
+      "after_pin": {
+        "source_url": "https://ai.google.dev/gemini-api/docs/latest-model.md.txt",
+        "marker_kind": "content-sha256",
+        "marker_value": "f54030963b375d63fbea4f089e741c38607c8ebf0122a4f9213adb43d9f719c6"
+      },
+      "previous_body_sha256": "29747bc7f75ac709525539f5c97c4e4c3e559f81ffd75d4b84ba363918e6f776",
+      "comparison": "retained body and current page",
+      "finding": "The default general-purpose model is now Gemini Helium in place of Gemini 4 Hydrogen, the introductory price for Gemini 4 Carbon ended and its listed price doubled, and the live, speech, image and music models changed. Model choice and price remain volatile experiment conditions, and no citing skill names a Gemini model.",
+      "observations": [
+        {
+          "final_url": "https://aistudio.google.com/docs/latest-model.md",
+          "observed_at": "2027-01-01T01:21:13.687206+00:00",
+          "raw_sha256": "f54030963b375d63fbea4f089e741c38607c8ebf0122a4f9213adb43d9f719c6",
+          "body_bytes": 10670,
+          "marker_kind": "content-sha256",
+          "marker_value": "f54030963b375d63fbea4f089e741c38607c8ebf0122a4f9213adb43d9f719c6"
+        },
+        {
+          "final_url": "https://aistudio.google.com/docs/latest-model.md",
+          "observed_at": "2027-01-01T01:22:02.854446+00:00",
+          "raw_sha256": "f54030963b375d63fbea4f089e741c38607c8ebf0122a4f9213adb43d9f719c6",
+          "body_bytes": 10670,
+          "marker_kind": "content-sha256",
+          "marker_value": "f54030963b375d63fbea4f089e741c38607c8ebf0122a4f9213adb43d9f719c6"
+        }
+      ]
+    },
+    {
+      "source_url": "https://airc.nist.gov/",
+      "affected_skills": [
+        "design-agent-evaluations",
+        "verify-source-output"
+      ],
+      "before_pin": {
+        "source_url": "https://airc.nist.gov/",
+        "marker_kind": "normalized-content-sha256",
+        "marker_value": "a10065ab3cecf5e2e23824105b61913546f4121ea5bbdd77d027320bf79bf23e"
+      },
+      "after_pin": {
+        "source_url": "https://airc.nist.gov/",
+        "marker_kind": "normalized-content-sha256",
+        "marker_value": "ccd58ba836cd6ce4e30d2019aba7a678c4852225e020232b32b072440e4b619e"
+      },
+      "previous_body_sha256": "1e85533c99703bf540ed71d50e2b52caaf70cb016564405bdef37c20d9fe07ae",
+      "comparison": "retained body and current page",
+      "finding": "The resource center now announces that NIST released a draft successor, the Super Intelligence Risk Management Framework (SI RMF) 2.0, on December 9, 2026, with comments open until February 8, 2027. AI RMF 1.0 remains downloadable and the playbook waits on the revision. The two citing skills rely on the testing and evaluation resources and claim no framework version. Check them again when the draft is final.",
+      "observations": [
+        {
+          "final_url": "https://airc.nist.gov/",
+          "observed_at": "2027-01-01T01:21:13.687264+00:00",
+          "raw_sha256": "197fbc98d41fef88f6b8153ffc0ab72288967c5cd6032b13b4515ddcaa6460e8",
+          "body_bytes": 35820,
+          "marker_kind": "normalized-content-sha256",
+          "marker_value": "ccd58ba836cd6ce4e30d2019aba7a678c4852225e020232b32b072440e4b619e"
+        },
+        {
+          "final_url": "https://airc.nist.gov/",
+          "observed_at": "2027-01-01T01:22:02.854601+00:00",
+          "raw_sha256": "40d402f2b45679f204b8891038358d7ac8e2b4f80967513428f3de4b59ab3842",
+          "body_bytes": 35820,
+          "marker_kind": "normalized-content-sha256",
+          "marker_value": "ccd58ba836cd6ce4e30d2019aba7a678c4852225e020232b32b072440e4b619e"
+        }
+      ]
+    },
+    {
+      "source_url": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html",
+      "affected_skills": [
+        "stack-gcp-data"
+      ],
+      "before_pin": {
+        "source_url": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html",
+        "marker_kind": "etag",
+        "marker_value": "\"17496a7be7c5ebef88e9dc80c952f35a\""
+      },
+      "after_pin": {
+        "source_url": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html",
+        "marker_kind": "etag",
+        "marker_value": "\"9c83de3b78055a50be7604e9a730660c\""
+      },
+      "previous_body_sha256": "0cfb9a65b95fd453089d406ed1390753d251edec77d607c8c15d08f011790e86",
+      "comparison": "retained body and current page",
+      "finding": "The only text changes are a newer minimum Ruff version in a lint example and a consolidated import in a task example. Retry, idempotency and data interval guidance is unchanged.",
+      "observations": [
+        {
+          "final_url": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html",
+          "observed_at": "2027-01-01T01:21:13.687316+00:00",
+          "raw_sha256": "ae150b8bf7cd1019dac977fc3ad43af417ec7a29525897f642b01cbe6aa37f9a",
+          "body_bytes": 230665,
+          "marker_kind": "etag",
+          "marker_value": "\"9c83de3b78055a50be7604e9a730660c\""
+        },
+        {
+          "final_url": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html",
+          "observed_at": "2027-01-01T01:22:02.854713+00:00",
+          "raw_sha256": "ae150b8bf7cd1019dac977fc3ad43af417ec7a29525897f642b01cbe6aa37f9a",
+          "body_bytes": 230665,
+          "marker_kind": "etag",
+          "marker_value": "\"9c83de3b78055a50be7604e9a730660c\""
+        }
+      ]
+    },
+    {
+      "source_url": "https://antigravity.google/docs/cli/headless.md",
+      "affected_skills": [
+        "design-agent-evaluations",
+        "verify-claims"
+      ],
+      "before_pin": {
+        "source_url": "https://antigravity.google/docs/cli/headless.md",
+        "marker_kind": "content-sha256",
+        "marker_value": "6e07596ffb50fb4b475380bf016fb719500467196972746061b841979febecbe"
+      },
+      "after_pin": {
+        "source_url": "https://antigravity.google/docs/cli/headless.md",
+        "marker_kind": "content-sha256",
+        "marker_value": "adf52b74b88e05fe730642d1782b16494b63c123eaeb4c55cae71d3bd996cebb"
+      },
+      "previous_body_sha256": "6e07596ffb50fb4b475380bf016fb719500467196972746061b841979febecbe",
+      "comparison": "retained body and current page",
+      "finding": "When no mode is set, print mode still selects auto where available. Auto mode now also reads files outside the workspace without approval, while writes outside it still require approval, and a denied action can still leave exit code zero. Examples name newer models and add Windows notes. A future behavior run on this client should record the mode and treat outside-workspace reads as possible.",
+      "observations": [
+        {
+          "final_url": "https://antigravity.google/docs/cli/headless.md",
+          "observed_at": "2027-01-01T01:21:13.989285+00:00",
+          "raw_sha256": "adf52b74b88e05fe730642d1782b16494b63c123eaeb4c55cae71d3bd996cebb",
+          "body_bytes": 30070,
+          "marker_kind": "content-sha256",
+          "marker_value": "adf52b74b88e05fe730642d1782b16494b63c123eaeb4c55cae71d3bd996cebb"
+        },
+        {
+          "final_url": "https://antigravity.google/docs/cli/headless.md",
+          "observed_at": "2027-01-01T01:22:03.076830+00:00",
+          "raw_sha256": "adf52b74b88e05fe730642d1782b16494b63c123eaeb4c55cae71d3bd996cebb",
+          "body_bytes": 30070,
+          "marker_kind": "content-sha256",
+          "marker_value": "adf52b74b88e05fe730642d1782b16494b63c123eaeb4c55cae71d3bd996cebb"
+        }
+      ]
+    },
+    {
+      "source_url": "https://antigravity.google/docs/plugins.md",
+      "affected_skills": [
+        "author-skill",
+        "review-skill-security"
+      ],
+      "before_pin": {
+        "source_url": "https://antigravity.google/docs/plugins.md",
+        "marker_kind": "content-sha256",
+        "marker_value": "a6ce5caa3bdaae7627b10221f7b464a0f81f3e1cdd0ecc283878afe715298d96"
+      },
+      "after_pin": {
+        "source_url": "https://antigravity.google/docs/plugins.md",
+        "marker_kind": "content-sha256",
+        "marker_value": "f56a09a4fd5845414f02f62d90e9e6c3a91aae3b506a66d7cfd1b8f4735611f0"
+      },
+      "previous_body_sha256": "a6ce5caa3bdaae7627b10221f7b464a0f81f3e1cdd0ecc283878afe715298d96",
+      "comparison": "retained body and current page",
+      "finding": "The page adds Antigravity Mobile and Remote Agents support and a sidecar component that runs background processes from global plugins in the App. A sidecar that declares permissions or arguments starts disabled until reviewed. The App's Customizations tab is now Plugins. Installing from a local directory and agy plugin validate remain documented. The generated packs ship none of the new components.",
+      "observations": [
+        {
+          "final_url": "https://antigravity.google/docs/plugins.md",
+          "observed_at": "2027-01-01T01:21:13.997458+00:00",
+          "raw_sha256": "f56a09a4fd5845414f02f62d90e9e6c3a91aae3b506a66d7cfd1b8f4735611f0",
+          "body_bytes": 18325,
+          "marker_kind": "content-sha256",
+          "marker_value": "f56a09a4fd5845414f02f62d90e9e6c3a91aae3b506a66d7cfd1b8f4735611f0"
+        },
+        {
+          "final_url": "https://antigravity.google/docs/plugins.md",
+          "observed_at": "2027-01-01T01:22:03.177869+00:00",
+          "raw_sha256": "f56a09a4fd5845414f02f62d90e9e6c3a91aae3b506a66d7cfd1b8f4735611f0",
+          "body_bytes": 18325,
+          "marker_kind": "content-sha256",
+          "marker_value": "f56a09a4fd5845414f02f62d90e9e6c3a91aae3b506a66d7cfd1b8f4735611f0"
+        }
+      ]
+    },
+    {
+      "source_url": "https://antigravity.google/docs/sdk/overview.md",
+      "affected_skills": [
+        "design-agent-evaluations",
+        "stack-google-adk"
+      ],
+      "before_pin": {
+        "source_url": "https://antigravity.google/docs/sdk/overview.md",
+        "marker_kind": "content-sha256",
+        "marker_value": "6fb4afa9b3fb938f7fa38ecdb0a436a41dcf48e177c6601c98bf462eb3479b38"
+      },
+      "after_pin": {
+        "source_url": "https://antigravity.google/docs/sdk/overview.md",
+        "marker_kind": "content-sha256",
+        "marker_value": "a26e47c5fabc80e0b632405b4b8a12da211ab741852c55554a016834331566d9"
+      },
+      "previous_body_sha256": "6fb4afa9b3fb938f7fa38ecdb0a436a41dcf48e177c6601c98bf462eb3479b38",
+      "comparison": "retained body and current page",
+      "finding": "The overview was rewritten. It now labels the Python SDK as alpha, describes a three-layer design with a bundled local harness and local model backends, and still separates the local SDK from the managed cloud API. Routing through Google Cloud credentials is still documented.",
+      "observations": [
+        {
+          "final_url": "https://antigravity.google/docs/sdk/overview.md",
+          "observed_at": "2027-01-01T01:21:14.108636+00:00",
+          "raw_sha256": "a26e47c5fabc80e0b632405b4b8a12da211ab741852c55554a016834331566d9",
+          "body_bytes": 9164,
+          "marker_kind": "content-sha256",
+          "marker_value": "a26e47c5fabc80e0b632405b4b8a12da211ab741852c55554a016834331566d9"
+        },
+        {
+          "final_url": "https://antigravity.google/docs/sdk/overview.md",
+          "observed_at": "2027-01-01T01:22:03.338719+00:00",
+          "raw_sha256": "a26e47c5fabc80e0b632405b4b8a12da211ab741852c55554a016834331566d9",
+          "body_bytes": 9164,
+          "marker_kind": "content-sha256",
+          "marker_value": "a26e47c5fabc80e0b632405b4b8a12da211ab741852c55554a016834331566d9"
+        }
+      ]
+    },
+    {
+      "source_url": "https://antigravity.google/docs/skills.md",
+      "affected_skills": [
+        "author-skill",
+        "review-skill-security"
+      ],
+      "before_pin": {
+        "source_url": "https://antigravity.google/docs/skills.md",
+        "marker_kind": "content-sha256",
+        "marker_value": "db3d1d4f7e01a1f33cd53e3fc9027527a2123ae81b5bf63efcf533e305b9cfdc"
+      },
+      "after_pin": {
+        "source_url": "https://antigravity.google/docs/skills.md",
+        "marker_kind": "content-sha256",
+        "marker_value": "717761b0b9f4f00bc468de60c1082e34aca0e9a37500ba7873eba1a1b0220ed4"
+      },
+      "previous_body_sha256": "db3d1d4f7e01a1f33cd53e3fc9027527a2123ae81b5bf63efcf533e305b9cfdc",
+      "comparison": "retained body and current page",
+      "finding": "The page was rewritten. It adds mobile and web surfaces, a disable-slash-command field, advice on negative triggers and size limits, including a 20,000-token budget for skill names, paths and descriptions that is shared with other customizations. disable-slash-command hides the slash command and keeps automatic discovery, so the page still documents no explicit-only control. The largest canonical SKILL.md is within the stated body limits.",
+      "observations": [
+        {
+          "final_url": "https://antigravity.google/docs/skills.md",
+          "observed_at": "2027-01-01T01:21:14.152384+00:00",
+          "raw_sha256": "717761b0b9f4f00bc468de60c1082e34aca0e9a37500ba7873eba1a1b0220ed4",
+          "body_bytes": 13961,
+          "marker_kind": "content-sha256",
+          "marker_value": "717761b0b9f4f00bc468de60c1082e34aca0e9a37500ba7873eba1a1b0220ed4"
+        },
+        {
+          "final_url": "https://antigravity.google/docs/skills.md",
+          "observed_at": "2027-01-01T01:22:03.348473+00:00",
+          "raw_sha256": "717761b0b9f4f00bc468de60c1082e34aca0e9a37500ba7873eba1a1b0220ed4",
+          "body_bytes": 13961,
+          "marker_kind": "content-sha256",
+          "marker_value": "717761b0b9f4f00bc468de60c1082e34aca0e9a37500ba7873eba1a1b0220ed4"
+        }
+      ]
+    },
+    {
+      "source_url": "https://developer.hashicorp.com/terraform/language",
+      "affected_skills": [
+        "stack-terraform"
+      ],
+      "before_pin": {
+        "source_url": "https://developer.hashicorp.com/terraform/language",
+        "marker_kind": "etag",
+        "marker_value": "\"4778062552b0be0dc6bb2f64646b698f\""
+      },
+      "after_pin": {
+        "source_url": "https://developer.hashicorp.com/terraform/language",
+        "marker_kind": "etag",
+        "marker_value": "\"hbv1dy01jg4rq8\""
+      },
+      "previous_body_sha256": "6aa833495d0f5a5d4a097728471af8e5761a36c3c195094db3d7331a618dd36c",
+      "comparison": "retained body and current page",
+      "finding": "The visible text is unchanged. Only deployment identifiers, asset names and a monitoring prefetch tag differ.",
+      "observations": [
+        {
+          "final_url": "https://developer.hashicorp.com/terraform/language",
+          "observed_at": "2027-01-01T01:21:14.178321+00:00",
+          "raw_sha256": "a1fbacf5aa0a0b16b09b47c02a00e3f42de51408f4f2c5fea457496a029cba1d",
+          "body_bytes": 222564,
+          "marker_kind": "etag",
+          "marker_value": "\"hbv1dy01jg4rq8\""
+        },
+        {
+          "final_url": "https://developer.hashicorp.com/terraform/language",
+          "observed_at": "2027-01-01T01:22:03.397184+00:00",
+          "raw_sha256": "a1fbacf5aa0a0b16b09b47c02a00e3f42de51408f4f2c5fea457496a029cba1d",
+          "body_bytes": 222564,
+          "marker_kind": "etag",
+          "marker_value": "\"hbv1dy01jg4rq8\""
+        }
+      ]
+    },
+    {
+      "source_url": "https://developers.googleblog.com/agents-cli-in-agent-platform-create-to-production-in-one-cli/",
+      "affected_skills": [
+        "stack-google-adk",
+        "publish-change"
+      ],
+      "before_pin": {
+        "source_url": "https://developers.googleblog.com/agents-cli-in-agent-platform-create-to-production-in-one-cli/",
+        "marker_kind": "normalized-content-sha256",
+        "marker_value": "ed5ab698e5444ae46d5506e805b75b970d483bce3aa16c18ae9f565166bb62a9"
+      },
+      "after_pin": {
+        "source_url": "https://developers.googleblog.com/agents-cli-in-agent-platform-create-to-production-in-one-cli/",
+        "marker_kind": "normalized-content-sha256",
+        "marker_value": "1529d7b1294ffc4ad6315be150c4b06324fbc929c757df74cd3dca6bf224abc3"
+      },
+      "previous_body_sha256": "928c142868124881f29f973ebd77c22855b6719232d593a5181268d7f7a41ee7",
+      "comparison": "retained body and current page",
+      "finding": "The article is unchanged. Only the related posts list differs.",
+      "observations": [
+        {
+          "final_url": "https://developers.googleblog.com/agents-cli-in-agent-platform-create-to-production-in-one-cli/",
+          "observed_at": "2027-01-01T01:21:14.287553+00:00",
+          "raw_sha256": "13d6ea7d1c0d8500cb43400af29a7ca38d571214551ec688c5e01904db40ce8f",
+          "body_bytes": 47328,
+          "marker_kind": "normalized-content-sha256",
+          "marker_value": "1529d7b1294ffc4ad6315be150c4b06324fbc929c757df74cd3dca6bf224abc3"
+        },
+        {
+          "final_url": "https://developers.googleblog.com/agents-cli-in-agent-platform-create-to-production-in-one-cli/",
+          "observed_at": "2027-01-01T01:22:03.397356+00:00",
+          "raw_sha256": "79a33a2ca6c8a317f1cc8f14a794b9bf05f869026dfbde43ba718cfcbd15ce59",
+          "body_bytes": 47328,
+          "marker_kind": "normalized-content-sha256",
+          "marker_value": "1529d7b1294ffc4ad6315be150c4b06324fbc929c757df74cd3dca6bf224abc3"
+        }
+      ]
+    },
+    {
+      "source_url": "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/",
+      "affected_skills": [
+        "stack-google-adk",
+        "author-skill"
+      ],
+      "before_pin": {
+        "source_url": "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/",
+        "marker_kind": "normalized-content-sha256",
+        "marker_value": "3467433ccf11b942e38bf73bea6febdf97ca416f551009eb1aebc3791884a7e0"
+      },
+      "after_pin": {
+        "source_url": "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/",
+        "marker_kind": "normalized-content-sha256",
+        "marker_value": "b03883488af6e4b176481e9edd726a23a8ae9494f6dc198c5922528e340e2ef5"
+      },
+      "previous_body_sha256": "8247528658ac1359a3aed925e7841ff7291d3bad34a9d2bce8e20f8001eeec61",
+      "comparison": "retained body and current page",
+      "finding": "The article is unchanged. Only the related posts list differs.",
+      "observations": [
+        {
+          "final_url": "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/",
+          "observed_at": "2027-01-01T01:21:14.321246+00:00",
+          "raw_sha256": "3f7e4e4bfd240a09313eb840157dbfa9b20ce3435f5e6dc75bf201e2a7ec60ed",
+          "body_bytes": 39234,
+          "marker_kind": "normalized-content-sha256",
+          "marker_value": "b03883488af6e4b176481e9edd726a23a8ae9494f6dc198c5922528e340e2ef5"
+        },
+        {
+          "final_url": "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/",
+          "observed_at": "2027-01-01T01:22:03.486478+00:00",
+          "raw_sha256": "b5e9f6a2151ac4df3ff10ee00babd15e5880991c89f507ace7d876d47efc0077",
+          "body_bytes": 39234,
+          "marker_kind": "normalized-content-sha256",
+          "marker_value": "b03883488af6e4b176481e9edd726a23a8ae9494f6dc198c5922528e340e2ef5"
+        }
+      ]
+    },
+    {
+      "source_url": "https://developers.openai.com/api/docs/guides/prompt-engineering.md",
+      "affected_skills": [
+        "review-engineering-prompt"
+      ],
+      "before_pin": {
+        "source_url": "https://developers.openai.com/api/docs/guides/prompt-engineering.md",
+        "marker_kind": "content-sha256",
+        "marker_value": "ed60eff7670e1c2a1b111843eacac730e696f78713c85e7ea9f9573b5dee3c2f"
+      },
+      "after_pin": {
+        "source_url": "https://developers.openai.com/api/docs/guides/prompt-engineering.md",
+        "marker_kind": "content-sha256",
+        "marker_value": "c6346dee048d95b8a2c1e71cb114d7198b8b64f8d20338dac3b03fc06ba18f0d"
+      },
+      "previous_body_sha256": "ed60eff7670e1c2a1b111843eacac730e696f78713c85e7ea9f9573b5dee3c2f",
+      "comparison": "retained body and current page",
+      "finding": "Examples moved to GPT-6.3 Astra and Java samples changed accessor names. The model selection and reasoning sections were rewritten to ask for a clear goal, constraints and output format, with evals on pinned model snapshots. The notice about retiring reusable prompt objects is gone and code-managed prompts are still recommended. Guidance on instruction roles, context and examples still supports the prompt review.",
+      "observations": [
+        {
+          "final_url": "https://developers.openai.com/api/docs/guides/prompt-engineering.md",
+          "observed_at": "2027-01-01T01:21:14.419890+00:00",
+          "raw_sha256": "c6346dee048d95b8a2c1e71cb114d7198b8b64f8d20338dac3b03fc06ba18f0d",
+          "body_bytes": 36839,
+          "marker_kind": "content-sha256",
+          "marker_value": "c6346dee048d95b8a2c1e71cb114d7198b8b64f8d20338dac3b03fc06ba18f0d"
+        },
+        {
+          "final_url": "https://developers.openai.com/api/docs/guides/prompt-engineering.md",
+          "observed_at": "2027-01-01T01:22:03.700904+00:00",
+          "raw_sha256": "c6346dee048d95b8a2c1e71cb114d7198b8b64f8d20338dac3b03fc06ba18f0d",
+          "body_bytes": 36839,
+          "marker_kind": "content-sha256",
+          "marker_value": "c6346dee048d95b8a2c1e71cb114d7198b8b64f8d20338dac3b03fc06ba18f0d"
+        }
+      ]
+    },
+    {
+      "source_url": "https://docs.cloud.google.com/bigquery/docs/best-practices-performance-compute",
+      "affected_skills": [
+        "stack-gcp-data"
+      ],
+      "before_pin": {
+        "source_url": "https://docs.cloud.google.com/bigquery/docs/best-practices-performance-compute",
+        "marker_kind": "last-modified",
+        "marker_value": "Tue, 10 Nov 2026 21:02:15 GMT"
+      },
+      "after_pin": {
+        "source_url": "https://docs.cloud.google.com/bigquery/docs/best-practices-performance-compute",
+        "marker_kind": "last-modified",
+        "marker_value": "Tue, 29 Dec 2026 17:53:39 GMT"
+      },
+      "previous_body_sha256": "bd8cbc60241254e9217429c9be69e8f9b028fdfbcea80b6f5693f0c25b50e50d",
+      "comparison": "retained body and current page",
+      "finding": "The introduction was rewritten and a section on optimizing queries with Gemini Cloud Assist was added. Query plan, projection, partition filtering and LIMIT guidance is unchanged. The warehouse reference does not mention the assistant, so its existing provider access and authorization rules apply to it.",
+      "observations": [
+        {
+          "final_url": "https://docs.cloud.google.com/bigquery/docs/best-practices-performance-compute",
+          "observed_at": "2027-01-01T01:21:14.600406+00:00",
+          "raw_sha256": "4fbe89dbc5ef48820070283697c0cc4696a9883ecb6039dbea4e6e7712655926",
+          "body_bytes": 348497,
+          "marker_kind": "last-modified",
+          "marker_value": "Tue, 29 Dec 2026 17:53:39 GMT"
+        },
+        {
+          "final_url": "https://docs.cloud.google.com/bigquery/docs/best-practices-performance-compute",
+          "observed_at": "2027-01-01T01:22:03.700988+00:00",
+          "raw_sha256": "979d9719e2735f390b6a2ff2395bbf8c1e0ea4a03d9a2933a4e6c14449d1831d",
+          "body_bytes": 348497,
+          "marker_kind": "last-modified",
+          "marker_value": "Tue, 29 Dec 2026 17:53:39 GMT"
+        }
+      ]
+    },
+    {
+      "source_url": "https://docs.cloud.google.com/data-agent-kit/overview",
+      "affected_skills": [
+        "review-agent-tools",
+        "review-retrieval-grounding"
+      ],
+      "before_pin": {
+        "source_url": "https://docs.cloud.google.com/data-agent-kit/overview",
+        "marker_kind": "last-modified",
+        "marker_value": "Tue, 10 Nov 2026 21:02:15 GMT"
+      },
+      "after_pin": {
+        "source_url": "https://docs.cloud.google.com/data-agent-kit/overview",
+        "marker_kind": "last-modified",
+        "marker_value": "Thu, 10 Dec 2026 18:02:47 GMT"
+      },
+      "previous_body_sha256": "4acf44e22777483f908e04e0b0c4934770acf23480328dba80c8a5be757c8162",
+      "comparison": "retained body and current page",
+      "finding": "Only the last-updated date differs.",
+      "observations": [
+        {
+          "final_url": "https://docs.cloud.google.com/data-agent-kit/overview",
+          "observed_at": "2027-01-01T01:21:14.616857+00:00",
+          "raw_sha256": "4fbd1bdc23e1dae5117b29e64eac5b4df633ff75ba2a05f9e1c27079ab56ab8c",
+          "body_bytes": 123172,
+          "marker_kind": "last-modified",
+          "marker_value": "Thu, 10 Dec 2026 18:02:47 GMT"
+        },
+        {
+          "final_url": "https://docs.cloud.google.com/data-agent-kit/overview",
+          "observed_at": "2027-01-01T01:22:03.878352+00:00",
+          "raw_sha256": "635b8f75871d248a6431cb5e5a4bd2f5646b3b2e6d52b375882d93374e76cf2c",
+          "body_bytes": 123172,
+          "marker_kind": "last-modified",
+          "marker_value": "Thu, 10 Dec 2026 18:02:47 GMT"
+        }
+      ]
+    },
+    {
+      "source_url": "https://docs.cloud.google.com/dataflow/docs/concepts/exactly-once",
+      "affected_skills": [
+        "stack-gcp-data"
+      ],
+      "before_pin": {
+        "source_url": "https://docs.cloud.google.com/dataflow/docs/concepts/exactly-once",
+        "marker_kind": "last-modified",
+        "marker_value": "Tue, 10 Nov 2026 21:02:15 GMT"
+      },
+      "after_pin": {
+        "source_url": "https://docs.cloud.google.com/dataflow/docs/concepts/exactly-once",
+        "marker_kind": "last-modified",
+        "marker_value": "Mon, 28 Dec 2026 15:21:16 GMT"
+      },
+      "previous_body_sha256": "a86b7fcac085dc60fb0ececb6c37181ac8e8a5f1647531495339fbb8e76efe5c",
+      "comparison": "retained body and current page",
+      "finding": "Only the last-updated date differs.",
+      "observations": [
+        {
+          "final_url": "https://docs.cloud.google.com/dataflow/docs/concepts/exactly-once",
+          "observed_at": "2027-01-01T01:21:14.647473+00:00",
+          "raw_sha256": "e99dc603803caa47a5f27cd2d43184931c95ac455f73525b8d530ca674041371",
+          "body_bytes": 193216,
+          "marker_kind": "last-modified",
+          "marker_value": "Mon, 28 Dec 2026 15:21:16 GMT"
+        },
+        {
+          "final_url": "https://docs.cloud.google.com/dataflow/docs/concepts/exactly-once",
+          "observed_at": "2027-01-01T01:22:03.991437+00:00",
+          "raw_sha256": "17ab3f5af598e3976d9d6aad4951d97425a2e16a4c61b594743c72d5845282e8",
+          "body_bytes": 193220,
+          "marker_kind": "last-modified",
+          "marker_value": "Mon, 28 Dec 2026 15:21:16 GMT"
+        }
+      ]
+    },
+    {
+      "source_url": "https://docs.cloud.google.com/dataform/docs/create-tables",
+      "affected_skills": [
+        "stack-gcp-data"
+      ],
+      "before_pin": {
+        "source_url": "https://docs.cloud.google.com/dataform/docs/create-tables",
+        "marker_kind": "last-modified",
+        "marker_value": "Tue, 10 Nov 2026 21:02:15 GMT"
+      },
+      "after_pin": {
+        "source_url": "https://docs.cloud.google.com/dataform/docs/create-tables",
+        "marker_kind": "last-modified",
+        "marker_value": "Thu, 10 Dec 2026 18:02:47 GMT"
+      },
+      "previous_body_sha256": "88269c9b4275bcd9cdbbc281fd12386531b3380ffae5a5bced79d8305e294b55",
+      "comparison": "retained body and current page",
+      "finding": "The labels section now separates table labels from BigQuery job labels and points to job labels for cost attribution. Incremental builds, unique keys, partition filters, assertions and schema changes are unchanged.",
+      "observations": [
+        {
+          "final_url": "https://docs.cloud.google.com/dataform/docs/create-tables",
+          "observed_at": "2027-01-01T01:21:14.812593+00:00",
+          "raw_sha256": "44e16c98162ea7dff1c1768c0b9c99e9ce466b4b1cb98af944a91e7027dbd882",
+          "body_bytes": 227947,
+          "marker_kind": "last-modified",
+          "marker_value": "Thu, 10 Dec 2026 18:02:47 GMT"
+        },
+        {
+          "final_url": "https://docs.cloud.google.com/dataform/docs/create-tables",
+          "observed_at": "2027-01-01T01:22:04.286316+00:00",
+          "raw_sha256": "02477f633ea0875d1d8369ec2eba9fc75699fc9f0e174fd58d58ba3d9d65bad4",
+          "body_bytes": 227943,
+          "marker_kind": "last-modified",
+          "marker_value": "Thu, 10 Dec 2026 18:02:47 GMT"
+        }
+      ]
+    },
+    {
+      "source_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/overview",
+      "affected_skills": [
+        "design-agent-memory",
+        "review-agent-security",
+        "stack-google-adk"
+      ],
+      "before_pin": {
+        "source_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/overview",
+        "marker_kind": "last-modified",
+        "marker_value": "Fri, 20 Nov 2026 00:22:04 GMT"
+      },
+      "after_pin": {
+        "source_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/overview",
+        "marker_kind": "last-modified",
+        "marker_value": "Wed, 23 Dec 2026 17:53:48 GMT"
+      },
+      "previous_body_sha256": "bcac103b749ddb6ffe2af3c39575c90f2bb1bc15f4a87cf20f99c6d94796c159",
+      "comparison": "retained body and current page",
+      "finding": "Google renamed Gemini Enterprise Agent Platform to the Gemini platform, renamed some components and now redirects the address to /gemini/platform/overview. The Build, Scale, Govern and Optimize groups and the session and memory descriptions remain. No skill uses the old product name.",
+      "observations": [
+        {
+          "final_url": "https://docs.cloud.google.com/gemini/platform/overview",
+          "observed_at": "2027-01-01T01:21:15.135227+00:00",
+          "raw_sha256": "3d025a106e36d03ac57bb51d7a0b2a00d1dff146384d4c4e2a116af6b8e2fdf8",
+          "body_bytes": 156237,
+          "marker_kind": "last-modified",
+          "marker_value": "Wed, 23 Dec 2026 17:53:48 GMT"
+        },
+        {
+          "final_url": "https://docs.cloud.google.com/gemini/platform/overview",
+          "observed_at": "2027-01-01T01:22:04.342573+00:00",
+          "raw_sha256": "48f52307f743cc65e35a4ffb36696d32af448e249d72569987109df40cecb9c7",
+          "body_bytes": 156237,
+          "marker_kind": "last-modified",
+          "marker_value": "Wed, 23 Dec 2026 17:53:48 GMT"
+        }
+      ]
+    },
+    {
+      "source_url": "https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-version-lists",
+      "affected_skills": [
+        "stack-gcp-data"
+      ],
+      "before_pin": {
+        "source_url": "https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-version-lists",
+        "marker_kind": "last-modified",
+        "marker_value": "Tue, 24 Nov 2026 05:39:10 GMT"
+      },
+      "after_pin": {
+        "source_url": "https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-version-lists",
+        "marker_kind": "last-modified",
+        "marker_value": "Wed, 30 Dec 2026 20:27:51 GMT"
+      },
+      "previous_body_sha256": "ac78a0798e2ed0290a0997ece7115b99cef7584b6029bf8244aee8dcf1e6b4d8",
+      "comparison": "retained body and current page",
+      "finding": "Release dates for supported images moved to December, and unsupported images now show Unavailable instead of a date. Support windows still have to be checked for the image a job actually uses.",
+      "observations": [
+        {
+          "final_url": "https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-version-lists",
+          "observed_at": "2027-01-01T01:21:15.227274+00:00",
+          "raw_sha256": "a6b8aa2db2bd47da137ed7ab9c6af7f7ad882bc7bcd127735e46d023df01dcbd",
+          "body_bytes": 220296,
+          "marker_kind": "last-modified",
+          "marker_value": "Wed, 30 Dec 2026 20:27:51 GMT"
+        },
+        {
+          "final_url": "https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-version-lists",
+          "observed_at": "2027-01-01T01:22:04.406801+00:00",
+          "raw_sha256": "6bbba2dfdef6f2a25545f1b53d01dfa41de37c7387977ecf326c457e3501f657",
+          "body_bytes": 220296,
+          "marker_kind": "last-modified",
+          "marker_value": "Wed, 30 Dec 2026 20:27:51 GMT"
+        }
+      ]
+    },
+    {
+      "source_url": "https://docs.cloud.google.com/storage/docs/metadata",
+      "affected_skills": [
+        "stack-gcp-data"
+      ],
+      "before_pin": {
+        "source_url": "https://docs.cloud.google.com/storage/docs/metadata",
+        "marker_kind": "last-modified",
+        "marker_value": "Tue, 17 Nov 2026 20:11:09 GMT"
+      },
+      "after_pin": {
+        "source_url": "https://docs.cloud.google.com/storage/docs/metadata",
+        "marker_kind": "last-modified",
+        "marker_value": "Thu, 17 Dec 2026 20:47:30 GMT"
+      },
+      "previous_body_sha256": "eb95dd966bbd284bcfdb053b43d1e92600f10975fc0ffef8c70f96138b6286b8",
+      "comparison": "retained body and current page",
+      "finding": "The XML API table now says the LastModified element and Last-Modified header carry the object's creation time, which metadata updates do not change, and it drops the separate Created and Finalized rows. Generation and metageneration rules are unchanged, so the pipeline reference still holds.",
+      "observations": [
+        {
+          "final_url": "https://docs.cloud.google.com/storage/docs/metadata",
+          "observed_at": "2027-01-01T01:21:15.509161+00:00",
+          "raw_sha256": "d2f32f7b9a0545881d178daeb0ff504a6b33f36ec4162158eb708f527f9e1c58",
+          "body_bytes": 228920,
+          "marker_kind": "last-modified",
+          "marker_value": "Thu, 17 Dec 2026 20:47:30 GMT"
+        },
+        {
+          "final_url": "https://docs.cloud.google.com/storage/docs/metadata",
+          "observed_at": "2027-01-01T01:22:04.462799+00:00",
+          "raw_sha256": "91197420879c9ddb5318c27d3829770f4f10c8ea935242590c2b8db01c30e1f2",
+          "body_bytes": 229102,
+          "marker_kind": "last-modified",
+          "marker_value": "Thu, 17 Dec 2026 20:47:30 GMT"
+        }
+      ]
+    },
+    {
+      "source_url": "https://docs.getdbt.com/docs/build/incremental-models.md",
+      "affected_skills": [
+        "stack-gcp-data"
+      ],
+      "before_pin": {
+        "source_url": "https://docs.getdbt.com/docs/build/incremental-models.md",
+        "marker_kind": "content-sha256",
+        "marker_value": "ca78829394c5bb0752771a0ff3f304056f0653c1f1304638d2750520d72e56bb"
+      },
+      "after_pin": {
+        "source_url": "https://docs.getdbt.com/docs/build/incremental-models.md",
+        "marker_kind": "content-sha256",
+        "marker_value": "bf3e1d04458d836f76ab5670558d6befcb2b9d52bba65af2f8dd1203b48ce5f1"
+      },
+      "previous_body_sha256": "ca78829394c5bb0752771a0ff3f304056f0653c1f1304638d2750520d72e56bb",
+      "comparison": "retained body and current page",
+      "finding": "Only the Markdown escaping of underscores changed. The incremental model guidance is the same.",
+      "observations": [
+        {
+          "final_url": "https://docs.getdbt.com/docs/build/incremental-models.md",
+          "observed_at": "2027-01-01T01:21:15.591789+00:00",
+          "raw_sha256": "bf3e1d04458d836f76ab5670558d6befcb2b9d52bba65af2f8dd1203b48ce5f1",
+          "body_bytes": 16676,
+          "marker_kind": "content-sha256",
+          "marker_value": "bf3e1d04458d836f76ab5670558d6befcb2b9d52bba65af2f8dd1203b48ce5f1"
+        },
+        {
+          "final_url": "https://docs.getdbt.com/docs/build/incremental-models.md",
+          "observed_at": "2027-01-01T01:22:04.602003+00:00",
+          "raw_sha256": "bf3e1d04458d836f76ab5670558d6befcb2b9d52bba65af2f8dd1203b48ce5f1",
+          "body_bytes": 16676,
+          "marker_kind": "content-sha256",
+          "marker_value": "bf3e1d04458d836f76ab5670558d6befcb2b9d52bba65af2f8dd1203b48ce5f1"
+        }
+      ]
+    },
+    {
+      "source_url": "https://docs.spring.io/spring-boot/",
+      "affected_skills": [
+        "stack-java-spring"
+      ],
+      "before_pin": {
+        "source_url": "https://docs.spring.io/spring-boot/",
+        "marker_kind": "last-modified",
+        "marker_value": "Fri, 27 Nov 2026 10:18:22 GMT"
+      },
+      "after_pin": {
+        "source_url": "https://docs.spring.io/spring-boot/",
+        "marker_kind": "last-modified",
+        "marker_value": "Wed, 30 Dec 2026 09:25:55 GMT"
+      },
+      "previous_body_sha256": "a1b469b70bfdc6f361e5b0562d365983633387f35a2e41c36b79b5ec1f7e7667",
+      "comparison": "retained body and current page",
+      "finding": "Stable releases are now 4.2.1, 4.1.4, 4.0.11, 3.5.16, 3.4.13 and 3.3.13, with 4.3.0 as a snapshot. The Java profile reads the project's BOM and JDK, so no skill change follows.",
+      "observations": [
+        {
+          "final_url": "https://docs.spring.io/spring-boot/",
+          "observed_at": "2027-01-01T01:21:15.670583+00:00",
+          "raw_sha256": "334144caf162878a59dc228f468f53da3dcfe302b67ed32bc9f6d642c468befb",
+          "body_bytes": 83924,
+          "marker_kind": "last-modified",
+          "marker_value": "Wed, 30 Dec 2026 09:25:55 GMT"
+        },
+        {
+          "final_url": "https://docs.spring.io/spring-boot/",
+          "observed_at": "2027-01-01T01:22:04.748364+00:00",
+          "raw_sha256": "334144caf162878a59dc228f468f53da3dcfe302b67ed32bc9f6d642c468befb",
+          "body_bytes": 83924,
+          "marker_kind": "last-modified",
+          "marker_value": "Wed, 30 Dec 2026 09:25:55 GMT"
+        }
+      ]
+    },
+    {
+      "source_url": "https://docs.swift.org/latest/data/documentation.json",
+      "affected_skills": [
+        "stack-swift-swiftui"
+      ],
+      "before_pin": {
+        "source_url": "https://docs.swift.org/latest/data/documentation.json",
+        "marker_kind": "content-sha256",
+        "marker_value": "3d33ee89ce68cfed0894801a83c7937802f8705f4061aaec29a49a479fd71ee7"
+      },
+      "after_pin": {
+        "source_url": "https://docs.swift.org/latest/data/documentation.json",
+        "marker_kind": "content-sha256",
+        "marker_value": "373d32852d04ffd0c9da4d5a125369017780324075cc322ab063bd4a3068261c"
+      },
+      "previous_body_sha256": "3d33ee89ce68cfed0894801a83c7937802f8705f4061aaec29a49a479fd71ee7",
+      "comparison": "retained body and current page",
+      "finding": "The document index adds FoundationEssentials and FoundationInternationalization under Libraries. No topic was removed or renamed.",
+      "observations": [
+        {
+          "final_url": "https://docs.swift.org/latest/data/documentation.json",
+          "observed_at": "2027-01-01T01:21:15.740129+00:00",
+          "raw_sha256": "373d32852d04ffd0c9da4d5a125369017780324075cc322ab063bd4a3068261c",
+          "body_bytes": 13500,
+          "marker_kind": "content-sha256",
+          "marker_value": "373d32852d04ffd0c9da4d5a125369017780324075cc322ab063bd4a3068261c"
+        },
+        {
+          "final_url": "https://docs.swift.org/latest/data/documentation.json",
+          "observed_at": "2027-01-01T01:22:04.905863+00:00",
+          "raw_sha256": "373d32852d04ffd0c9da4d5a125369017780324075cc322ab063bd4a3068261c",
+          "body_bytes": 13500,
+          "marker_kind": "content-sha256",
+          "marker_value": "373d32852d04ffd0c9da4d5a125369017780324075cc322ab063bd4a3068261c"
+        }
+      ]
+    },
+    {
+      "source_url": "https://experienceleague.adobe.com/en/docs/experience-manager",
+      "affected_skills": [
+        "stack-adobe-aem"
+      ],
+      "before_pin": {
+        "source_url": "https://experienceleague.adobe.com/en/docs/experience-manager",
+        "marker_kind": "last-modified",
+        "marker_value": "Wed, 18 Nov 2026 14:22:53 GMT"
+      },
+      "after_pin": {
+        "source_url": "https://experienceleague.adobe.com/en/docs/experience-manager",
+        "marker_kind": "last-modified",
+        "marker_value": "Tue, 15 Dec 2026 14:57:13 GMT"
+      },
+      "previous_body_sha256": "98eb59b66b16170e5b9149d9aa0ff2c299ff9396cbc6d08eb6a47735cc3a2a57",
+      "comparison": "identical retained bytes",
+      "finding": "The response body is byte-identical to the retained copy. Only the Last-Modified header moved.",
+      "observations": [
+        {
+          "final_url": "https://experienceleague.adobe.com/en/docs/experience-manager",
+          "observed_at": "2027-01-01T01:21:15.831709+00:00",
+          "raw_sha256": "98eb59b66b16170e5b9149d9aa0ff2c299ff9396cbc6d08eb6a47735cc3a2a57",
+          "body_bytes": 12773,
+          "marker_kind": "last-modified",
+          "marker_value": "Tue, 15 Dec 2026 14:57:13 GMT"
+        },
+        {
+          "final_url": "https://experienceleague.adobe.com/en/docs/experience-manager",
+          "observed_at": "2027-01-01T01:22:04.922606+00:00",
+          "raw_sha256": "98eb59b66b16170e5b9149d9aa0ff2c299ff9396cbc6d08eb6a47735cc3a2a57",
+          "body_bytes": 12773,
+          "marker_kind": "last-modified",
+          "marker_value": "Tue, 15 Dec 2026 14:57:13 GMT"
+        }
+      ]
+    },
+    {
+      "source_url": "https://genai.owasp.org/wp-json/wp/v2/llmrisk/254",
+      "affected_skills": [
+        "review-retrieval-grounding"
+      ],
+      "before_pin": {
+        "source_url": "https://genai.owasp.org/wp-json/wp/v2/llmrisk/254",
+        "marker_kind": "content-sha256",
+        "marker_value": "9d4c62198e38f9f6426568ba43c8f36d7f800769c222cb6fdfc042937f3cc86b"
+      },
+      "after_pin": {
+        "source_url": "https://genai.owasp.org/wp-json/wp/v2/llmrisk/254",
+        "marker_kind": "content-sha256",
+        "marker_value": "52973bf5bba5c99d6f76dfa52f5a7647442b0f6e858ff7d794104cc69e399bab"
+      },
+      "previous_body_sha256": "9d4c62198e38f9f6426568ba43c8f36d7f800769c222cb6fdfc042937f3cc86b",
+      "comparison": "retained body and current page",
+      "finding": "Only the search plugin version in the response metadata changed. The risk text is the same.",
+      "observations": [
+        {
+          "final_url": "https://genai.owasp.org/wp-json/wp/v2/llmrisk/254",
+          "observed_at": "2027-01-01T01:21:15.856296+00:00",
+          "raw_sha256": "52973bf5bba5c99d6f76dfa52f5a7647442b0f6e858ff7d794104cc69e399bab",
+          "body_bytes": 30936,
+          "marker_kind": "content-sha256",
+          "marker_value": "52973bf5bba5c99d6f76dfa52f5a7647442b0f6e858ff7d794104cc69e399bab"
+        },
+        {
+          "final_url": "https://genai.owasp.org/wp-json/wp/v2/llmrisk/254",
+          "observed_at": "2027-01-01T01:22:04.928745+00:00",
+          "raw_sha256": "52973bf5bba5c99d6f76dfa52f5a7647442b0f6e858ff7d794104cc69e399bab",
+          "body_bytes": 30936,
+          "marker_kind": "content-sha256",
+          "marker_value": "52973bf5bba5c99d6f76dfa52f5a7647442b0f6e858ff7d794104cc69e399bab"
+        }
+      ]
+    },
+    {
+      "source_url": "https://genai.owasp.org/wp-json/wp/v2/pages/50812",
+      "affected_skills": [
+        "review-agent-security"
+      ],
+      "before_pin": {
+        "source_url": "https://genai.owasp.org/wp-json/wp/v2/pages/50812",
+        "marker_kind": "normalized-content-sha256",
+        "marker_value": "5cc780080a660b60c9bf5b5f59adf0a16c8e61ba8ba8ba6fbbac967ccbac1328"
+      },
+      "after_pin": {
+        "source_url": "https://genai.owasp.org/wp-json/wp/v2/pages/50812",
+        "marker_kind": "normalized-content-sha256",
+        "marker_value": "1161b230c74a5533ae1b0ec9e425c0ce6935cc074b6079160493084550c13483"
+      },
+      "previous_body_sha256": "0cee852040f315522333558e250c24d4ff6a0ac1d36af5db1e96f8e3708d3492",
+      "comparison": "retained body and current page",
+      "finding": "The resource listing now includes a Russian edition of the agentic top 10 and no longer shows the secure MCP server development guide on this page. The page remains an index, and the security review asks for the specific control document.",
+      "observations": [
+        {
+          "final_url": "https://genai.owasp.org/wp-json/wp/v2/pages/50812",
+          "observed_at": "2027-01-01T01:21:15.991419+00:00",
+          "raw_sha256": "7ffe9886fd4b8853767085c07ee61844abd74f06b44175f1de6b7bcdbac33a8b",
+          "body_bytes": 602206,
+          "marker_kind": "normalized-content-sha256",
+          "marker_value": "1161b230c74a5533ae1b0ec9e425c0ce6935cc074b6079160493084550c13483"
+        },
+        {
+          "final_url": "https://genai.owasp.org/wp-json/wp/v2/pages/50812",
+          "observed_at": "2027-01-01T01:22:05.062902+00:00",
+          "raw_sha256": "7ffe9886fd4b8853767085c07ee61844abd74f06b44175f1de6b7bcdbac33a8b",
+          "body_bytes": 602206,
+          "marker_kind": "normalized-content-sha256",
+          "marker_value": "1161b230c74a5533ae1b0ec9e425c0ce6935cc074b6079160493084550c13483"
+        }
+      ]
+    },
+    {
+      "source_url": "https://git-scm.com/docs/git-merge",
+      "affected_skills": [
+        "resolve-merge-conflicts"
+      ],
+      "before_pin": {
+        "source_url": "https://git-scm.com/docs/git-merge",
+        "marker_kind": "last-modified",
+        "marker_value": "Thu, 26 Nov 2026 04:34:49 GMT"
+      },
+      "after_pin": {
+        "source_url": "https://git-scm.com/docs/git-merge",
+        "marker_kind": "last-modified",
+        "marker_value": "Thu, 31 Dec 2026 04:35:30 GMT"
+      },
+      "previous_body_sha256": "2c16355bcaf583b5fb77636ce2e128d2abb0cc14aab0a5bd91548b453c2e507c",
+      "comparison": "retained body and current page",
+      "finding": "The sections on how conflicts are presented and how to resolve them moved to a separate gitmergeconflicts page that this pin does not cover. Merge ancestry, unfinished merges, abort and continue remain. The page now reports Git 2.98.0. The conflict resolution skill cites no page address.",
+      "observations": [
+        {
+          "final_url": "https://git-scm.com/docs/git-merge",
+          "observed_at": "2027-01-01T01:21:16.072964+00:00",
+          "raw_sha256": "9c2ec5a1acea8ea249f77a946ac93b80dc06cb3d2ea3207b3caefebd598253bc",
+          "body_bytes": 135640,
+          "marker_kind": "last-modified",
+          "marker_value": "Thu, 31 Dec 2026 04:35:30 GMT"
+        },
+        {
+          "final_url": "https://git-scm.com/docs/git-merge",
+          "observed_at": "2027-01-01T01:22:05.079803+00:00",
+          "raw_sha256": "9c2ec5a1acea8ea249f77a946ac93b80dc06cb3d2ea3207b3caefebd598253bc",
+          "body_bytes": 135640,
+          "marker_kind": "last-modified",
+          "marker_value": "Thu, 31 Dec 2026 04:35:30 GMT"
+        }
+      ]
+    },
+    {
+      "source_url": "https://git-scm.com/docs/git-worktree",
+      "affected_skills": [
+        "finish-branch",
+        "assess-worktree-isolation"
+      ],
+      "before_pin": {
+        "source_url": "https://git-scm.com/docs/git-worktree",
+        "marker_kind": "content-sha256",
+        "marker_value": "068bf150dcb4b6a138a039b6978999e1df4d04f892c34c90c3334152dcf4d292"
+      },
+      "after_pin": {
+        "source_url": "https://git-scm.com/docs/git-worktree",
+        "marker_kind": "content-sha256",
+        "marker_value": "b8e34fc1efffa8e0671fbc5b3a38c1082589d52418e2bb970b2d5559ee74888e"
+      },
+      "previous_body_sha256": "068bf150dcb4b6a138a039b6978999e1df4d04f892c34c90c3334152dcf4d292",
+      "comparison": "retained body and current page",
+      "finding": "The page now says that root refs and pseudorefs are per worktree, names refs/bisect/, refs/rewritten/ and refs/worktree/ as the only unshared prefixes under refs/, and says that list will not grow. The shared and per-worktree model in the isolation reference still holds.",
+      "observations": [
+        {
+          "final_url": "https://git-scm.com/docs/git-worktree",
+          "observed_at": "2027-01-01T01:21:16.102124+00:00",
+          "raw_sha256": "b8e34fc1efffa8e0671fbc5b3a38c1082589d52418e2bb970b2d5559ee74888e",
+          "body_bytes": 100836,
+          "marker_kind": "content-sha256",
+          "marker_value": "b8e34fc1efffa8e0671fbc5b3a38c1082589d52418e2bb970b2d5559ee74888e"
+        },
+        {
+          "final_url": "https://git-scm.com/docs/git-worktree",
+          "observed_at": "2027-01-01T01:22:05.099306+00:00",
+          "raw_sha256": "b8e34fc1efffa8e0671fbc5b3a38c1082589d52418e2bb970b2d5559ee74888e",
+          "body_bytes": 100836,
+          "marker_kind": "content-sha256",
+          "marker_value": "b8e34fc1efffa8e0671fbc5b3a38c1082589d52418e2bb970b2d5559ee74888e"
+        }
+      ]
+    },
+    {
+      "source_url": "https://learn.chatgpt.com/docs/agent-configuration/subagents.md",
+      "affected_skills": [
+        "coordinate-agents"
+      ],
+      "before_pin": {
+        "source_url": "https://learn.chatgpt.com/docs/agent-configuration/subagents.md",
+        "marker_kind": "content-sha256",
+        "marker_value": "cd2b9d3a74eff357c4bc58dd6c58498c6b8f1291200309292b4e34d2c74dfa39"
+      },
+      "after_pin": {
+        "source_url": "https://learn.chatgpt.com/docs/agent-configuration/subagents.md",
+        "marker_kind": "content-sha256",
+        "marker_value": "baccaf46d742b71e6c5fce89f3eb0d3d9769f4542dd84c5687fa470454561bb2"
+      },
+      "previous_body_sha256": "cd2b9d3a74eff357c4bc58dd6c58498c6b8f1291200309292b4e34d2c74dfa39",
+      "comparison": "retained body and current page",
+      "finding": "The product is now called ChatGPT where the page said ChatGPT Work, and the model guidance names GPT-6.3 Astra. Delegation after a direct request, proactive delegation at Ultra, and inherited sandbox, permission, provider and MCP settings are unchanged. The client mapping reference still says ChatGPT Work.",
+      "observations": [
+        {
+          "final_url": "https://learn.chatgpt.com/docs/agent-configuration/subagents.md",
+          "observed_at": "2027-01-01T01:21:16.108737+00:00",
+          "raw_sha256": "baccaf46d742b71e6c5fce89f3eb0d3d9769f4542dd84c5687fa470454561bb2",
+          "body_bytes": 22839,
+          "marker_kind": "content-sha256",
+          "marker_value": "baccaf46d742b71e6c5fce89f3eb0d3d9769f4542dd84c5687fa470454561bb2"
+        },
+        {
+          "final_url": "https://learn.chatgpt.com/docs/agent-configuration/subagents.md",
+          "observed_at": "2027-01-01T01:22:05.312843+00:00",
+          "raw_sha256": "baccaf46d742b71e6c5fce89f3eb0d3d9769f4542dd84c5687fa470454561bb2",
+          "body_bytes": 22839,
+          "marker_kind": "content-sha256",
+          "marker_value": "baccaf46d742b71e6c5fce89f3eb0d3d9769f4542dd84c5687fa470454561bb2"
+        }
+      ]
+    },
+    {
+      "source_url": "https://learn.microsoft.com/en-us/dotnet/",
+      "affected_skills": [
+        "stack-csharp-dotnet"
+      ],
+      "before_pin": {
+        "source_url": "https://learn.microsoft.com/en-us/dotnet/",
+        "marker_kind": "etag",
+        "marker_value": "\"cGtD0UT5dESPOlkT2j+Lx/L4wpw=\""
+      },
+      "after_pin": {
+        "source_url": "https://learn.microsoft.com/en-us/dotnet/",
+        "marker_kind": "etag",
+        "marker_value": "\"eBPXn11OXyUaN4b3Z6Wl/+MI148=\""
+      },
+      "previous_body_sha256": "8847a71c514a595d2098b9e7a0c0470096088e95f295c0a73819379e68d767b3",
+      "comparison": "retained body and current page",
+      "finding": "The only text change is an added documentation index line.",
+      "observations": [
+        {
+          "final_url": "https://learn.microsoft.com/en-us/dotnet/",
+          "observed_at": "2027-01-01T01:21:16.120193+00:00",
+          "raw_sha256": "21ba40a4764758788b714dc2e2479d64b14332d7c0811199dc90adc373062e41",
+          "body_bytes": 71255,
+          "marker_kind": "etag",
+          "marker_value": "\"eBPXn11OXyUaN4b3Z6Wl/+MI148=\""
+        },
+        {
+          "final_url": "https://learn.microsoft.com/en-us/dotnet/",
+          "observed_at": "2027-01-01T01:22:05.316735+00:00",
+          "raw_sha256": "21ba40a4764758788b714dc2e2479d64b14332d7c0811199dc90adc373062e41",
+          "body_bytes": 71255,
+          "marker_kind": "etag",
+          "marker_value": "\"eBPXn11OXyUaN4b3Z6Wl/+MI148=\""
+        }
+      ]
+    },
+    {
+      "source_url": "https://nextjs.org/docs/app/guides/ai-agents.md",
+      "affected_skills": [
+        "deliver-nextjs-feature"
+      ],
+      "before_pin": {
+        "source_url": "https://nextjs.org/docs/app/guides/ai-agents.md",
+        "marker_kind": "content-sha256",
+        "marker_value": "b0586577009083e7ad24bdbb9e6c7570c6a05b9af92be43dd220ac315bda7b22"
+      },
+      "after_pin": {
+        "source_url": "https://nextjs.org/docs/app/guides/ai-agents.md",
+        "marker_kind": "content-sha256",
+        "marker_value": "121045ba37f2725bb0b9c8a882018c5e657bd7b1d2b622f523b1bc63a1b8c0f1"
+      },
+      "previous_body_sha256": "b0586577009083e7ad24bdbb9e6c7570c6a05b9af92be43dd220ac315bda7b22",
+      "comparison": "retained body and current page",
+      "finding": "The bundled documentation layout dropped its numbered folders and added a search index. In Next.js 16.5 and later, next dev creates and updates the managed AGENTS.md block by default, so starting it can edit that file. Agent feedback stays off by default and needs telemetry. The delivery reference already handles missing bundled documentation and requires authorization to start services or report feedback.",
+      "observations": [
+        {
+          "final_url": "https://nextjs.org/docs/app/guides/ai-agents.md",
+          "observed_at": "2027-01-01T01:21:16.267329+00:00",
+          "raw_sha256": "121045ba37f2725bb0b9c8a882018c5e657bd7b1d2b622f523b1bc63a1b8c0f1",
+          "body_bytes": 22084,
+          "marker_kind": "content-sha256",
+          "marker_value": "121045ba37f2725bb0b9c8a882018c5e657bd7b1d2b622f523b1bc63a1b8c0f1"
+        },
+        {
+          "final_url": "https://nextjs.org/docs/app/guides/ai-agents.md",
+          "observed_at": "2027-01-01T01:22:05.360999+00:00",
+          "raw_sha256": "121045ba37f2725bb0b9c8a882018c5e657bd7b1d2b622f523b1bc63a1b8c0f1",
+          "body_bytes": 22084,
+          "marker_kind": "content-sha256",
+          "marker_value": "121045ba37f2725bb0b9c8a882018c5e657bd7b1d2b622f523b1bc63a1b8c0f1"
+        }
+      ]
+    },
+    {
+      "source_url": "https://nextjs.org/docs/app/guides/authentication.md",
+      "affected_skills": [
+        "review-nextjs-cache-auth"
+      ],
+      "before_pin": {
+        "source_url": "https://nextjs.org/docs/app/guides/authentication.md",
+        "marker_kind": "content-sha256",
+        "marker_value": "f4608252c172e3e104a8c5339b06abba629945afc16184f7b749fdc688e17e3a"
+      },
+      "after_pin": {
+        "source_url": "https://nextjs.org/docs/app/guides/authentication.md",
+        "marker_kind": "content-sha256",
+        "marker_value": "5294b950dabf967e6b0f953a961ee89b6b12bb2e3cab52d252939fecb697787c"
+      },
+      "previous_body_sha256": "f4608252c172e3e104a8c5339b06abba629945afc16184f7b749fdc688e17e3a",
+      "comparison": "retained body and current page",
+      "finding": "Only one link target and the page date changed.",
+      "observations": [
+        {
+          "final_url": "https://nextjs.org/docs/app/guides/authentication.md",
+          "observed_at": "2027-01-01T01:21:16.317477+00:00",
+          "raw_sha256": "5294b950dabf967e6b0f953a961ee89b6b12bb2e3cab52d252939fecb697787c",
+          "body_bytes": 48360,
+          "marker_kind": "content-sha256",
+          "marker_value": "5294b950dabf967e6b0f953a961ee89b6b12bb2e3cab52d252939fecb697787c"
+        },
+        {
+          "final_url": "https://nextjs.org/docs/app/guides/authentication.md",
+          "observed_at": "2027-01-01T01:22:05.449349+00:00",
+          "raw_sha256": "5294b950dabf967e6b0f953a961ee89b6b12bb2e3cab52d252939fecb697787c",
+          "body_bytes": 48360,
+          "marker_kind": "content-sha256",
+          "marker_value": "5294b950dabf967e6b0f953a961ee89b6b12bb2e3cab52d252939fecb697787c"
+        }
+      ]
+    },
+    {
+      "source_url": "https://nextjs.org/docs/app/guides/upgrading/version-16",
+      "affected_skills": [
+        "plan-change"
+      ],
+      "before_pin": {
+        "source_url": "https://nextjs.org/docs/app/guides/upgrading/version-16",
+        "marker_kind": "content-sha256",
+        "marker_value": "03bacca672adf7bf1a96ed8d3eeea9ded09b0e581425fd5e54ef58b0dbbdc3cc"
+      },
+      "after_pin": {
+        "source_url": "https://nextjs.org/docs/app/guides/upgrading/version-16",
+        "marker_kind": "content-sha256",
+        "marker_value": "7b5c606e1d884ba797784c14be6d9559ed06eec7bd165b84213cb3bbc1c06e2b"
+      },
+      "previous_body_sha256": "03bacca672adf7bf1a96ed8d3eeea9ded09b0e581425fd5e54ef58b0dbbdc3cc",
+      "comparison": "retained body and current page",
+      "finding": "A new section explains that the upgrade turns on newer React Hooks lint rules that can fail code which passed before, and the removed options now include experimental.lockDistDir in 16.5.0. The planning reference already reads the exact installed and proposed versions and traces changed APIs through real callers.",
+      "observations": [
+        {
+          "final_url": "https://nextjs.org/docs/app/guides/upgrading/version-16",
+          "observed_at": "2027-01-01T01:21:16.329120+00:00",
+          "raw_sha256": "7b5c606e1d884ba797784c14be6d9559ed06eec7bd165b84213cb3bbc1c06e2b",
+          "body_bytes": 1650886,
+          "marker_kind": "content-sha256",
+          "marker_value": "7b5c606e1d884ba797784c14be6d9559ed06eec7bd165b84213cb3bbc1c06e2b"
+        },
+        {
+          "final_url": "https://nextjs.org/docs/app/guides/upgrading/version-16",
+          "observed_at": "2027-01-01T01:22:05.486992+00:00",
+          "raw_sha256": "7b5c606e1d884ba797784c14be6d9559ed06eec7bd165b84213cb3bbc1c06e2b",
+          "body_bytes": 1650886,
+          "marker_kind": "content-sha256",
+          "marker_value": "7b5c606e1d884ba797784c14be6d9559ed06eec7bd165b84213cb3bbc1c06e2b"
+        }
+      ]
+    },
+    {
+      "source_url": "https://opentelemetry.io/docs/concepts/signals/",
+      "affected_skills": [
+        "design-observability"
+      ],
+      "before_pin": {
+        "source_url": "https://opentelemetry.io/docs/concepts/signals/",
+        "marker_kind": "normalized-content-sha256",
+        "marker_value": "c8e91faa8163ab8b93e175614ea7507d92bf19df7c1985ce9026b35f803184ae"
+      },
+      "after_pin": {
+        "source_url": "https://opentelemetry.io/docs/concepts/signals/",
+        "marker_kind": "normalized-content-sha256",
+        "marker_value": "0626f7fa0baeca68ccb7feb342aefdba7d3f7fb82bc571b4991f6e1e46a56ee8"
+      },
+      "previous_body_sha256": "c02c71a69b431c4f032da24c103293324411626c1e9a063f160925777a3f0c2d",
+      "comparison": "retained body and current page",
+      "finding": "The signals text is the same. Only stylesheet names, sidebar entries and specification version numbers in the navigation changed.",
+      "observations": [
+        {
+          "final_url": "https://opentelemetry.io/docs/concepts/signals/",
+          "observed_at": "2027-01-01T01:21:16.348747+00:00",
+          "raw_sha256": "4fd5bdb45335de0ccc0a26cb2c1574b61ac4a994d39ce788b9ecea55179d6f30",
+          "body_bytes": 406965,
+          "marker_kind": "normalized-content-sha256",
+          "marker_value": "0626f7fa0baeca68ccb7feb342aefdba7d3f7fb82bc571b4991f6e1e46a56ee8"
+        },
+        {
+          "final_url": "https://opentelemetry.io/docs/concepts/signals/",
+          "observed_at": "2027-01-01T01:22:05.535217+00:00",
+          "raw_sha256": "4fd5bdb45335de0ccc0a26cb2c1574b61ac4a994d39ce788b9ecea55179d6f30",
+          "body_bytes": 406965,
+          "marker_kind": "normalized-content-sha256",
+          "marker_value": "0626f7fa0baeca68ccb7feb342aefdba7d3f7fb82bc571b4991f6e1e46a56ee8"
+        }
+      ]
+    },
+    {
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+      "affected_skills": [
+        "draft-prompt",
+        "review-engineering-prompt"
+      ],
+      "before_pin": {
+        "source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+        "marker_kind": "content-sha256",
+        "marker_value": "f10184ae3290220ecbb2463bb484332da856ef725123b5e4819b3e32339cccf3"
+      },
+      "after_pin": {
+        "source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+        "marker_kind": "content-sha256",
+        "marker_value": "fd3fbd64a7aa86fa805da9d849c1170efcb49f6834ee35364b6ea1bc1f7faad1"
+      },
+      "previous_body_sha256": "f10184ae3290220ecbb2463bb484332da856ef725123b5e4819b3e32339cccf3",
+      "comparison": "retained body and current page",
+      "finding": "The page was reorganized, adds Claude Sonnet 5.6 and Claude Opus 5.6, moves more per-model advice into model guides, states that thinking is on by default for Claude 5 and later models, and rewrites the steps for leaving extended thinking. Clarity, context, examples and per-model evaluation still support the two prompt skills, which adopt no model-specific setting.",
+      "observations": [
+        {
+          "final_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "observed_at": "2027-01-01T01:21:16.386341+00:00",
+          "raw_sha256": "fd3fbd64a7aa86fa805da9d849c1170efcb49f6834ee35364b6ea1bc1f7faad1",
+          "body_bytes": 87778,
+          "marker_kind": "content-sha256",
+          "marker_value": "fd3fbd64a7aa86fa805da9d849c1170efcb49f6834ee35364b6ea1bc1f7faad1"
+        },
+        {
+          "final_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+          "observed_at": "2027-01-01T01:22:05.589840+00:00",
+          "raw_sha256": "fd3fbd64a7aa86fa805da9d849c1170efcb49f6834ee35364b6ea1bc1f7faad1",
+          "body_bytes": 87778,
+          "marker_kind": "content-sha256",
+          "marker_value": "fd3fbd64a7aa86fa805da9d849c1170efcb49f6834ee35364b6ea1bc1f7faad1"
+        }
+      ]
+    },
+    {
+      "source_url": "https://raw.githubusercontent.com/python/cpython/3.15/Doc/contents.rst",
+      "affected_skills": [
+        "stack-python"
+      ],
+      "before_pin": {
+        "source_url": "https://raw.githubusercontent.com/python/cpython/3.15/Doc/contents.rst",
+        "marker_kind": "content-sha256",
+        "marker_value": "6d973f2c8d0ce0be153f0bcc88aea8018e30e06e0de044e52c6d9abf32c11adc"
+      },
+      "after_pin": {
+        "source_url": "https://raw.githubusercontent.com/python/cpython/3.15/Doc/contents.rst",
+        "marker_kind": "content-sha256",
+        "marker_value": "71c68ec0d8bf9e82f62514defed7172ad886dde71ef083235cb1708bc9952207"
+      },
+      "previous_body_sha256": "6d973f2c8d0ce0be153f0bcc88aea8018e30e06e0de044e52c6d9abf32c11adc",
+      "comparison": "retained body and current page",
+      "finding": "The same documentation sections appear in a new order.",
+      "observations": [
+        {
+          "final_url": "https://raw.githubusercontent.com/python/cpython/3.15/Doc/contents.rst",
+          "observed_at": "2027-01-01T01:21:16.389695+00:00",
+          "raw_sha256": "71c68ec0d8bf9e82f62514defed7172ad886dde71ef083235cb1708bc9952207",
+          "body_bytes": 443,
+          "marker_kind": "content-sha256",
+          "marker_value": "71c68ec0d8bf9e82f62514defed7172ad886dde71ef083235cb1708bc9952207"
+        },
+        {
+          "final_url": "https://raw.githubusercontent.com/python/cpython/3.15/Doc/contents.rst",
+          "observed_at": "2027-01-01T01:22:05.620258+00:00",
+          "raw_sha256": "71c68ec0d8bf9e82f62514defed7172ad886dde71ef083235cb1708bc9952207",
+          "body_bytes": 443,
+          "marker_kind": "content-sha256",
+          "marker_value": "71c68ec0d8bf9e82f62514defed7172ad886dde71ef083235cb1708bc9952207"
+        }
+      ]
+    },
+    {
+      "source_url": "https://react.dev/learn/you-might-not-need-an-effect",
+      "affected_skills": [
+        "diagnose-react-rendering"
+      ],
+      "before_pin": {
+        "source_url": "https://react.dev/learn/you-might-not-need-an-effect",
+        "marker_kind": "content-sha256",
+        "marker_value": "f8a777fb647f2d7b50f80d7a0f0cae86addb2cf7804258fed2c2fb30c724b543"
+      },
+      "after_pin": {
+        "source_url": "https://react.dev/learn/you-might-not-need-an-effect",
+        "marker_kind": "content-sha256",
+        "marker_value": "793a48044c3147fac04445895a66a9fb17b4fcd095b55d4c9912e0ecccf2bbc6"
+      },
+      "previous_body_sha256": "f8a777fb647f2d7b50f80d7a0f0cae86addb2cf7804258fed2c2fb30c724b543",
+      "comparison": "retained body and current page",
+      "finding": "The visible text is unchanged. Only build identifiers and asset names differ.",
+      "observations": [
+        {
+          "final_url": "https://react.dev/learn/you-might-not-need-an-effect",
+          "observed_at": "2027-01-01T01:21:16.589429+00:00",
+          "raw_sha256": "793a48044c3147fac04445895a66a9fb17b4fcd095b55d4c9912e0ecccf2bbc6",
+          "body_bytes": 414597,
+          "marker_kind": "content-sha256",
+          "marker_value": "793a48044c3147fac04445895a66a9fb17b4fcd095b55d4c9912e0ecccf2bbc6"
+        },
+        {
+          "final_url": "https://react.dev/learn/you-might-not-need-an-effect",
+          "observed_at": "2027-01-01T01:22:05.702144+00:00",
+          "raw_sha256": "793a48044c3147fac04445895a66a9fb17b4fcd095b55d4c9912e0ecccf2bbc6",
+          "body_bytes": 414597,
+          "marker_kind": "content-sha256",
+          "marker_value": "793a48044c3147fac04445895a66a9fb17b4fcd095b55d4c9912e0ecccf2bbc6"
+        }
+      ]
+    },
+    {
+      "source_url": "https://slsa.dev/spec/v1.2/provenance",
+      "affected_skills": [
+        "review-dependencies"
+      ],
+      "before_pin": {
+        "source_url": "https://slsa.dev/spec/v1.2/provenance",
+        "marker_kind": "etag",
+        "marker_value": "\"404df5e45085af8c862d3388dd7f8529-ssl\""
+      },
+      "after_pin": {
+        "source_url": "https://slsa.dev/spec/v1.2/provenance",
+        "marker_kind": "etag",
+        "marker_value": "\"0a17299183752778279751157ab9cb67-ssl\""
+      },
+      "previous_body_sha256": "bfc5dcdaedc5d02bd10bb5c57c54f38cf755b2e266a8603eb719ab04db510495",
+      "comparison": "identical retained bytes",
+      "finding": "The response body is byte-identical to the retained copy. Only the ETag moved.",
+      "observations": [
+        {
+          "final_url": "https://slsa.dev/spec/v1.2/provenance",
+          "observed_at": "2027-01-01T01:21:16.606623+00:00",
+          "raw_sha256": "bfc5dcdaedc5d02bd10bb5c57c54f38cf755b2e266a8603eb719ab04db510495",
+          "body_bytes": 17272,
+          "marker_kind": "etag",
+          "marker_value": "\"0a17299183752778279751157ab9cb67-ssl\""
+        },
+        {
+          "final_url": "https://slsa.dev/spec/v1.2/provenance",
+          "observed_at": "2027-01-01T01:22:05.800539+00:00",
+          "raw_sha256": "bfc5dcdaedc5d02bd10bb5c57c54f38cf755b2e266a8603eb719ab04db510495",
+          "body_bytes": 17272,
+          "marker_kind": "etag",
+          "marker_value": "\"0a17299183752778279751157ab9cb67-ssl\""
+        }
+      ]
+    },
+    {
+      "source_url": "https://trailhead.salesforce.com/content/learn/modules/apex_database/apex_database_intro",
+      "affected_skills": [
+        "stack-salesforce-apex"
+      ],
+      "before_pin": {
+        "source_url": "https://trailhead.salesforce.com/content/learn/modules/apex_database/apex_database_intro",
+        "marker_kind": "normalized-content-sha256",
+        "marker_value": "f7640e4cb9674bdaa665f38c12ae4342945f4b74682c688be3e0a2d928a777f8"
+      },
+      "after_pin": {
+        "source_url": "https://trailhead.salesforce.com/content/learn/modules/apex_database/apex_database_intro",
+        "marker_kind": "normalized-content-sha256",
+        "marker_value": "1c966296afefb61780e1fcce37814dc0db75bfe9ef7b2368b6755a63fa2cd906"
+      },
+      "previous_body_sha256": "df8a88765a62d68557db9cd5f74a962774667b6153a5dfe43529abdc72847ddb",
+      "comparison": "retained body and current page",
+      "finding": "One navigation label changed. The tutorial text is the same.",
+      "observations": [
+        {
+          "final_url": "https://trailhead.salesforce.com/content/learn/modules/apex_database/apex_database_intro",
+          "observed_at": "2027-01-01T01:21:16.669720+00:00",
+          "raw_sha256": "a337026dfa565305d3109ceccc4ae310f08a8e23742fa7cb0468dec6f659484e",
+          "body_bytes": 237763,
+          "marker_kind": "normalized-content-sha256",
+          "marker_value": "1c966296afefb61780e1fcce37814dc0db75bfe9ef7b2368b6755a63fa2cd906"
+        },
+        {
+          "final_url": "https://trailhead.salesforce.com/content/learn/modules/apex_database/apex_database_intro",
+          "observed_at": "2027-01-01T01:22:05.871915+00:00",
+          "raw_sha256": "4a8035cf4de18387c19ab155623e201063f290f299d710a43ba6a6b43beaee6e",
+          "body_bytes": 237763,
+          "marker_kind": "normalized-content-sha256",
+          "marker_value": "1c966296afefb61780e1fcce37814dc0db75bfe9ef7b2368b6755a63fa2cd906"
+        }
+      ]
+    },
+    {
+      "source_url": "https://www.drupal.org/docs/develop",
+      "affected_skills": [
+        "stack-php-drupal"
+      ],
+      "before_pin": {
+        "source_url": "https://www.drupal.org/docs/develop",
+        "marker_kind": "normalized-content-sha256",
+        "marker_value": "910434d31cb07771a11da75b2f51e78f66b3131391ea4f356e08d7af084a9d33"
+      },
+      "after_pin": {
+        "source_url": "https://www.drupal.org/docs/develop",
+        "marker_kind": "normalized-content-sha256",
+        "marker_value": "b19300247911b70fb1471aca87383cebf29f632c0e72c9b0aa62f3a166ea4318"
+      },
+      "previous_body_sha256": "e8383430a76148fd3d20149f9f54c2087fe51b3240767ae9b07cd39841b8ecc0",
+      "comparison": "retained body and current page",
+      "finding": "The page added a donation banner and updated a status label and the copyright year. The address now redirects to classic.drupal.org. The development guidance is unchanged.",
+      "observations": [
+        {
+          "final_url": "https://classic.drupal.org/docs/develop",
+          "observed_at": "2027-01-01T01:21:16.738964+00:00",
+          "raw_sha256": "5257495bb93d2bcc53316e300ff37a69d0a6850fd708a7278e194b9eac273c02",
+          "body_bytes": 59876,
+          "marker_kind": "normalized-content-sha256",
+          "marker_value": "b19300247911b70fb1471aca87383cebf29f632c0e72c9b0aa62f3a166ea4318"
+        },
+        {
+          "final_url": "https://classic.drupal.org/docs/develop",
+          "observed_at": "2027-01-01T01:22:05.923095+00:00",
+          "raw_sha256": "5257495bb93d2bcc53316e300ff37a69d0a6850fd708a7278e194b9eac273c02",
+          "body_bytes": 59876,
+          "marker_kind": "normalized-content-sha256",
+          "marker_value": "b19300247911b70fb1471aca87383cebf29f632c0e72c9b0aa62f3a166ea4318"
+        }
+      ]
+    },
+    {
+      "source_url": "https://www.postgresql.org/docs/18/sql-explain.html",
+      "affected_skills": [
+        "stack-postgresql-sql"
+      ],
+      "before_pin": {
+        "source_url": "https://www.postgresql.org/docs/18/sql-explain.html",
+        "marker_kind": "content-sha256",
+        "marker_value": "1d3ebccdf539c320a932deb65c54136f295dd1fc256f538fd0f230651dedf516"
+      },
+      "after_pin": {
+        "source_url": "https://www.postgresql.org/docs/18/sql-explain.html",
+        "marker_kind": "content-sha256",
+        "marker_value": "72524058cf3f09cc35aae813728261c9086f40429249604f825b2717ed437e82"
+      },
+      "previous_body_sha256": "1d3ebccdf539c320a932deb65c54136f295dd1fc256f538fd0f230651dedf516",
+      "comparison": "retained body and current page",
+      "finding": "The page text is the same. Only cache-busting asset versions differ.",
+      "observations": [
+        {
+          "final_url": "https://www.postgresql.org/docs/18/sql-explain.html",
+          "observed_at": "2027-01-01T01:21:16.757488+00:00",
+          "raw_sha256": "72524058cf3f09cc35aae813728261c9086f40429249604f825b2717ed437e82",
+          "body_bytes": 34834,
+          "marker_kind": "content-sha256",
+          "marker_value": "72524058cf3f09cc35aae813728261c9086f40429249604f825b2717ed437e82"
+        },
+        {
+          "final_url": "https://www.postgresql.org/docs/18/sql-explain.html",
+          "observed_at": "2027-01-01T01:22:06.065824+00:00",
+          "raw_sha256": "72524058cf3f09cc35aae813728261c9086f40429249604f825b2717ed437e82",
+          "body_bytes": 34834,
+          "marker_kind": "content-sha256",
+          "marker_value": "72524058cf3f09cc35aae813728261c9086f40429249604f825b2717ed437e82"
+        }
+      ]
+    },
+    {
+      "source_url": "https://www.postgresql.org/docs/current/",
+      "affected_skills": [
+        "stack-postgresql-sql"
+      ],
+      "before_pin": {
+        "source_url": "https://www.postgresql.org/docs/current/",
+        "marker_kind": "content-sha256",
+        "marker_value": "e37d3d655b704389087f789a2c6bace0f99619c960ef432cbfe5859ba32aafbc"
+      },
+      "after_pin": {
+        "source_url": "https://www.postgresql.org/docs/current/",
+        "marker_kind": "content-sha256",
+        "marker_value": "ccc114c6e9496fad23cb75f986074c0ae3a953717d49b901f043e4c46f15d8a0"
+      },
+      "previous_body_sha256": "e37d3d655b704389087f789a2c6bace0f99619c960ef432cbfe5859ba32aafbc",
+      "comparison": "retained body and current page",
+      "finding": "The page text is the same and the current manual is still 19.0. Only cache-busting asset versions differ.",
+      "observations": [
+        {
+          "final_url": "https://www.postgresql.org/docs/current/",
+          "observed_at": "2027-01-01T01:21:16.833840+00:00",
+          "raw_sha256": "ccc114c6e9496fad23cb75f986074c0ae3a953717d49b901f043e4c46f15d8a0",
+          "body_bytes": 25368,
+          "marker_kind": "content-sha256",
+          "marker_value": "ccc114c6e9496fad23cb75f986074c0ae3a953717d49b901f043e4c46f15d8a0"
+        },
+        {
+          "final_url": "https://www.postgresql.org/docs/current/",
+          "observed_at": "2027-01-01T01:22:06.113376+00:00",
+          "raw_sha256": "ccc114c6e9496fad23cb75f986074c0ae3a953717d49b901f043e4c46f15d8a0",
+          "body_bytes": 25368,
+          "marker_kind": "content-sha256",
+          "marker_value": "ccc114c6e9496fad23cb75f986074c0ae3a953717d49b901f043e4c46f15d8a0"
+        }
+      ]
+    },
+    {
+      "source_url": "https://www.swift.org/swift-evolution/",
+      "affected_skills": [
+        "diagnose-swift-concurrency",
+        "stack-swift-swiftui"
+      ],
+      "before_pin": {
+        "source_url": "https://www.swift.org/swift-evolution/",
+        "marker_kind": "content-sha256",
+        "marker_value": "0fe0b43d54b2840d4b431baea9c9ea066c04ba56a4136f64dc06e3b45f3b7e86"
+      },
+      "after_pin": {
+        "source_url": "https://www.swift.org/swift-evolution/",
+        "marker_kind": "content-sha256",
+        "marker_value": "9bb555a229146a8d25a6944403d3d0a180c39a75b4c3cd93b9db13d0cc5ce7d5"
+      },
+      "previous_body_sha256": "0fe0b43d54b2840d4b431baea9c9ea066c04ba56a4136f64dc06e3b45f3b7e86",
+      "comparison": "retained body and current page",
+      "finding": "The landing text is the same. The site header shows a newer Swift release number and an install link changed. The proposal list still loads by script and this pin does not cover it.",
+      "observations": [
+        {
+          "final_url": "https://www.swift.org/swift-evolution/",
+          "observed_at": "2027-01-01T01:21:16.912585+00:00",
+          "raw_sha256": "9bb555a229146a8d25a6944403d3d0a180c39a75b4c3cd93b9db13d0cc5ce7d5",
+          "body_bytes": 21195,
+          "marker_kind": "content-sha256",
+          "marker_value": "9bb555a229146a8d25a6944403d3d0a180c39a75b4c3cd93b9db13d0cc5ce7d5"
+        },
+        {
+          "final_url": "https://www.swift.org/swift-evolution/",
+          "observed_at": "2027-01-01T01:22:06.122728+00:00",
+          "raw_sha256": "9bb555a229146a8d25a6944403d3d0a180c39a75b4c3cd93b9db13d0cc5ce7d5",
+          "body_bytes": 21195,
+          "marker_kind": "content-sha256",
+          "marker_value": "9bb555a229146a8d25a6944403d3d0a180c39a75b4c3cd93b9db13d0cc5ce7d5"
+        }
+      ]
+    },
+    {
+      "source_url": "https://www.typescriptlang.org/docs/",
+      "affected_skills": [
+        "stack-typescript-javascript"
+      ],
+      "before_pin": {
+        "source_url": "https://www.typescriptlang.org/docs/",
+        "marker_kind": "content-sha256",
+        "marker_value": "0cf5d39dbda3cd48f105f76a9c77880c178fb4a6cbdddc8bcf433deb4fb0cf3a"
+      },
+      "after_pin": {
+        "source_url": "https://www.typescriptlang.org/docs/",
+        "marker_kind": "content-sha256",
+        "marker_value": "0f4240ccc8b4aa2e72d8dc2a917af75c7a7695a1188e5100da29fc494d0d7bb8"
+      },
+      "previous_body_sha256": "0cf5d39dbda3cd48f105f76a9c77880c178fb4a6cbdddc8bcf433deb4fb0cf3a",
+      "comparison": "retained body and current page",
+      "finding": "The index now lists TypeScript 7.1 notes and a content mappers section. The entries on compiler configuration and modules remain.",
+      "observations": [
+        {
+          "final_url": "https://www.typescriptlang.org/docs/",
+          "observed_at": "2027-01-01T01:21:17.039496+00:00",
+          "raw_sha256": "0f4240ccc8b4aa2e72d8dc2a917af75c7a7695a1188e5100da29fc494d0d7bb8",
+          "body_bytes": 173830,
+          "marker_kind": "content-sha256",
+          "marker_value": "0f4240ccc8b4aa2e72d8dc2a917af75c7a7695a1188e5100da29fc494d0d7bb8"
+        },
+        {
+          "final_url": "https://www.typescriptlang.org/docs/",
+          "observed_at": "2027-01-01T01:22:06.187113+00:00",
+          "raw_sha256": "0f4240ccc8b4aa2e72d8dc2a917af75c7a7695a1188e5100da29fc494d0d7bb8",
+          "body_bytes": 173830,
+          "marker_kind": "content-sha256",
+          "marker_value": "0f4240ccc8b4aa2e72d8dc2a917af75c7a7695a1188e5100da29fc494d0d7bb8"
+        }
+      ]
+    },
+    {
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
+      "affected_skills": [
+        "review-interface-motion"
+      ],
+      "before_pin": {
+        "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
+        "marker_kind": "last-modified",
+        "marker_value": "Thu, 03 Sep 2026 15:17:59 GMT"
+      },
+      "after_pin": {
+        "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
+        "marker_kind": "last-modified",
+        "marker_value": "Thu, 03 Dec 2026 09:06:02 GMT"
+      },
+      "previous_body_sha256": "14af35e29c3c990a8de49207a26b260c1812eb09b2c70b25f3750a9f114c12f2",
+      "comparison": "retained body and current page",
+      "finding": "The definitions heading changed from Key Terms to Glossary. The page still describes Success Criterion 2.3.3 at Level AAA.",
+      "observations": [
+        {
+          "final_url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
+          "observed_at": "2027-01-01T01:21:17.144271+00:00",
+          "raw_sha256": "d326783f145345139d265ed3a5c8b009fde734e7d1f627a9aaa9c3ec239b5beb",
+          "body_bytes": 36895,
+          "marker_kind": "last-modified",
+          "marker_value": "Thu, 03 Dec 2026 09:06:02 GMT"
+        },
+        {
+          "final_url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
+          "observed_at": "2027-01-01T01:22:06.358576+00:00",
+          "raw_sha256": "d326783f145345139d265ed3a5c8b009fde734e7d1f627a9aaa9c3ec239b5beb",
+          "body_bytes": 36895,
+          "marker_kind": "last-modified",
+          "marker_value": "Thu, 03 Dec 2026 09:06:02 GMT"
+        }
+      ]
+    },
+    {
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
+      "affected_skills": [
+        "review-interface-motion"
+      ],
+      "before_pin": {
+        "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
+        "marker_kind": "last-modified",
+        "marker_value": "Fri, 06 Nov 2026 08:56:14 GMT"
+      },
+      "after_pin": {
+        "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
+        "marker_kind": "last-modified",
+        "marker_value": "Thu, 03 Dec 2026 09:06:02 GMT"
+      },
+      "previous_body_sha256": "7780b8cdbca2f3434bdb15ebfb7fe890f68474689c4614fa04697fe65dafb7a2",
+      "comparison": "retained body and current page",
+      "finding": "Only a heading and capitalization changed. The page still describes Success Criterion 2.2.2 at Level A, with separate conditions for movement and automatic updates.",
+      "observations": [
+        {
+          "final_url": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
+          "observed_at": "2027-01-01T01:21:17.146437+00:00",
+          "raw_sha256": "326f16e0eb45215c9e5408d1bd9f92f0fa553fbe969c18d419d5cc2947d4a489",
+          "body_bytes": 61788,
+          "marker_kind": "last-modified",
+          "marker_value": "Thu, 03 Dec 2026 09:06:02 GMT"
+        },
+        {
+          "final_url": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
+          "observed_at": "2027-01-01T01:22:06.417506+00:00",
+          "raw_sha256": "326f16e0eb45215c9e5408d1bd9f92f0fa553fbe969c18d419d5cc2947d4a489",
+          "body_bytes": 61788,
+          "marker_kind": "last-modified",
+          "marker_value": "Thu, 03 Dec 2026 09:06:02 GMT"
+        }
+      ]
+    }
+  ]
+}
