@@ -510,8 +510,8 @@
     },
     "releases/0.19.0/manifest.json": {
       "before_sha256": "d7a51da9b59ec68ed97d8c7c4aa7d86bf4b1992def52f633756000d7505ae4b9",
-      "after_sha256": "0a09da7f9bf7964fc8a07e9c5d6390a922098c849e11e1cc6c869109978c4632",
-      "expression_and_license_review": "Recorded checksums for local regenerated distributions and their exact source commit. Preserved existing MIT terms and historical release evidence."
+      "after_sha256": "03f1b766cb3e55335d80eec9641d1685c6a2d7687c5eb7c6592c5ba59ac94b7e",
+      "expression_and_license_review": "Recorded checksums for local regenerated distributions and their exact source commit. Preserved existing MIT terms and historical release evidence. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release."
     },
     "tests/test_expression_disposition.py": {
       "before_sha256": "54cf9c56f275325d55ef3fc49760cb7d76403d14340b47297652af4b0cc802cb",
