@@ -1,7 +1,7 @@
 {
   "$schema": "../manifest-schema.json",
   "catalog_version": "0.19.0",
-  "source_commit": "e8bb4ef4f75b9efb8a2d1dab2b8e7310a04f3e0b",
+  "source_commit": "68ffbba8db48c47b29e9f268edbb6316d3a7b2b8",
   "created_on": "2026-12-31",
   "artifacts": [
     {
@@ -82,7 +82,7 @@
     {
       "kind": "file",
       "path": "catalog/workflows.json",
-      "sha256": "d6bb14625fc807c067c433e37922167777e9f7ebed0284be9fd542806e8670e7"
+      "sha256": "7e73e4a831b38b5c655ca15aeb620f7c4a2d013c2ca80bfd87551f7c10a6af47"
     },
     {
       "kind": "zip",
@@ -127,7 +127,7 @@
     {
       "kind": "zip",
       "path": "dist/claude-ai/choose-workflow-0.19.0.zip",
-      "sha256": "593739b3542cfeb2b8acfdfd0cc38c4e5f8c4941f2de1ea8d09e068917338be8"
+      "sha256": "9b9b1016f6882e238432476104b9fba54519ed1d3c9a8a03ac5d52e6aecc58eb"
     },
     {
       "kind": "zip",
@@ -212,7 +212,7 @@
     {
       "kind": "zip",
       "path": "dist/claude-ai/explain-codebase-0.19.0.zip",
-      "sha256": "8fb5eac04f73844049f96b2401019b4e0ec05a6a74fabaabbbca88670ccea910"
+      "sha256": "c067829364c0a6fe894e9b5fd0a1dd56419e52b5e75e657db40ce5d5b0fe4f49"
     },
     {
       "kind": "zip",
@@ -542,12 +542,12 @@
     {
       "kind": "tree",
       "path": "dist/discovery",
-      "sha256": "9db5c955514586d4d1b1dbb146357373dbf98020eb9ba27e46688765c2c85633"
+      "sha256": "8a32c00ca3914283bcf7fec89db6c2d2d126c351b59fae8efb5c3538e3345e9a"
     },
     {
       "kind": "file",
       "path": "evals/cases.json",
-      "sha256": "116f1af57d3266897ec39e3a6e06a202946a2d1cdf238f35ffa4539ea1dcde57"
+      "sha256": "3ca5402d0ec242209aef2895050c6c4db1540da9275668fa2d8274ae075aadcf"
     },
     {
       "kind": "file",
@@ -577,7 +577,7 @@
     {
       "kind": "tree",
       "path": "plugins/antigravity/measured-workflows",
-      "sha256": "23321438424471784a00675e3b473e1264ed29fdefdeedb8cbb86ce0647dbe8b"
+      "sha256": "3483f21029780c5090433180ee6a6c64af084962232f46228d45a8a9188674ac"
     },
     {
       "kind": "tree",
@@ -597,7 +597,7 @@
     {
       "kind": "tree",
       "path": "plugins/claude/measured-workflows",
-      "sha256": "351fb3c0f78442133d33dcd75c9fbbda600c43a1b61dbf8056550447e0b9fddc"
+      "sha256": "e311a60489778e48853c25e31822d1f65f40b04d4e2bed7e62f32f59d11c7c81"
     },
     {
       "kind": "tree",
@@ -617,12 +617,12 @@
     {
       "kind": "tree",
       "path": "plugins/codex/measured-workflows",
-      "sha256": "cfef659a1c3cd4e6d6777397164a79014613f086d6e431612c0a8cb8e6fbb814"
+      "sha256": "7894262ca45cc6e3ec9e5bf6673778a587d52507d7c38988d614b3b6836cf41b"
     },
     {
       "kind": "file",
       "path": "provenance/catalog.json",
-      "sha256": "c3794af0bf2845abfe4f63e05ebf6a2e7777b3f6efd59510cb831b79daf86bec"
+      "sha256": "ed396a58f5f856529984dd0140c2f97d1e525653e4014d2f98c216e23828f3f0"
     }
   ]
 }
