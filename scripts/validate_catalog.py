@@ -1071,10 +1071,11 @@ def validate_packages(errors: list[str]) -> None:
                     errors.append(f"{archive_path.name}: Claude.ai package contains Codex interface {name}")
 
 
-def _git_output(root: Path, arguments: list[str]) -> bytes:
+def _git_output(root: Path, arguments: list[str], stdin: bytes | None = None) -> bytes:
     completed = subprocess.run(
         ["git", *arguments],
         cwd=root,
+        input=stdin,
         check=False,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
@@ -1085,33 +1086,64 @@ def _git_output(root: Path, arguments: list[str]) -> bytes:
     return completed.stdout
 
 
-def _source_artifact_digest(root: Path, source_commit: str, relative: str, kind: str) -> str:
-    if not relative or relative.startswith("/") or ".." in PurePosixPath(relative).parts:
-        raise ValueError("artifact path must be a repository-relative path")
-    object_name = f"{source_commit}:{relative}"
-    object_type = _git_output(root, ["cat-file", "-t", object_name]).decode("utf-8").strip()
-    if kind != "tree":
-        if object_type != "blob":
-            raise ValueError(f"source artifact {relative} must be a blob")
-        return hashlib.sha256(_git_output(root, ["cat-file", "blob", object_name])).hexdigest()
-    if object_type != "tree":
-        raise ValueError(f"source artifact {relative} must be a tree")
-    listing = _git_output(root, ["ls-tree", "-r", "-z", source_commit, "--", relative])
-    prefix = f"{relative.rstrip('/')}/".encode("utf-8")
-    hashes: dict[str, str] = {}
+def _commit_entries(root: Path, source_commit: str) -> dict[str, tuple[str, str]]:
+    """Map every path in a commit to its Git object type and id."""
+    listing = _git_output(root, ["ls-tree", "-r", "-t", "-z", "--full-tree", source_commit])
+    entries: dict[str, tuple[str, str]] = {}
     for record in listing.split(b"\0"):
         if not record:
             continue
         metadata, raw_path = record.split(b"\t", 1)
         _, entry_type, object_id = metadata.split()
-        if entry_type != b"blob" or not raw_path.startswith(prefix):
+        path = raw_path.decode("utf-8", errors="surrogateescape")
+        entries[path] = (entry_type.decode("ascii"), object_id.decode("ascii"))
+    return entries
+
+
+def _source_artifact_blobs(
+    entries: dict[str, tuple[str, str]], relative: str, kind: str
+) -> dict[str, str]:
+    """Return the blob ids behind one artifact, keyed by the path under it."""
+    if not relative or relative.startswith("/") or ".." in PurePosixPath(relative).parts:
+        raise ValueError("artifact path must be a repository-relative path")
+    name = relative.rstrip("/") if kind == "tree" else relative
+    if name not in entries:
+        raise ValueError(f"source artifact {relative} is not in the source commit")
+    object_type, object_id = entries[name]
+    if kind != "tree":
+        if object_type != "blob":
+            raise ValueError(f"source artifact {relative} must be a blob")
+        return {"": object_id}
+    if object_type != "tree":
+        raise ValueError(f"source artifact {relative} must be a tree")
+    prefix = f"{name}/"
+    blobs: dict[str, str] = {}
+    for path, (child_type, child_id) in entries.items():
+        if not path.startswith(prefix) or child_type == "tree":
+            continue
+        if child_type != "blob":
             raise ValueError(f"source tree {relative} has an unexpected entry")
-        child = raw_path[len(prefix):].decode("utf-8")
-        hashes[child] = hashlib.sha256(
-            _git_output(root, ["cat-file", "blob", object_id.decode("ascii")])
-        ).hexdigest()
-    rendered = json.dumps(hashes, sort_keys=True, separators=(",", ":"))
-    return hashlib.sha256(rendered.encode("utf-8")).hexdigest()
+        blobs[path[len(prefix):]] = child_id
+    return blobs
+
+
+def _blob_digests(root: Path, object_ids: set[str]) -> dict[str, str]:
+    """Hash many blobs through one `git cat-file --batch` process."""
+    wanted = sorted(object_ids)
+    request = "".join(f"{object_id}\n" for object_id in wanted).encode("ascii")
+    output = _git_output(root, ["cat-file", "--batch"], request)
+    digests: dict[str, str] = {}
+    offset = 0
+    for object_id in wanted:
+        # Each reply is "<id> blob <size>", the bytes, then one newline.
+        end = output.index(b"\n", offset)
+        header = output[offset:end].split()
+        if len(header) != 3 or header[1] != b"blob":
+            raise ValueError(f"cannot read source blob {object_id}")
+        start, size = end + 1, int(header[2])
+        digests[object_id] = hashlib.sha256(output[start:start + size]).hexdigest()
+        offset = start + size + 1
+    return digests
 
 
 def release_manifest_source_errors(document: dict[str, object], root: Path = ROOT) -> list[str]:
@@ -1132,7 +1164,12 @@ def release_manifest_source_errors(document: dict[str, object], root: Path = ROO
     artifacts = document.get("artifacts")
     if not isinstance(artifacts, list):
         return ["artifacts must be a list"]
+    try:
+        entries = _commit_entries(root, source_commit)
+    except ValueError as error:
+        return [f"source commit tree is unreadable: {error}"]
     errors: list[str] = []
+    readable: list[tuple[str, str, str, dict[str, str]]] = []
     for artifact in artifacts:
         if not isinstance(artifact, dict):
             continue
@@ -1142,10 +1179,23 @@ def release_manifest_source_errors(document: dict[str, object], root: Path = ROO
         if not isinstance(relative, str) or not isinstance(kind, str) or not isinstance(expected, str):
             continue
         try:
-            source_digest = _source_artifact_digest(root, source_commit, relative, kind)
+            blobs = _source_artifact_blobs(entries, relative, kind)
         except ValueError as error:
             errors.append(f"source artifact {relative} is unavailable or invalid: {error}")
             continue
+        readable.append((relative, kind, expected, blobs))
+
+    try:
+        digests = _blob_digests(root, {item for *_, blobs in readable for item in blobs.values()})
+    except ValueError as error:
+        return [*errors, f"source artifacts are unreadable: {error}"]
+    for relative, kind, expected, blobs in readable:
+        if kind == "tree":
+            hashes = {child: digests[object_id] for child, object_id in blobs.items()}
+            rendered = json.dumps(hashes, sort_keys=True, separators=(",", ":"))
+            source_digest = hashlib.sha256(rendered.encode("utf-8")).hexdigest()
+        else:
+            source_digest = digests[blobs[""]]
         if source_digest != expected:
             errors.append(f"source checksum drift for {relative}")
     return errors
