@@ -246,6 +246,11 @@ class FreshnessTests(unittest.TestCase):
         errors, _ = check_upstream_freshness(online=False, today=reviewed + timedelta(days=maximum + 1))
         self.assertTrue(any("overdue" in error for error in errors), errors)
 
+    def test_review_window_stays_ninety_days(self) -> None:
+        # The two tests above follow whatever date the live pins carry. This one
+        # lets a re-review move that date without loosening the limit.
+        self.assertEqual(90, self.pins()[1])
+
 
 class ReleaseManifestTests(unittest.TestCase):
     def fake_git(self, head: str, status: str) -> object:

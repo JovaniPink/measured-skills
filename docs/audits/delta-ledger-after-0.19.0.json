@@ -80,8 +80,8 @@
     },
     "docs/validation-evidence.md": {
       "before_sha256": "2558d5d0c9c1e2368880d0cadc4fdc420600cee8cee513e395364d2b320e0977",
-      "after_sha256": "171f25bd9fff585b8086849fff8f3f95b32091677c6caa2b31c8421450e73924",
-      "expression_and_license_review": "December 16, 2026. Original project documentation and regression-guard update: added five-layer rule placement, investigation/implementation separation, model-upgrade subtraction, repository playbook and dated-scope guidance, multi-loop backpressure and single-writer guardrails, diff-first cold reads, comprehension-debt guidance, December 16 official vendor prompting notes, editorial originality rule, and documentation originality guard tests; removed third-party individual names, personal blogs, forum links, and benchmark-paper attributions across project docs. Zero changes to skills, plugins, ZIPs, discovery bytes, or maintainer acceptance. Existing MIT terms unchanged."
+      "after_sha256": "40af0a61a5c0fe94d3db853bf1a659431bccab7656ead0e2726eeccc27ecaf27",
+      "expression_and_license_review": "December 16, 2026. Original project documentation and regression-guard update: added five-layer rule placement, investigation/implementation separation, model-upgrade subtraction, repository playbook and dated-scope guidance, multi-loop backpressure and single-writer guardrails, diff-first cold reads, comprehension-debt guidance, December 16 official vendor prompting notes, editorial originality rule, and documentation originality guard tests; removed third-party individual names, personal blogs, forum links, and benchmark-paper attributions across project docs. Zero changes to skills, plugins, ZIPs, discovery bytes, or maintainer acceptance. Existing MIT terms unchanged. December 31, 2026. Original project tooling and test changes: read release-manifest source bytes in one batch, and point historical source-review checks at their reviewed revisions so a later re-review can pass. No third-party expression added."
     },
     "docs/visual-explanations.md": {
       "before_sha256": null,
@@ -367,6 +367,31 @@
       "before_sha256": null,
       "after_sha256": "db46fa55942520def6f8c5a12b07018946679a2d2bcb7d29a80b809d77c57f39",
       "expression_and_license_review": "December 16, 2026. Original project documentation and regression-guard update: added five-layer rule placement, investigation/implementation separation, model-upgrade subtraction, repository playbook and dated-scope guidance, multi-loop backpressure and single-writer guardrails, diff-first cold reads, comprehension-debt guidance, December 16 official vendor prompting notes, editorial originality rule, and documentation originality guard tests; removed third-party individual names, personal blogs, forum links, and benchmark-paper attributions across project docs. Zero changes to skills, plugins, ZIPs, discovery bytes, or maintainer acceptance. Existing MIT terms unchanged."
+    },
+    "scripts/validate_catalog.py": {
+      "before_sha256": "f2c48deb696ca48af8ed62878b077b69b6b25040d615c44150cc0c985238bf0a",
+      "after_sha256": "b400c31441ae65fc8516df9ff89d6b9605ee1594dd81ee87f8596a8673f0f575",
+      "expression_and_license_review": "December 31, 2026. Original project tooling and test changes: read release-manifest source bytes in one batch, and point historical source-review checks at their reviewed revisions so a later re-review can pass. No third-party expression added."
+    },
+    "tests/test_behavior_study.py": {
+      "before_sha256": "1f7303a45efa4210c55ed9ba5bd45d341eb0b16b69b4fd5195f405c4f87fbd19",
+      "after_sha256": "91b34981a94c593d6cd58683e4448af32aa9d01a1b178f66279ec7e2514af6ad",
+      "expression_and_license_review": "December 31, 2026. Original project tooling and test changes: read release-manifest source bytes in one batch, and point historical source-review checks at their reviewed revisions so a later re-review can pass. No third-party expression added."
+    },
+    "tests/test_catalog.py": {
+      "before_sha256": "9178f223a71976c0847fc92a2053f5b98dafae3412a84ef7d6b8faa032bd5582",
+      "after_sha256": "cb6b88b25dbddb4eeca702f54b0e016f2148522ba8aa04e986c4aa4a81a0e505",
+      "expression_and_license_review": "December 31, 2026. Original project tooling and test changes: read release-manifest source bytes in one batch, and point historical source-review checks at their reviewed revisions so a later re-review can pass. No third-party expression added."
+    },
+    "tests/test_source_review_november27.py": {
+      "before_sha256": "a9eaf6733f9f8162822aaa0be7f174190b6e7d42db1eb809b00a504456f59910",
+      "after_sha256": "db39f0d11739404e81803a8951c18b9c6eb96c8d7726bfe196735e2d9d858e1d",
+      "expression_and_license_review": "December 31, 2026. Original project tooling and test changes: read release-manifest source bytes in one batch, and point historical source-review checks at their reviewed revisions so a later re-review can pass. No third-party expression added."
+    },
+    "tests/test_tooling_hardening.py": {
+      "before_sha256": "69d895731cd06a318817fccf40fd119d979a5d0158ddc3ced093429f967487df",
+      "after_sha256": "3013c26806dc6e3c8520b012dd4c2982588f6a674a7f940ec37aabe64b642e2a",
+      "expression_and_license_review": "December 31, 2026. Original project tooling and test changes: read release-manifest source bytes in one batch, and point historical source-review checks at their reviewed revisions so a later re-review can pass. No third-party expression added."
     }
   }
 }
