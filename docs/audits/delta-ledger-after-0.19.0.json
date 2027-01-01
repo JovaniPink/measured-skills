@@ -425,8 +425,8 @@
     },
     "releases/0.19.0/manifest.json": {
       "before_sha256": "d7a51da9b59ec68ed97d8c7c4aa7d86bf4b1992def52f633756000d7505ae4b9",
-      "after_sha256": "7373af01095d02f488b8707f85115793c2d153b7481f1b74a52d2dd6962d0226",
-      "expression_and_license_review": "Rebuilt December 31, 2026 for the dated source re-review. Only the two upstream catalog artifact hashes, the source commit and the creation date change. Plugin, ZIP and discovery bytes are unchanged. Recorded checksums for local regenerated distributions and their exact source commit. Preserved existing MIT terms and historical release evidence. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release."
+      "after_sha256": "c2904db9731fd85eb83b9a0af154ccae740a8ebcfd32d48068600380eb8058e1",
+      "expression_and_license_review": "Rebuilt December 31, 2026 for the dated source re-review. Only the two upstream catalog artifact hashes, the source commit and the creation date change. Plugin, ZIP and discovery bytes are unchanged. Recorded checksums for local regenerated distributions and their exact source commit. Preserved existing MIT terms and historical release evidence. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release. Reviewed original chooser rules, workflow phrases, evidence limits and regression coverage after integrating main. Regenerated files retain the same MIT terms and remain unreleased."
     },
     "catalog/workflows.json": {
       "before_sha256": "3ffe23cc2b8198d446c0b08c1b0d736355978758db918a37076ab03ac09a5b31",
