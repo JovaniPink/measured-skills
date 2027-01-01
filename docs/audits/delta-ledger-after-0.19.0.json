@@ -75,13 +75,13 @@
     },
     "docs/release-status.md": {
       "before_sha256": "959d22145ec51a311e94751c566718589316598a56ea629a8d531a2a28628ed1",
-      "after_sha256": "3c4d4273f7944d65edf9d54602eb29f09acc45d129b625b67246323364f17698",
-      "expression_and_license_review": "December 15, 2026. Records the maintainer's ruling that 0.20 is a docs milestone shipping the shared visual guide only, with no catalog version bump; defers the visual-change-review track; points release-status links at the renamed 0.19.0 checkpoint heading. No skill, plugin, ZIP or discovery byte changes."
+      "after_sha256": "43afb878482f25e576e428d3fecd56d25751ec968444b8c4dc768313d60750e1",
+      "expression_and_license_review": "December 15, 2026. Records the maintainer's ruling that 0.20 is a docs milestone shipping the shared visual guide only, with no catalog version bump; defers the visual-change-review track; points release-status links at the renamed 0.19.0 checkpoint heading. No skill, plugin, ZIP or discovery byte changes. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release."
     },
     "docs/validation-evidence.md": {
       "before_sha256": "2558d5d0c9c1e2368880d0cadc4fdc420600cee8cee513e395364d2b320e0977",
-      "after_sha256": "9dffc6f623dcef15e9181055711000ce94c58b0086a689dd61a30fd56784c65a",
-      "expression_and_license_review": "December 16, 2026. Original project documentation and regression-guard update: added five-layer rule placement, investigation/implementation separation, model-upgrade subtraction, repository playbook and dated-scope guidance, multi-loop backpressure and single-writer guardrails, diff-first cold reads, comprehension-debt guidance, December 16 official vendor prompting notes, editorial originality rule, and documentation originality guard tests; removed third-party individual names, personal blogs, forum links, and benchmark-paper attributions across project docs. Zero changes to skills, plugins, ZIPs, discovery bytes, or maintainer acceptance. Existing MIT terms unchanged. Reviewed original guidance on whole task phrases, regression coverage, and limits of local checks. Existing MIT terms unchanged."
+      "after_sha256": "ff5f6925c842003fc36ea6afee9fbdc326d82940487d2428c0e1836107f24b1d",
+      "expression_and_license_review": "December 16, 2026. Original project documentation and regression-guard update: added five-layer rule placement, investigation/implementation separation, model-upgrade subtraction, repository playbook and dated-scope guidance, multi-loop backpressure and single-writer guardrails, diff-first cold reads, comprehension-debt guidance, December 16 official vendor prompting notes, editorial originality rule, and documentation originality guard tests; removed third-party individual names, personal blogs, forum links, and benchmark-paper attributions across project docs. Zero changes to skills, plugins, ZIPs, discovery bytes, or maintainer acceptance. Existing MIT terms unchanged. Reviewed original guidance on whole task phrases, regression coverage, and limits of local checks. Existing MIT terms unchanged. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release."
     },
     "docs/visual-explanations.md": {
       "before_sha256": null,
@@ -240,8 +240,8 @@
     },
     "tests/test_plugin_evals.py": {
       "before_sha256": "69905fafa35fef58e14cc39512b072651b4bbf5faccf4bc383e14cc3982dd539",
-      "after_sha256": "6066c7831d6bcfd73c5155ec17138763b3bdf0fbac22cb9c3c212cd3146a32d2",
-      "expression_and_license_review": "December 15, 2026. Original Study 2 registration for the visual review kit: study record, scoring rubric, proposed arms and exporter support with unit tests. No third-party text, run, skill, catalog, plugin or maintainer-acceptance change. December 15, 2026. After the first pilot: skill arms load with the Skill tool named in the first sentence, visual runs keep traces and results, and load patterns use portable JavaScript syntax."
+      "after_sha256": "05d53d60a93f769de0474467b7be259ccf4174617253616a8f14ae0afbe272d2",
+      "expression_and_license_review": "December 15, 2026. Original Study 2 registration for the visual review kit: study record, scoring rubric, proposed arms and exporter support with unit tests. No third-party text, run, skill, catalog, plugin or maintainer-acceptance change. December 15, 2026. After the first pilot: skill arms load with the Skill tool named in the first sentence, visual runs keep traces and results, and load patterns use portable JavaScript syntax. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release."
     },
     "tests/test_update_delta_ledger.py": {
       "before_sha256": null,
@@ -375,8 +375,8 @@
     },
     "docs/audits/workflow-depth-2026-10-28.json": {
       "before_sha256": "5a7940a17c480301ed9a5acf955c88428d0fbc244c82dc5aa24fc5b532d8e73c",
-      "after_sha256": "24c62c8a076b1aa6a26a4381e2af57fca814101a754c21a8739623cccbd84f97",
-      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged."
+      "after_sha256": "632fed4d2455ba956cd612467696dc6d6d5585224547243db9187cb1643ab49f",
+      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release."
     },
     "evals/cases.json": {
       "before_sha256": "f8714383fa4f18cc19d492ca772966da0012cba5d5e5189c2dd875f991745c19",
@@ -390,8 +390,8 @@
     },
     "scripts/discovery-search.js": {
       "before_sha256": "61f275d2890bc9e33541c918742ebaf6f8da990a510ceb696bbc109b56cc7d9f",
-      "after_sha256": "44ffdfde810704b2d7059463f039a233a419d1a63505454d1c4e6d89aa6cafa1",
-      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged."
+      "after_sha256": "bf628f3ddd6a9dc272fdb4712e3b77e52bf4a23a16925ccefcf394e6320901d2",
+      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release."
     },
     "scripts/discovery.py": {
       "before_sha256": "f6907d0fa26a78fcf8a92debf91535f61f6e5eb374629b29f53ade7eeb024994",
@@ -400,8 +400,8 @@
     },
     "skills/explain-codebase/SKILL.md": {
       "before_sha256": "153cef356245117f07aebe650dc13419549659b7073facc7ef23b6a608245739",
-      "after_sha256": "e128501d7822406d3ac99db0646a27f5449bcf8989555f62b8b8dd4e95fa318d",
-      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged."
+      "after_sha256": "a573f21ddbf4505933204746101b732c3d5df7533515a2bd046e75f3ebd7a992",
+      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release."
     },
     "skills/explain-codebase/references/context-map.md": {
       "before_sha256": "acb8db9e48ccdc8a1325914d7c9c7249245bd2fa7c8a84defb425e752ab08bf6",
@@ -410,8 +410,8 @@
     },
     "tests/test_chooser_journey.py": {
       "before_sha256": "9ed5b42586565d0d49abef6334b69464726850f9a59fa4867ffe2b558114e7c5",
-      "after_sha256": "ae42fb008686a6518013ac3c84bd75ef577eb6a2adb72c7e231c837e4a4e39d9",
-      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged."
+      "after_sha256": "7b9cd9b0a72c74dc38b8e99310125549f83ed95ed3638df4dd4a8db1d5acecd8",
+      "expression_and_license_review": "Reviewed original task phrases, phrase matching, source and runtime evidence guidance, synthetic examples and regression tests. Existing MIT terms and authority boundaries remain unchanged. Reviewed original request ranking and tests, the independent image preview example, and the distinction between unreleased and tagged outputs. Generated copies use the same MIT terms. This does not qualify a new release."
     },
     "tests/test_workflow_depth.py": {
       "before_sha256": "40791248bbd69fe558caf3410eed97e427d9bc5f11816b9833ee19704192f372",

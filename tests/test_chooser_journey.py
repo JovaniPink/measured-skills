@@ -120,6 +120,29 @@ class JourneySearchTests(unittest.TestCase):
         for query, found in zip(negatives, search_routes(negatives), strict=True):
             self.assertNotIn('understand', found, query)
 
+    def test_leading_task_outranks_the_subject_of_that_task(self) -> None:
+        self.assert_first_routes({
+            'Write a prompt to review this patch.': 'draft-prompt',
+            'Draft a prompt to explain this codebase.': 'draft-prompt',
+            'Could you please check this prompt: "Why did the build break?"': 'prompt-review',
+            'Improve this prompt: update my draft pull request.': 'prompt-review',
+            'Review this patch for a latency regression.': 'review',
+            'CI failed, find the root cause.': 'diagnose',
+            'Blank screen. Verify the fix.': 'verify',
+            'Review a change to how this request flows.': 'review',
+            'Verify the fix for the blank screen.': 'verify',
+            'What could break if I upgrade this dependency?': 'assess-impact',
+            'Please review this PR before you write a prompt.': 'review',
+            'Please prepare my change for code review.': 'prepare-review',
+        })
+
+    def test_each_task_phrase_finds_its_declared_route(self) -> None:
+        catalog = current_catalog()
+        pairs = [(phrase, route['id']) for route in catalog['routes']
+                 for phrase in route['task_phrases']]
+        self.assertEqual(len(pairs), len(dict(pairs)))
+        self.assert_first_routes(dict(pairs))
+
     def test_explanation_scope_survives_ordinary_and_native_copy(self) -> None:
         route = next(r for r in current_catalog()['routes'] if r['id'] == 'understand')
         self.assertEqual(['assess'], [m['id'] for m in route['modes']])

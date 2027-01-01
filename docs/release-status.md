@@ -1,12 +1,20 @@
 # Merged work and remaining release gates
 
+## Unreleased discovery and explanation changes
+
+The working catalog adds workflow search phrases and revises the explanation
+skill and copied request. Its generated bundles still carry version 0.19.0.
+Use the [manifest](../releases/0.19.0/manifest.json) and source revision to
+distinguish these builds from the released tag. The earlier client checks
+and visual study do not qualify these bytes. Website pins are separate.
+
 ## 0.20 docs milestone on December 15
 
 0.20 is a docs milestone, not a catalog release. The maintainer ruled on
 December 15 that it ships the [shared visual guide](visual-explanations.md)
-only. The guide is already on `main`. No skill, plugin, ZIP, marketplace or
-discovery byte has changed since `v0.19.0`, so there is no version bump, freeze,
-lifecycle rerun or tag. The released catalog stays 0.19.0.
+only. That milestone left the skill, plugin, ZIP, marketplace and
+discovery bytes at `v0.19.0`. It required no version bump, freeze, lifecycle
+rerun or tag. The released catalog stays 0.19.0.
 
 The draft `visualize-code-change` skill stays in the
 [incubator](../incubator/visual-review/README.md). Visual Study 2 found no

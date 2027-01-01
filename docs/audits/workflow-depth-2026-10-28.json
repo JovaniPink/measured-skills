@@ -17,8 +17,8 @@
     },
     "skills/explain-codebase/SKILL.md": {
       "before_sha256": "3e951736baaef946a209553a81b03f2a0cbaa0cf57cff0447258966a6ed68f54",
-      "after_sha256": "e128501d7822406d3ac99db0646a27f5449bcf8989555f62b8b8dd4e95fa318d",
-      "review_reason": "Reviewed bounded source-linked context map; persistence follows existing authority; no recursive instructions or token-saving claim. Reviewed the scope of source and execution evidence, deployment limits, stable identities and directed relationships. Read-only scope retained."
+      "after_sha256": "a573f21ddbf4505933204746101b732c3d5df7533515a2bd046e75f3ebd7a992",
+      "review_reason": "Reviewed bounded source-linked context map; persistence follows existing authority; no recursive instructions or token-saving claim. Reviewed the scope of source and execution evidence, deployment limits, stable identities and directed relationships. Read-only scope retained. The image preview example separates invocation from success without revealing a study answer."
     },
     "skills/explain-codebase/references/context-map.md": {
       "before_sha256": null,
