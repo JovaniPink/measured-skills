@@ -814,6 +814,60 @@ class CatalogTests(unittest.TestCase):
                 "\n".join(release_manifest_current_errors(document, repository)),
             )
 
+    def test_release_manifest_source_check_batches_its_git_reads(self) -> None:
+        def git(root: Path, *arguments: str) -> str:
+            completed = subprocess.run(
+                ["git", *arguments], cwd=root, check=True, text=True, capture_output=True
+            )
+            return completed.stdout.strip()
+
+        # Binary bytes, an empty file and equal files exercise the batch reader.
+        contents = {"empty.txt": b"", "binary.bin": b"\x00\nblob 3\n\xff"}
+        contents.update({f"nested/{index}.txt": f"{index % 3}\n".encode() for index in range(12)})
+        with tempfile.TemporaryDirectory(prefix="release-batch-") as temporary:
+            repository = Path(temporary)
+            git(repository, "init", "--initial-branch=main")
+            git(repository, "config", "user.name", "Release Test")
+            git(repository, "config", "user.email", "release-test@example.invalid")
+            (repository / "pack" / "nested").mkdir(parents=True)
+            for name, payload in contents.items():
+                (repository / "pack" / name).write_bytes(payload)
+            (repository / "single.txt").write_bytes(b"single\n")
+            git(repository, "add", ".")
+            git(repository, "commit", "-m", "source")
+
+            hashes = {name: hashlib.sha256(payload).hexdigest() for name, payload in contents.items()}
+            rendered = json.dumps(hashes, sort_keys=True, separators=(",", ":"))
+            tree = {"kind": "tree", "path": "pack", "sha256": hashlib.sha256(rendered.encode()).hexdigest()}
+            single = {"kind": "file", "path": "single.txt", "sha256": hashlib.sha256(b"single\n").hexdigest()}
+            document: dict[str, object] = {
+                "source_commit": git(repository, "rev-parse", "HEAD"),
+                "artifacts": [tree, single],
+            }
+            with patch("validate_catalog.subprocess.run", wraps=subprocess.run) as run:
+                self.assertEqual([], release_manifest_source_errors(document, repository))
+            # Commit exists, commit is an ancestor, list the tree, read the blobs.
+            self.assertEqual(4, run.call_count)
+
+            document["artifacts"] = [
+                {**tree, "sha256": "f" * 64},
+                {**tree, "kind": "file"},
+                {**single, "kind": "tree"},
+                {**single, "path": "absent.txt"},
+                {**single, "path": "../outside"},
+                single,
+            ]
+            errors = release_manifest_source_errors(document, repository)
+            for expected in (
+                "source checksum drift for pack",
+                "source artifact pack must be a blob",
+                "source artifact single.txt must be a tree",
+                "source artifact absent.txt is unavailable or invalid",
+                "artifact path must be a repository-relative path",
+            ):
+                self.assertTrue(any(expected in error for error in errors), (expected, errors))
+            self.assertEqual(5, len(errors), errors)
+
     def test_native_invocation_controls_match_canonical_metadata(self) -> None:
         for skill in SKILLS:
             canonical = read_skill_metadata(ROOT / "skills" / skill)
