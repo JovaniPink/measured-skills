@@ -1,7 +1,7 @@
 {
   "$schema": "../manifest-schema.json",
   "catalog_version": "0.19.0",
-  "source_commit": "9be494124c66e1eac28bde802579838eb94e1120",
+  "source_commit": "4ba341524e0361df55b0c908f4ddb2cc99046385",
   "created_on": "2026-12-31",
   "artifacts": [
     {
@@ -212,7 +212,7 @@
     {
       "kind": "zip",
       "path": "dist/claude-ai/explain-codebase-0.19.0.zip",
-      "sha256": "b4e5bcd5e9d6c19dd4f40e5f173c42ebdeb5e44398680b40858a8556a9325fbe"
+      "sha256": "8fb5eac04f73844049f96b2401019b4e0ec05a6a74fabaabbbca88670ccea910"
     },
     {
       "kind": "zip",
@@ -542,7 +542,7 @@
     {
       "kind": "tree",
       "path": "dist/discovery",
-      "sha256": "a96a123da9e703121413c1d9f3865ff96e7ef7f138a4d3b10c4df2681f47862c"
+      "sha256": "49b91dc48f21353916cb9f5b162c06b1751a4eb4c3a11c05bf88473d9e29382f"
     },
     {
       "kind": "file",
@@ -577,7 +577,7 @@
     {
       "kind": "tree",
       "path": "plugins/antigravity/measured-workflows",
-      "sha256": "6b59c9de951687ca10709c75d02490437eb6610573c821d8f240be17c5c0f002"
+      "sha256": "23321438424471784a00675e3b473e1264ed29fdefdeedb8cbb86ce0647dbe8b"
     },
     {
       "kind": "tree",
@@ -597,7 +597,7 @@
     {
       "kind": "tree",
       "path": "plugins/claude/measured-workflows",
-      "sha256": "3b29b60012dcd0b29e954e58ebeddc50fc6893c4d00f7cf5bae65364e991f11e"
+      "sha256": "351fb3c0f78442133d33dcd75c9fbbda600c43a1b61dbf8056550447e0b9fddc"
     },
     {
       "kind": "tree",
@@ -617,7 +617,7 @@
     {
       "kind": "tree",
       "path": "plugins/codex/measured-workflows",
-      "sha256": "b89fdfaa78c3b9d579cdf96562b67b0b7ed98939e60422b53f024b81ec5ad64f"
+      "sha256": "cfef659a1c3cd4e6d6777397164a79014613f086d6e431612c0a8cb8e6fbb814"
     },
     {
       "kind": "file",
