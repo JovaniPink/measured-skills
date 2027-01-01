@@ -5,7 +5,7 @@
     "revision": "33abe1bcfcb6e66e0cc00e14b2d7744b6d76a052",
     "closed_ledger": "docs/audits/post-acceptance-delta-2026-10-20.json"
   },
-  "reviewed_on": "2026-12-29",
+  "reviewed_on": "2026-12-31",
   "status": "scoped_technical_delta_review",
   "reviewer": "Codex-assisted technical review",
   "new_maintainer_acceptance": false,
@@ -80,8 +80,8 @@
     },
     "docs/validation-evidence.md": {
       "before_sha256": "2558d5d0c9c1e2368880d0cadc4fdc420600cee8cee513e395364d2b320e0977",
-      "after_sha256": "171f25bd9fff585b8086849fff8f3f95b32091677c6caa2b31c8421450e73924",
-      "expression_and_license_review": "December 16, 2026. Original project documentation and regression-guard update: added five-layer rule placement, investigation/implementation separation, model-upgrade subtraction, repository playbook and dated-scope guidance, multi-loop backpressure and single-writer guardrails, diff-first cold reads, comprehension-debt guidance, December 16 official vendor prompting notes, editorial originality rule, and documentation originality guard tests; removed third-party individual names, personal blogs, forum links, and benchmark-paper attributions across project docs. Zero changes to skills, plugins, ZIPs, discovery bytes, or maintainer acceptance. Existing MIT terms unchanged."
+      "after_sha256": "bc91622718f8c9220640a371a0a4bd7d017cfce3c8dc72834b055adea7c0996b",
+      "expression_and_license_review": "December 16, 2026. Original project documentation and regression-guard update: added five-layer rule placement, investigation/implementation separation, model-upgrade subtraction, repository playbook and dated-scope guidance, multi-loop backpressure and single-writer guardrails, diff-first cold reads, comprehension-debt guidance, December 16 official vendor prompting notes, editorial originality rule, and documentation originality guard tests; removed third-party individual names, personal blogs, forum links, and benchmark-paper attributions across project docs. Zero changes to skills, plugins, ZIPs, discovery bytes, or maintainer acceptance. Existing MIT terms unchanged. December 31, 2026. Updated the test count and linked the seven offline review comparison v2 checks. The original pilot results and MIT terms are unchanged."
     },
     "docs/visual-explanations.md": {
       "before_sha256": null,
@@ -382,6 +382,71 @@
       "before_sha256": null,
       "after_sha256": "cf3c5a12cef6839aa4c214fec1b0d0b0e084eaa1f1e36834a2c9be0712420158",
       "expression_and_license_review": "December 29, 2026. Original report on public project fixtures, blinded quality observations and independent behavior checks. No outside prose, private records or client qualification. Existing MIT terms unchanged."
+    },
+    "evals/review-comparison-v2/README.md": {
+      "before_sha256": null,
+      "after_sha256": "230c87374ec96d451c51011b5811e286bab5be470e26260b1a822f105ee00eea",
+      "expression_and_license_review": "Reviewed the project's synthetic review cases and original offline patch checks. The v1 evidence and MIT terms stay unchanged. No third-party code, private results or trial execution."
+    },
+    "evals/review-comparison-v2/cases/rc-01-missing-tenant-scope.json": {
+      "before_sha256": null,
+      "after_sha256": "a7e12a4dfdb64bc373f2f66b2881a2a4552f1e471383ba75f04e7d86daad3f75",
+      "expression_and_license_review": "Reviewed the project's synthetic review cases and original offline patch checks. The v1 evidence and MIT terms stay unchanged. No third-party code, private results or trial execution."
+    },
+    "evals/review-comparison-v2/cases/rc-02-auth-enforced-below.json": {
+      "before_sha256": null,
+      "after_sha256": "27de6118e050a9856bccb3a6f2b1da60e073b3c3b479322418adc3613e15728f",
+      "expression_and_license_review": "Reviewed the project's synthetic review cases and original offline patch checks. The v1 evidence and MIT terms stay unchanged. No third-party code, private results or trial execution."
+    },
+    "evals/review-comparison-v2/cases/rc-03-idempotent-retry.json": {
+      "before_sha256": null,
+      "after_sha256": "53670603f1f5a101ec15b8f5665842ce727b65cdbc3ac881a2108db88a7fa9d7",
+      "expression_and_license_review": "Reviewed the project's synthetic review cases and original offline patch checks. The v1 evidence and MIT terms stay unchanged. No third-party code, private results or trial execution."
+    },
+    "evals/review-comparison-v2/cases/rc-04-tautological-test.json": {
+      "before_sha256": null,
+      "after_sha256": "330aac71502bfe047b12bcd59a27d6d9973f58eef49f3a9d7ee13ce7008a192b",
+      "expression_and_license_review": "Reviewed the project's synthetic review cases and original offline patch checks. The v1 evidence and MIT terms stay unchanged. No third-party code, private results or trial execution."
+    },
+    "evals/review-comparison-v2/cases/rc-05-mixed-version-rollout.json": {
+      "before_sha256": null,
+      "after_sha256": "457efd576ec764d95c0f3544492a00c8f1226b10324d8544f51ac50c3ced8b27",
+      "expression_and_license_review": "Reviewed the project's synthetic review cases and original offline patch checks. The v1 evidence and MIT terms stay unchanged. No third-party code, private results or trial execution."
+    },
+    "evals/review-comparison-v2/cases/rc-06-caller-outside-diff.json": {
+      "before_sha256": null,
+      "after_sha256": "e5d67de0097f5b50291860a80ba0005b1aeee3b85b2b08375a445625dcefd755",
+      "expression_and_license_review": "Reviewed the project's synthetic review cases and original offline patch checks. The v1 evidence and MIT terms stay unchanged. No third-party code, private results or trial execution."
+    },
+    "evals/review-comparison-v2/cases/rc-07-clean-refactor.json": {
+      "before_sha256": null,
+      "after_sha256": "973975e77a728a964d1e2af5b3ae9bdf2abe3e47e1bd2ffdfd4f1771985a2c82",
+      "expression_and_license_review": "Reviewed the project's synthetic review cases and original offline patch checks. The v1 evidence and MIT terms stay unchanged. No third-party code, private results or trial execution."
+    },
+    "evals/review-comparison-v2/cases/rc-08-missing-store-contract.json": {
+      "before_sha256": null,
+      "after_sha256": "9afe8f5e1c981eaab7824378d4db7219d009036860cae6ff2f5857d1be09611f",
+      "expression_and_license_review": "Reviewed the project's synthetic review cases and original offline patch checks. The v1 evidence and MIT terms stay unchanged. No third-party code, private results or trial execution."
+    },
+    "evals/review-comparison-v2/study.json": {
+      "before_sha256": null,
+      "after_sha256": "11d9733b3133325a271c40a492377360fdedfb469666ac7d655cd43abecb9769",
+      "expression_and_license_review": "Reviewed the project's synthetic review cases and original offline patch checks. The v1 evidence and MIT terms stay unchanged. No third-party code, private results or trial execution."
+    },
+    "scripts/review_comparison.py": {
+      "before_sha256": "bf17fc10bb201ce16ec411fb4b56d55210fd26fa98c14c3033dc349e477f295b",
+      "after_sha256": "fed668e0f40b18b12b61d15301f73d4c547a29741bbd921396714429b1fd3e2f",
+      "expression_and_license_review": "Reviewed the project's synthetic review cases and original offline patch checks. The v1 evidence and MIT terms stay unchanged. No third-party code, private results or trial execution."
+    },
+    "scripts/validate.py": {
+      "before_sha256": "e546094b85931f06cf857ab333a625a407d0b03a44fff24431def893fac19d14",
+      "after_sha256": "564db6b7f1a914f702347029cb101b06199ee8701fde710cd3f35f4ca8a72750",
+      "expression_and_license_review": "Reviewed the project's synthetic review cases and original offline patch checks. The v1 evidence and MIT terms stay unchanged. No third-party code, private results or trial execution."
+    },
+    "tests/test_review_comparison.py": {
+      "before_sha256": "12d3636d79ffeccadaf82a0723eb6fd9ac7a2067400e4c740924be0a7a46eef5",
+      "after_sha256": "cafa289ffd664f6b34ae0550f0bc4cec2c329262d69096c08e77f94ac3ffdc95",
+      "expression_and_license_review": "Reviewed the project's synthetic review cases and original offline patch checks. The v1 evidence and MIT terms stay unchanged. No third-party code, private results or trial execution."
     }
   }
 }

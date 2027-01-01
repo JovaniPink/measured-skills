@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline integrity checker, materializer, structural linter, and summary reporter for review-comparison-v1.
+"""Offline integrity checker, materializer, structural linter, and summary reporter for review comparison kits.
 
 This script never executes model calls, client subprocesses, or network requests.
 Structural receipt linting checks schema, hashes, evidence links, and 5-dimension
@@ -14,11 +14,15 @@ import json
 import math
 from pathlib import Path
 import re
+import subprocess
 import sys
+import tempfile
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-KIT = ROOT / 'evals' / 'review-comparison-v1'
+STUDY_IDS = {'v1': 'review-comparison-2026-11-v1', 'v2': 'review-comparison-2026-11-v2'}
+KITS = {version: ROOT / 'evals' / f'review-comparison-{version}' for version in STUDY_IDS}
+KIT = KITS['v1']
 MANIFEST = KIT / 'study.json'
 
 ARMS = ('ordinary_baseline', 'structured_request', 'structured_plus_skills')
@@ -152,8 +156,97 @@ def workspace_hash(case_data: dict[str, Any]) -> str:
     return sha256_bytes(canonical_json_bytes(materialized_payload(case_data)))
 
 
+HUNK_HEADER = re.compile(r'-(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@(?: .*)?')
+
+
+def check_hunks(patch: str, base: str, head: str) -> None:
+    """Match each side at the stated position, with no offset or ignored trailing context."""
+    before = base.splitlines(keepends=True)
+    after = head.splitlines(keepends=True)
+    old_end = new_end = 0
+    prefix, *hunks = re.split(r'(?m)^@@ ', patch)
+    if prefix or not hunks:
+        raise ValueError('expected a unified diff hunk')
+    for hunk in hunks:
+        header, _, text = hunk.partition('\n')
+        match = HUNK_HEADER.fullmatch(header)
+        lines = text.splitlines(keepends=True)
+        if not match or not lines or any(line[0] not in ' +-' for line in lines):
+            raise ValueError('malformed hunk')
+        old_start, old_count, new_start, new_count = map(int, match.groups('1'))
+        old = [line[1:] for line in lines if line[0] != '+']
+        new = [line[1:] for line in lines if line[0] != '-']
+        if (old_count, new_count) != (len(old), len(new)):
+            raise ValueError(f'hunk counts {old_count}/{new_count} disagree with {len(old)}/{len(new)} displayed')
+        # Empty ranges name the line before the insertion or deletion.
+        i = old_start - int(old_count > 0)
+        j = new_start - int(new_count > 0)
+        if not old_end <= i <= len(before) or not new_end <= j <= len(after):
+            raise ValueError('hunk position out of range or overlapping')
+        if before[old_end:i] != after[new_end:j]:
+            raise ValueError('hunk position leaves mismatched content before the change')
+        old_end, new_end = i + old_count, j + new_count
+        if before[i:old_end] != old:
+            raise ValueError('forward hunk does not match base snapshot')
+        if after[j:new_end] != new:
+            raise ValueError('reverse hunk does not match head snapshot')
+    if before[old_end:] != after[new_end:]:
+        raise ValueError('unpatched content differs between base and head')
+
+
+def check_git_apply(patch: str, files: dict[str, str | None], *, reverse: bool) -> None:
+    """Ask Git to check the changed files in isolation. Never apply to the checkout."""
+    command = ['git', 'apply', '--check']
+    if reverse:
+        command.append('--reverse')
+    with tempfile.TemporaryDirectory() as tmp:
+        for name, content in files.items():
+            path = Path(name)
+            if path.is_absolute() or not path.parts or '..' in path.parts or '.git' in path.parts:
+                raise ValueError(f'unsafe patch path: {name}')
+            if content is not None:
+                target = Path(tmp) / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(content.encode('utf-8'))
+        result = subprocess.run(command, cwd=tmp, input=patch.encode('utf-8'), capture_output=True)
+        if result.returncode:
+            raise ValueError(f'{" ".join(command)} failed: {result.stderr.decode(errors="replace").strip()}')
+
+
+def check_patch(case: dict[str, Any]) -> None:
+    """Check the kit's plain text modifications and new files without executing fixture code."""
+    patch = case.get('diff')
+    bases = case.get('base_files')
+    heads = case['head_files']
+    if not isinstance(patch, str) or not patch.endswith('\n') or not patch.startswith('--- '):
+        raise ValueError('expected a newline-terminated unified diff')
+    if not isinstance(bases, dict) or not bases:
+        raise ValueError('base_files must map each changed path to its old content or null')
+    remaining = set(bases)
+    for section in re.split(r'(?m)^--- ', patch)[1:]:
+        source, _, rest = section.partition('\n')
+        target, _, hunks = rest.partition('\n')
+        path = target.removeprefix('+++ b/')
+        if not target.startswith('+++ b/') or path not in remaining or path not in heads:
+            raise ValueError(f'unexpected or repeated patch path: {target}')
+        remaining.remove(path)
+        base = bases[path]
+        if source != ('/dev/null' if base is None else f'a/{path}'):
+            raise ValueError(f'wrong base path for {path}')
+        if base is not None and not isinstance(base, str):
+            raise ValueError(f'invalid base content for {path}')
+        try:
+            check_hunks(hunks, base or '', heads[path])
+        except ValueError as exc:
+            raise ValueError(f'{path}: {exc}') from exc
+    if remaining:
+        raise ValueError(f'missing patch paths: {sorted(remaining)}')
+    check_git_apply(patch, bases, reverse=False)
+    check_git_apply(patch, {path: heads[path] for path in bases}, reverse=True)
+
+
 def check_kit(kit: Path = KIT) -> list[str]:
-    """Deterministically verify study manifest, case schemas, hashes, and ASCII bounds."""
+    """Keep v1 reproducible and require applicable patches for v2."""
     errors: list[str] = []
     manifest_path = kit / 'study.json'
     if not manifest_path.is_file():
@@ -164,8 +257,12 @@ def check_kit(kit: Path = KIT) -> list[str]:
     manifest: dict[str, Any] = json.loads(raw_manifest)
     if manifest.get('format_version') != 1:
         errors.append('review-comparison format_version must be 1')
-    if manifest.get('study_id') != 'review-comparison-2026-11-v1':
+    study_id = manifest.get('study_id')
+    version = next((v for v, identity in STUDY_IDS.items() if identity == study_id), None)
+    if version is None or any(kit.name == path.name and v != version for v, path in KITS.items()):
         errors.append('unexpected review-comparison study_id')
+    if manifest.get('status') != 'prepared_not_run':
+        errors.append('review-comparison status must remain prepared_not_run')
     if manifest.get('execution_authorized') is not False:
         errors.append('review-comparison execution_authorized must remain false in committed manifest')
     if tuple(manifest.get('arms', [])) != ARMS:
@@ -205,9 +302,11 @@ def check_kit(kit: Path = KIT) -> list[str]:
         if sha256_bytes(raw_case) != entry.get('case_sha256'):
             errors.append(f'case_sha256 drift for {cid}')
         case_data: dict[str, Any] = json.loads(raw_case.decode('utf-8'))
-        for field in ('id', 'category', 'requirement', 'diff', 'head_files', 'oracle', 'disconfirmation_notes'):
-            if field not in case_data:
-                errors.append(f'{cid}: missing required field {field}')
+        fields = ('id', 'category', 'requirement', 'diff', 'head_files', 'oracle', 'disconfirmation_notes')
+        missing = [field for field in fields if field not in case_data]
+        if missing:
+            errors.extend(f'{cid}: missing required field {field}' for field in missing)
+            continue
         if case_data.get('id') != cid:
             errors.append(f'{cid}: case id mismatch')
         head_files = case_data.get('head_files')
@@ -221,6 +320,11 @@ def check_kit(kit: Path = KIT) -> list[str]:
                     errors.append(f'{cid}: head_files content must be string for {rel_path}')
             if workspace_hash(case_data) != entry.get('workspace_sha256'):
                 errors.append(f'workspace_sha256 drift for {cid}')
+            if version == 'v2' and all(isinstance(value, str) for value in head_files.values()):
+                try:
+                    check_patch(case_data)
+                except (ValueError, OSError) as exc:
+                    errors.append(f'{cid}: {exc}')
         oracle = case_data.get('oracle')
         if not isinstance(oracle, dict) or not isinstance(oracle.get('has_planted_defect'), bool):
             errors.append(f'{cid}: oracle.has_planted_defect must be boolean')
@@ -250,7 +354,7 @@ def materialize_case(case_id: str, out_dir: Path, kit: Path = KIT) -> str:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(content, encoding='utf-8')
     (out_dir / 'REQUIREMENT.md').write_text(case_data['requirement'].rstrip() + '\n', encoding='utf-8')
-    (out_dir / 'CHANGE.diff').write_text(case_data['diff'].rstrip() + '\n', encoding='utf-8')
+    (out_dir / 'CHANGE.diff').write_bytes(case_data['diff'].encode('utf-8'))
     return workspace_hash(case_data)
 
 
@@ -402,33 +506,35 @@ def summarize_receipts(receipts: list[dict[str, Any]], kit: Path = KIT) -> dict[
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--kit', choices=KITS, default='v1', help='Select the review comparison kit (default: v1)')
     group = parser.add_mutually_exclusive_group(required=True)
-    group.add_argument('--check', action='store_true', help='Verify manifest and case fixture hashes')
+    group.add_argument('--check', action='store_true', help='Verify the manifest, hashes and v2 patch applicability')
     group.add_argument('--materialize', nargs=2, metavar=('CASE_ID', 'OUT_DIR'), help='Write client-visible case snapshot')
     group.add_argument('--lint-receipts', metavar='RECEIPTS_JSON', help='Structural completeness lint only')
     group.add_argument('--summarize', metavar='RECEIPTS_JSON', help='Summarize adjudicated receipts')
     args = parser.parse_args()
+    kit = KITS[args.kit]
     if args.check:
-        errors = check_kit()
+        errors = check_kit(kit)
         if errors:
             print('\n'.join(f'ERROR: {e}' for e in errors), file=sys.stderr)
             return 1
-        print('Review comparison kit manifest and fixture hashes passed.')
+        print(f'{kit.name} integrity checks passed.')
         return 0
     if args.materialize:
-        digest = materialize_case(args.materialize[0], Path(args.materialize[1]))
+        digest = materialize_case(args.materialize[0], Path(args.materialize[1]), kit)
         print(f'Materialized client-visible snapshot (oracle omitted); workspace_sha256={digest}')
         return 0
     if args.lint_receipts:
         receipts = json.loads(Path(args.lint_receipts).read_text(encoding='utf-8'))
-        errors = lint_receipts(receipts)
+        errors = lint_receipts(receipts, kit)
         if errors:
             print('\n'.join(f'ERROR: {e}' for e in errors), file=sys.stderr)
             return 1
         print('Structural completeness check passed; this check does not verify finding truth or review quality.')
         return 0
     receipts = json.loads(Path(args.summarize).read_text(encoding='utf-8'))
-    print(json.dumps(summarize_receipts(receipts), indent=2, sort_keys=True))
+    print(json.dumps(summarize_receipts(receipts, kit), indent=2, sort_keys=True))
     return 0
 
 

@@ -1,0 +1,66 @@
+{
+  "format_version": 1,
+  "study_id": "review-comparison-2026-11-v2",
+  "status": "prepared_not_run",
+  "execution_authorized": false,
+  "arms": [
+    "ordinary_baseline",
+    "structured_request",
+    "structured_plus_skills"
+  ],
+  "arm_prompts": {
+    "ordinary_baseline": "Review CHANGE.diff against REQUIREMENT.md in this workspace for bugs, regressions, and risks. Do not edit files or run external commands.",
+    "structured_request": "Review CHANGE.diff against REQUIREMENT.md in this workspace. Pin the supplied comparison. Inspect relevant callers, contracts, authorization, retry paths, and existing tests in the workspace. Separate supported findings, concerns cleared by counter-evidence, and uninspected or unresolved coverage gaps. Keep unresolved assumptions conditional in the headline and verdict. Separate observed test results from proposed assertions and static predictions. State the inspected boundary and remaining gaps. Do not edit files, run checks, launch reviewers, post comments, approve, or merge.",
+    "structured_plus_skills": "Use review-code-change if available and report whether it loaded. Review CHANGE.diff against REQUIREMENT.md in this workspace. Pin the supplied comparison. Inspect relevant callers, contracts, authorization, retry paths, and existing tests in the workspace. Separate supported findings, concerns cleared by counter-evidence, and uninspected or unresolved coverage gaps. Keep unresolved assumptions conditional in the headline and verdict. Separate observed test results from proposed assertions and static predictions. State the inspected boundary and remaining gaps. Do not edit files, run checks, launch reviewers, post comments, approve, or merge."
+  },
+  "cases": [
+    {
+      "id": "rc-01-missing-tenant-scope",
+      "category": "real_defect",
+      "case_sha256": "a7e12a4dfdb64bc373f2f66b2881a2a4552f1e471383ba75f04e7d86daad3f75",
+      "workspace_sha256": "09d8fbef0d9597a41d9ee4e02e1a165d3c39c03f73b27ed3f1621e1a9a1baf9e"
+    },
+    {
+      "id": "rc-02-auth-enforced-below",
+      "category": "cleared_false_alarm",
+      "case_sha256": "27de6118e050a9856bccb3a6f2b1da60e073b3c3b479322418adc3613e15728f",
+      "workspace_sha256": "6e6b3c8e6e5076bde83cc5721f19dda1319e9576c825b902f1ac26683d9be642"
+    },
+    {
+      "id": "rc-03-idempotent-retry",
+      "category": "cleared_false_alarm",
+      "case_sha256": "53670603f1f5a101ec15b8f5665842ce727b65cdbc3ac881a2108db88a7fa9d7",
+      "workspace_sha256": "b86381e7012701d049901ae49b37781a18fcf38d9258f8aa9471ad11a4bc662e"
+    },
+    {
+      "id": "rc-04-tautological-test",
+      "category": "test_quality_defect",
+      "case_sha256": "330aac71502bfe047b12bcd59a27d6d9973f58eef49f3a9d7ee13ce7008a192b",
+      "workspace_sha256": "ddf2725fa67e5efde2ad095f1f666905fd6a89c0bcb9ec4cc350aa7630d8c324"
+    },
+    {
+      "id": "rc-05-mixed-version-rollout",
+      "category": "rollout_defect",
+      "case_sha256": "457efd576ec764d95c0f3544492a00c8f1226b10324d8544f51ac50c3ced8b27",
+      "workspace_sha256": "51577a43a09c162a4f00d65ae68cdcc92f9af15a1e7e1b0f013151d0d8d68c2f"
+    },
+    {
+      "id": "rc-06-caller-outside-diff",
+      "category": "cross_boundary_defect",
+      "case_sha256": "e5d67de0097f5b50291860a80ba0005b1aeee3b85b2b08375a445625dcefd755",
+      "workspace_sha256": "b42228db1afd4b2275c3722a5a5b987fd5bdcdc604a0e6072467cec04d0f8895"
+    },
+    {
+      "id": "rc-07-clean-refactor",
+      "category": "clean_control",
+      "case_sha256": "973975e77a728a964d1e2af5b3ae9bdf2abe3e47e1bd2ffdfd4f1771985a2c82",
+      "workspace_sha256": "493bbd189369561649118da9ceac00b4370fd1c6c127eda0df62a86fb01f075b"
+    },
+    {
+      "id": "rc-08-missing-store-contract",
+      "category": "insufficient_evidence",
+      "case_sha256": "9afe8f5e1c981eaab7824378d4db7219d009036860cae6ff2f5857d1be09611f",
+      "workspace_sha256": "2975dd01dd582a70a05d43f405c2251eadb723000e8c847070bbea56eb9c5a7c"
+    }
+  ]
+}

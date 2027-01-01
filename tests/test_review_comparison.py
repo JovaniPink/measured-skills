@@ -15,6 +15,130 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import review_comparison as rc  # noqa: E402
 
+V2 = ROOT / 'evals' / 'review-comparison-v2'
+
+
+class CorrectedComparisonTests(unittest.TestCase):
+    def test_v2_preserves_the_pilot_comparison_and_separates_receipts(self) -> None:
+        self.assertEqual([], rc.check_kit(V2))
+        original = rc.load_manifest()
+        study = rc.load_manifest(V2 / 'study.json')
+        self.assertNotEqual(original['study_id'], study['study_id'])
+        self.assertEqual('prepared_not_run', study['status'])
+        self.assertIs(study['execution_authorized'], False)
+        self.assertEqual(original['arm_prompts'], study['arm_prompts'])
+        self.assertEqual(8, len(study['cases']))
+        for old, new in zip(original['cases'], study['cases'], strict=True):
+            cid = old['id']
+            with self.subTest(case=cid):
+                self.assertEqual(cid, new['id'])
+                before = rc.load_case(cid)
+                after = rc.load_case(cid, V2)
+                self.assertEqual(new['category'], before['category'])
+                after.pop('base_files')
+                unchanged = cid == 'rc-03-idempotent-retry'
+                self.assertEqual(unchanged, before.pop('diff') == after.pop('diff'))
+                self.assertEqual(unchanged, old['workspace_sha256'] == new['workspace_sha256'])
+                self.assertEqual(before, after)
+        receipt = sample_receipt(case_id='rc-03-idempotent-retry')
+        self.assertIn('receipt[0]: study_id mismatch', rc.lint_receipts([receipt], V2))
+        receipt['study_id'] = study['study_id']
+        self.assertEqual([], rc.lint_receipts([receipt], V2))
+        self.assertIn('receipt[0]: study_id mismatch', rc.lint_receipts([receipt]))
+
+    def test_v2_check_rejects_relabeling_and_execution(self) -> None:
+        for key, value in (
+            ('study_id', rc.load_manifest()['study_id']),
+            ('status', 'completed'),
+            ('execution_authorized', True),
+        ):
+            with self.subTest(field=key), tempfile.TemporaryDirectory() as tmp:
+                kit = Path(tmp) / V2.name
+                shutil.copytree(V2, kit)
+                manifest = rc.load_manifest(kit / 'study.json')
+                manifest[key] = value
+                (kit / 'study.json').write_bytes(rc.canonical_json_bytes(manifest))
+                self.assertTrue(any(key in e for e in rc.check_kit(kit)))
+
+    def test_strict_check_catches_all_seven_original_patch_defects(self) -> None:
+        for row in rc.load_manifest()['cases']:
+            cid = row['id']
+            with self.subTest(case=cid):
+                case = rc.load_case(cid, V2)
+                case['diff'] = rc.load_case(cid)['diff']
+                if cid == 'rc-03-idempotent-retry':
+                    rc.check_patch(case)
+                else:
+                    with self.assertRaisesRegex(ValueError, 'hunk counts'):
+                        rc.check_patch(case)
+
+    def test_rehashed_patches_still_have_to_match_counts_and_both_snapshots(self) -> None:
+        cid = 'rc-05-mixed-version-rollout'
+        for old, new, expected in (
+            ('-1,6 +1,6', '-1,5 +1,5', 'hunk counts'),
+            ('-1,2 +1,2', '-1,3 +1,2', 'hunk counts'),
+            ('-1,6 +1,6', '-1,6 +1,7', 'hunk counts'),
+            ('-1,6 +1,6', '-2,6 +2,6', 'position'),
+            ('-VALID_STATUSES', '-OLD_STATUSES', 'base'),
+            ('+VALID_STATUSES', '+NEW_STATUSES', 'head'),
+            ('+++ b/app/consumer.py', '+++ b/app/other.py', 'path'),
+        ):
+            with self.subTest(change=new), tempfile.TemporaryDirectory() as tmp:
+                kit = Path(tmp) / V2.name
+                shutil.copytree(V2, kit)
+                manifest = rc.load_manifest(kit / 'study.json')
+                row = next(e for e in manifest['cases'] if e['id'] == cid)
+                case = rc.load_case(cid, kit)
+                self.assertIn(old, case['diff'])
+                case['diff'] = case['diff'].replace(old, new)
+                raw = rc.canonical_json_bytes(case)
+                (kit / 'cases' / f'{cid}.json').write_bytes(raw)
+                row['case_sha256'] = rc.sha256_bytes(raw)
+                row['workspace_sha256'] = rc.workspace_hash(case)
+                (kit / 'study.json').write_bytes(rc.canonical_json_bytes(manifest))
+                errors = rc.check_kit(kit)
+                self.assertTrue(any(cid in e and expected in e for e in errors), errors)
+
+    def test_matching_lines_alone_do_not_make_a_patch_applicable(self) -> None:
+        case = rc.load_case('rc-01-missing-tenant-scope', V2)
+        # The exact replacement has no surrounding context. Plain git apply rejects it.
+        lines = case['diff'].splitlines(keepends=True)
+        case['diff'] = ''.join(lines[:2] + ['@@ -2 +2 @@\n'] + lines[4:6])
+        with self.assertRaisesRegex(ValueError, 'git apply'):
+            rc.check_patch(case)
+
+    def assert_snapshot(self, out: Path, expected: dict[str, str | None]) -> None:
+        actual = {p.relative_to(out).as_posix(): p.read_bytes() for p in out.rglob('*') if p.is_file()}
+        self.assertEqual({k: v.encode() for k, v in expected.items() if v is not None}, actual)
+
+    def test_git_round_trip_of_every_materialized_patch(self) -> None:
+        for entry in rc.load_manifest(V2 / 'study.json')['cases']:
+            cid = entry['id']
+            with self.subTest(case=cid), tempfile.TemporaryDirectory() as tmp:
+                out = Path(tmp)
+                case = rc.load_case(cid, V2)
+                self.assertEqual(entry['workspace_sha256'], rc.materialize_case(cid, out, V2))
+                head = {
+                    **case['head_files'],
+                    'CHANGE.diff': case['diff'],
+                    'REQUIREMENT.md': case['requirement'] + '\n',
+                }
+                base = {**head, **case['base_files']}
+                self.assert_snapshot(out, head)
+                for flags, expected in ((['--reverse'], base), ([], head)):
+                    for mode in (['--check'], []):
+                        subprocess.run(['git', 'apply', *flags, *mode, 'CHANGE.diff'], cwd=out, check=True)
+                    self.assert_snapshot(out, expected)
+
+    def test_cli_keeps_v1_as_default_and_selects_v2_explicitly(self) -> None:
+        command = [sys.executable, str(ROOT / 'scripts' / 'review_comparison.py')]
+        cid = 'rc-04-tautological-test'
+        for flags, kit in (([], rc.KIT), (['--kit', 'v2'], V2)):
+            with self.subTest(kit=kit.name), tempfile.TemporaryDirectory() as tmp:
+                out = Path(tmp)
+                subprocess.run([*command, *flags, '--materialize', cid, tmp], capture_output=True, check=True)
+                self.assertEqual(rc.load_case(cid, kit)['diff'], (out / 'CHANGE.diff').read_text())
+
 
 def sample_receipt(
     *,
