@@ -318,7 +318,7 @@ process.stdout.write(JSON.stringify(cases.map(([query]) =>
                     export(destination, 'codex', ['choose-workflow'])
             self.assertFalse(destination.exists())
 
-    def test_offline_html_stacks_control_fields_and_preserves_open_scopes(self) -> None:
+    def test_offline_html_stacks_fields_preserves_open_scopes_and_copies_full_requests(self) -> None:
         import shutil
         import subprocess
 
@@ -424,6 +424,30 @@ clientSelect.value = 'claude';
 clientSelect.dispatch('change');
 const afterReviewArticle = find(interactive, (n) => n.id === 'choice-review');
 const afterScope = find(afterReviewArticle, (n) => n.tagName === 'DETAILS' && n.dataset.actionScope === 'assess');
+// Exercise the clipboard boundary after each style and client switch.
+const assert = require('node:assert/strict');
+const styleSelect = document.getElementById('discovery-style');
+let copied;
+ctx.navigator.clipboard.writeText = async text => { copied = text; };
+for (const client of Object.keys(data.clients)) {
+  clientSelect.value = client;
+  clientSelect.dispatch('change');
+  for (const style of ['ordinary', 'native']) {
+    styleSelect.value = style;
+    styleSelect.dispatch('change');
+    for (const route of data.routes) {
+      const article = document.getElementById('choice-' + route.id);
+      for (const mode of route.modes) {
+        const detail = find(article, n => n.dataset.actionScope === mode.id);
+        const expected = (style === 'ordinary' ? mode.ordinary_prompts : mode.prompts)[client];
+        copied = null;
+        find(detail, n => n.tagName === 'BUTTON').dispatch('click');
+        assert.equal(copied, expected, [route.id, mode.id, client, style].join('/'));
+        assert.equal(find(detail, n => n.tagName === 'PRE').textContent, copied);
+      }
+    }
+  }
+}
 process.stdout.write(JSON.stringify({ labels, defaultInitiallyOpen, preservedOpen: afterScope.open }));
 """
         result = subprocess.run(

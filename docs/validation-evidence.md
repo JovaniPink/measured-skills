@@ -11,7 +11,7 @@ See the [preserved 0.18.0 candidate checks](client-candidate-v0.18.0.md). Older 
 
 Start with the [September 8 Claude account repair](claude-account-repair-2026-09-08.md) for the historical 0.11 account and CLI checks. The [client support checklist](client-support.md) tracks checks still open. Earlier sections retain their named versions, dates, and failures. They do not prove that a current install works.
 
-Current test suite: 488 regression tests.
+Current test suite: 492 regression tests.
 
 ## Workflow discovery and code explanations
 
@@ -38,6 +38,28 @@ show that a client loaded the new text or that a model made fewer false runtime 
 The earlier visual study applies only to the versions it tested. The
 [export test](../tests/test_plugin_evals.py) checks that the explanation
 pack does not give away the report delivery example used in that study.
+
+### Neighboring tasks and copied requests
+
+The chooser tests pair requests about the same subject across all 22 workflows.
+For example, a request to draft a response about duplicate writes should lead to
+feedback assessment. A question about whether a retry duplicates writes should
+lead to replay analysis. Eight prompts in the skill cases each serve as a
+positive for one skill and a near miss for a neighbor. Historical intent has
+its own skill and no dedicated chooser workflow.
+
+For an explanation, include an improvement goal in the task to get advice.
+For example, "Explain the cache and show where we could reduce stale reads."
+A walkthrough alone needs no recommendations. Proposed checks and benefits
+still need evidence before anyone can report them as results.
+
+[Copy tests](../tests/test_discovery_usability.py) compare all 29 actions for
+five clients with the requests at `932423ab`. They check length, placeholders,
+selectors, scopes, standing limits and sentences about permissions and budgets.
+Two equivalent missing-skill instructions share one fallback now. The full
+request still carries its limits when copied away from the chooser. A Node
+test checks displayed and copied text for both styles on each client. Text checks
+cannot establish human comprehension or model compliance.
 
 ## December 16 documentation originality checks
 

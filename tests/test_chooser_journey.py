@@ -207,6 +207,68 @@ class JourneySearchTests(unittest.TestCase):
             'Review my prompt about a new wrapper': 'prompt-review',
         })
 
+    def test_neighboring_requests_change_the_operation_on_the_same_subject(self) -> None:
+        pairs = [
+            ('understand', 'Explain this codebase so we can improve the save path. What works well and what would you verify first?',
+             'refactor', 'Split this module without changing behavior in the save path. Compare smaller interfaces.'),
+            ('plan', 'Plan this feature for the save path. Include rollback steps.',
+             'understand-design', 'Review this proposal for the save path. Is the design ready to implement?'),
+            ('diagnose', 'Find the root cause of this build failure in CI.',
+             'diagnose-nondeterminism', 'Why is CI failing only in parallel? The same test passes alone.'),
+            ('draft-prompt', 'Write a prompt to review my PR for duplicate writes.',
+             'prompt-review', 'Review my prompt to check my PR for duplicate writes.'),
+            ('review', 'Review my PR for a bug in the retry path.',
+             'prepare-review', 'Prepare this PR for review of the retry path. Do not launch a reviewer.'),
+            ('resolve-feedback', 'Respond to this reviewer about duplicate writes. Draft a reply only.',
+             'resolve-review-conflict', 'Two reviewers want opposite changes to prevent duplicate writes. Which constraint wins?'),
+            ('verify', 'Verify the fix for duplicate writes against the deployed revision.',
+             'reconcile', 'Do the docs match the implementation of the fix for duplicate writes?'),
+            ('diagnose-data-query', 'Why is this query slow when we rerun this pipeline? Inspect the plan.',
+             'review-data-replay', 'Could rerunning this job cause duplicate writes even with a fast SQL plan?'),
+            ('finish-work', 'What is still open on this draft PR? Just assess it.',
+             'maintain-pr', 'Update my draft pull request with the reviewed fix.'),
+            ('upgrade-dependency', 'Can we upgrade this dependency without changing behavior?',
+             'assess-impact', 'Who would be affected if we upgrade this dependency?'),
+            ('motion', 'Design a transition for the menu after we shipped the new navigation.',
+             'learn-release', 'What did we learn after shipping the menu transition?'),
+            ('understand', 'Explain the current save path before we plan a migration.',
+             'plan', 'Plan a migration of the current save path.'),
+            ('review', 'Review this patch for regressions in the save path.',
+             'assess-impact', 'Which services are affected by this patch to the save path?'),
+            ('resolve-feedback', 'Address these comments about a flaky test in the patch.',
+             'review', 'Review this patch for a flaky test.'),
+        ]
+        cases = {q: route for a, x, b, y in pairs for q, route in ((x, a), (y, b))}
+        self.assertEqual({r['id'] for r in current_catalog()['routes']}, set(cases.values()))
+        self.assert_first_routes(cases)
+
+    def test_skill_contrasts_pair_a_positive_with_a_neighbor_near_miss(self) -> None:
+        # These are chooser outcomes. The paired fixtures also specify the
+        # intended skill for separate client evaluations.
+        records = json.loads((ROOT / 'evals/cases.json').read_text())['skills']
+        skills = {s['skill']: s for s in records}
+        routes = {r['primary_skill']: r['id'] for r in current_catalog()['routes']}
+        cases: dict[str, str] = {}
+        for left, right in [
+            ('explain-codebase', 'design-module-interface'),
+            ('explain-codebase', 'investigate-design-rationale'),
+            ('draft-prompt', 'review-engineering-prompt'),
+            ('diagnose-performance', 'stack-gcp-data'),
+        ]:
+            for wanted, other in ((left, right), (right, left)):
+                prompt = next(c['prompt'] for c in skills[wanted]['positive']
+                              if c['id'] == f'{wanted}-over-{other}')
+                avoid = next(c['prompt'] for c in skills[other]['near_miss']
+                             if c['id'] == f'{other}-avoid-for-{wanted}')
+                self.assertEqual(prompt, avoid)
+                self.assertNotIn(prompt, {c['prompt'] for c in skills[other]['positive']})
+                if wanted == 'investigate-design-rationale':
+                    # No dedicated historical-intent route in this chooser.
+                    self.assertEqual([[]], search_routes([prompt]))
+                else:
+                    cases[prompt] = routes[wanted]
+        self.assert_first_routes(cases)
+
     def test_each_task_phrase_finds_its_declared_route(self) -> None:
         catalog = current_catalog()
         pairs = [(phrase, route['id']) for route in catalog['routes']
@@ -220,6 +282,9 @@ class JourneySearchTests(unittest.TestCase):
         for client, prompt in route['modes'][0]['prompts'].items():
             for text in (prompt, discovery.ordinary_prompt(prompt, client)):
                 self.assertIn('test results and observed runtime effects', text)
+                self.assertIn('If asked to improve', text)
+                self.assertIn('what to preserve', text)
+                self.assertIn('how to verify', text)
                 self.assertIn('A deployment alone cannot prove traffic or success.', text)
                 self.assertIn('Do not edit files, run checks, or publish.', text)
 

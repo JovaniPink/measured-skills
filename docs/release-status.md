@@ -2,8 +2,9 @@
 
 ## Unreleased discovery and explanation changes
 
-The working catalog adds workflow search phrases and revises the explanation
-skill and copied request. Its generated bundles still carry version 0.19.0.
+The working catalog adds workflow search phrases, makes improvement advice
+optional in code explanations and shortens copied requests across all workflows.
+Its generated bundles still carry version 0.19.0.
 Use the [manifest](../releases/0.19.0/manifest.json) and source revision to
 distinguish these builds from the released tag. The earlier client checks
 and visual study do not qualify these bytes. Website pins are separate.

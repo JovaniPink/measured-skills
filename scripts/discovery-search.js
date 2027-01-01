@@ -9,10 +9,10 @@ function searchDiscovery(data, query) {
   const contains = (text, phrase) => (` ${text} `).includes(` ${phrase} `);
   // Strip conversational prefixes only at the start of a request. Keep the
   // original text for catalog lookups and for tasks such as "help me write".
-  const polite = /^(?:(?:can|could|would) you |how (?:can|do) i |i (?:want|need) (?:you )?to )?(?:please )?(?:help me )?/;
+  const polite = /^(?:(?:can|could|would) (?:you|we) |how (?:can|do) i |i (?:want|need) (?:you )?to )?(?:please )?(?:help me )?/;
   const openings = query.split(/[.!?]+/).map(part =>
     normalize(part).replace(polite, "").replace(/^(?:i (?:need|want)|do) (?:a )?(?=code review (?:for|of|on) |help )/, ""));
-  const requestStart = /^(?:write|draft|give|turn|help|word|phrase|check|review|inspect|look|repair|improve|critique|explain|trace|verify|confirm|assess|plan|prepare|find|what|how|why|is|does|can) /;
+  const requestStart = /^(?:write|draft|give|turn|help|word|phrase|check|review|inspect|look|repair|improve|critique|explain|trace|verify|confirm|assess|plan|prepare|respond|address|design|upgrade|bump|rerunning|find|what|how|why|is|does|can|could) /;
   const score = phrase => {
     const normalized = normalize(phrase);
     if (term === normalized) return 100;
