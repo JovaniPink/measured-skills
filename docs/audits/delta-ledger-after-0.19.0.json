@@ -80,8 +80,8 @@
     },
     "docs/validation-evidence.md": {
       "before_sha256": "2558d5d0c9c1e2368880d0cadc4fdc420600cee8cee513e395364d2b320e0977",
-      "after_sha256": "171f25bd9fff585b8086849fff8f3f95b32091677c6caa2b31c8421450e73924",
-      "expression_and_license_review": "December 16, 2026. Original project documentation and regression-guard update: added five-layer rule placement, investigation/implementation separation, model-upgrade subtraction, repository playbook and dated-scope guidance, multi-loop backpressure and single-writer guardrails, diff-first cold reads, comprehension-debt guidance, December 16 official vendor prompting notes, editorial originality rule, and documentation originality guard tests; removed third-party individual names, personal blogs, forum links, and benchmark-paper attributions across project docs. Zero changes to skills, plugins, ZIPs, discovery bytes, or maintainer acceptance. Existing MIT terms unchanged."
+      "after_sha256": "9dffc6f623dcef15e9181055711000ce94c58b0086a689dd61a30fd56784c65a",
+      "expression_and_license_review": "December 16, 2026. Original project documentation and regression-guard update: added five-layer rule placement, investigation/implementation separation, model-upgrade subtraction, repository playbook and dated-scope guidance, multi-loop backpressure and single-writer guardrails, diff-first cold reads, comprehension-debt guidance, December 16 official vendor prompting notes, editorial originality rule, and documentation originality guard tests; removed third-party individual names, personal blogs, forum links, and benchmark-paper attributions across project docs. Zero changes to skills, plugins, ZIPs, discovery bytes, or maintainer acceptance. Existing MIT terms unchanged. Reviewed original guidance on whole task phrases, regression coverage, and limits of local checks. Existing MIT terms unchanged."
     },
     "docs/visual-explanations.md": {
       "before_sha256": null,
@@ -512,6 +512,11 @@
       "before_sha256": "d7a51da9b59ec68ed97d8c7c4aa7d86bf4b1992def52f633756000d7505ae4b9",
       "after_sha256": "0a09da7f9bf7964fc8a07e9c5d6390a922098c849e11e1cc6c869109978c4632",
       "expression_and_license_review": "Recorded checksums for local regenerated distributions and their exact source commit. Preserved existing MIT terms and historical release evidence."
+    },
+    "tests/test_expression_disposition.py": {
+      "before_sha256": "54cf9c56f275325d55ef3fc49760cb7d76403d14340b47297652af4b0cc802cb",
+      "after_sha256": "09ba9bbfd0bbd077eed384a798ed2b89d7792633bbd174bc455bbcaab7198f13",
+      "expression_and_license_review": "Reviewed the original test change binding the historical skill additions to their release bytes and current changes to the active ledger. No acceptance or licensing change."
     }
   }
 }

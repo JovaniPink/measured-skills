@@ -11,7 +11,24 @@ See the [preserved 0.18.0 candidate checks](client-candidate-v0.18.0.md). Older 
 
 Start with the [September 8 Claude account repair](claude-account-repair-2026-09-08.md) for the historical 0.11 account and CLI checks. The [client support checklist](client-support.md) tracks checks still open. Earlier sections retain their named versions, dates, and failures. They do not prove that a current install works.
 
-Current test suite: 472 regression tests.
+Current test suite: 479 regression tests.
+
+## Workflow discovery and code explanations
+
+[Chooser tests](../tests/test_chooser_journey.py) check the first suggested task
+for each of the 22 workflows, including ordinary questions and selected
+[skill cases](../evals/cases.json). A skill can serve more than one task. A
+general capacity question, for example, does not supply a SQL query to diagnose.
+
+In [the registry](../catalog/workflows.json), add a phrase to `task_phrases`
+when its words need to occur together. The chooser ignores case and punctuation.
+Use `search_phrases` for terms that can also match by partial text or shared
+words. Check neighboring tasks and requests that should stay unmatched.
+
+[Evidence checks](../tests/test_workflow_depth.py) cover the written skill
+and its safety examples. Search, copy and content checks cannot show that a
+client loaded the new text or that a model made fewer false runtime claims.
+The earlier visual study applies only to the versions it tested.
 
 ## December 16 documentation originality checks
 
