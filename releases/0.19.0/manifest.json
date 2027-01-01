@@ -1,8 +1,8 @@
 {
   "$schema": "../manifest-schema.json",
   "catalog_version": "0.19.0",
-  "source_commit": "68ffbba8db48c47b29e9f268edbb6316d3a7b2b8",
-  "created_on": "2026-12-31",
+  "source_commit": "0ec9b47df71b6f49ff6cd8c7176f37d396b7797f",
+  "created_on": "2027-01-01",
   "artifacts": [
     {
       "kind": "file",
@@ -82,7 +82,7 @@
     {
       "kind": "file",
       "path": "catalog/workflows.json",
-      "sha256": "7e73e4a831b38b5c655ca15aeb620f7c4a2d013c2ca80bfd87551f7c10a6af47"
+      "sha256": "a4b7a3696158eed90e82bb4896e6317c5f15a2deea089fb98dee776ca49cef9d"
     },
     {
       "kind": "zip",
@@ -127,7 +127,7 @@
     {
       "kind": "zip",
       "path": "dist/claude-ai/choose-workflow-0.19.0.zip",
-      "sha256": "9b9b1016f6882e238432476104b9fba54519ed1d3c9a8a03ac5d52e6aecc58eb"
+      "sha256": "e6ee49f99f28e4f4811d65b6c266d20abb9b81386b6de9e6d68393dff4d0a5a7"
     },
     {
       "kind": "zip",
@@ -542,7 +542,7 @@
     {
       "kind": "tree",
       "path": "dist/discovery",
-      "sha256": "8a32c00ca3914283bcf7fec89db6c2d2d126c351b59fae8efb5c3538e3345e9a"
+      "sha256": "65930adf54d18fd45b931693784383b324b999fe72f634e247ad2c618a53db65"
     },
     {
       "kind": "file",
@@ -577,7 +577,7 @@
     {
       "kind": "tree",
       "path": "plugins/antigravity/measured-workflows",
-      "sha256": "3483f21029780c5090433180ee6a6c64af084962232f46228d45a8a9188674ac"
+      "sha256": "32e6e9a46036d4bdff9e4453a2653679c73aac45b96d2d81a5e57f0212d00d81"
     },
     {
       "kind": "tree",
@@ -597,7 +597,7 @@
     {
       "kind": "tree",
       "path": "plugins/claude/measured-workflows",
-      "sha256": "e311a60489778e48853c25e31822d1f65f40b04d4e2bed7e62f32f59d11c7c81"
+      "sha256": "89c7829375a7a2cee63123c8e035677bba147ab2cba5a9e2b4e74d8fa209387f"
     },
     {
       "kind": "tree",
@@ -617,7 +617,7 @@
     {
       "kind": "tree",
       "path": "plugins/codex/measured-workflows",
-      "sha256": "7894262ca45cc6e3ec9e5bf6673778a587d52507d7c38988d614b3b6836cf41b"
+      "sha256": "b2bb16656780f82306a7339479de90ccf31dcf0276605c8b1117390a0e134811"
     },
     {
       "kind": "file",
