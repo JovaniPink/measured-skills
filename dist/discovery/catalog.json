@@ -5746,7 +5746,7 @@
       ]
     }
   ],
-  "source_revision": "195d3cd996fcceb17a26ca0f536cdc4ef94f7019",
+  "source_revision": "b3bf0bd57500630ec2914c4821e6b39220cbdf63",
   "input_files": {
     "catalog/compatibility.json": "35baacc18602df237e387f166ced5b5af88dc63dc0f23faa05db8aaa9f06c2ab",
     "catalog/evidence.json": "950396cf3290d42bbc7e0d39d63f4fcf4b0a85913932ba44b4e5b08b7d6e92d6",
@@ -5754,10 +5754,10 @@
     "catalog/profiles.json": "7b9ace6d9a2773444d594169538d71d5a2561cc435a1b4b7151c3f0038eb2521",
     "catalog/skills.json": "1912cfdf1c011a9a6460c9fee0ae750d8647e12b62a5ec46ea3235fc8a2d84a8",
     "catalog/workflows.json": "933cc932d5998bce2ad2ca6f12568067e8d3593c7c96d6597c45eb6df74936c6",
-    "docs/audits/workflow-depth-2026-10-28.json": "24c62c8a076b1aa6a26a4381e2af57fca814101a754c21a8739623cccbd84f97",
+    "docs/audits/workflow-depth-2026-10-28.json": "632fed4d2455ba956cd612467696dc6d6d5585224547243db9187cb1643ab49f",
     "scripts/canonical_deltas.py": "2b2a451f60f5fe9ef5b9609a6f6a4cb671bf648dcf6967cc3b4152e3653b6287",
     "scripts/cataloglib.py": "a6e1376b2b2b345a6033a4c36c9db02619ce0bec40145f12b103116819cc9ef8",
-    "scripts/discovery-search.js": "44ffdfde810704b2d7059463f039a233a419d1a63505454d1c4e6d89aa6cafa1",
+    "scripts/discovery-search.js": "bf628f3ddd6a9dc272fdb4712e3b77e52bf4a23a16925ccefcf394e6320901d2",
     "scripts/discovery-ui.js": "9ef6474da3313fcd51e6ad8ad3d209b31f09d9efa2b24cad1b83094b7926fcc7",
     "scripts/discovery.py": "473f4f58073f49f2d55f30e31b61cbdf0f10b704cecce9fac0e67304113edb56",
     "skills/AGENTS.md": "8f95b31d79420e93e53b891b00812085c51bd3cc28a88a0a6e955c2e0e43e377",
@@ -5835,7 +5835,7 @@
     "skills/execute-plan/agents/openai.yaml": "3df24d9c4ee7443095c4e130884eda8e53ad3f809cbbeb4958ab4dec4013ae6b",
     "skills/execute-plan/references/continuity-example.md": "a3d9711046d0d469db1db67ec8f5217f2d238f15af1692abf0a8915afcdd0fcd",
     "skills/execute-plan/references/document-reconciliation.md": "676b6bb9c615141b93efd449e65cdf5330264611edbf340e13f3bf2ae6528925",
-    "skills/explain-codebase/SKILL.md": "e128501d7822406d3ac99db0646a27f5449bcf8989555f62b8b8dd4e95fa318d",
+    "skills/explain-codebase/SKILL.md": "a573f21ddbf4505933204746101b732c3d5df7533515a2bd046e75f3ebd7a992",
     "skills/explain-codebase/agents/openai.yaml": "edf9772c3d45040bf6a90d99c76ef7e43b8d99f25b8cfb85ab199b34856f71f3",
     "skills/explain-codebase/references/context-map.md": "c8f6c705fc35b7546cc655d937d57e79a54043a8f0a065b262361e892ec4b287",
     "skills/explain-to-stakeholders/SKILL.md": "c2655b09d938d5f9b772ba839e1d8bdcdfc643192cfd1c2a159e3b3bcc401e5d",

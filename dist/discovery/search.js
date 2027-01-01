@@ -7,11 +7,21 @@ function searchDiscovery(data, query) {
   const tokens = value => new Set(normalize(value).split(" ").filter(word => !stop.has(word)));
   const words = tokens(term);
   const contains = (text, phrase) => (` ${text} `).includes(` ${phrase} `);
+  // In "draft a prompt to review this patch", the second task is the
+  // subject of the first. Only boost a request, not context like "CI failed".
+  const openings = query.split(/[.!?]+/).map(part =>
+    normalize(part).replace(/^(?:(?:can|could|would) you )?(?:please )?/, ""));
+  const requestStart = /^(?:write|draft|give|turn|help|check|review|improve|critique|explain|trace|verify|confirm|assess|plan|prepare|find|what|how|why|is|does|can) /;
   const score = phrase => {
     const normalized = normalize(phrase);
     if (term === normalized) return 100;
     if (normalized.includes(term)) return 60;
-    if (normalized.includes(" ") && contains(term, normalized)) return 80;
+    if (normalized.includes(" ") && contains(term, normalized)) {
+      if (!requestStart.test(normalized)) return 80;
+      const at = openings.findIndex(part => (part + " ").startsWith(normalized + " "));
+      if (at === 0) return 90;
+      return at > 0 ? 85 : 80;
+    }
     const candidate = tokens(normalized);
     const overlap = [...candidate].filter(word => words.has(word)).length;
     // Two meaningful words prevent broad one-word guesses in full sentences.
@@ -31,7 +41,7 @@ function searchDiscovery(data, query) {
     // A specific task inside a sentence outranks its generic phrase, such as
     // "prepare my change for code review" before "code review". Keep the
     // existing thresholds and registry order for equally specific matches.
-    const specificity = best === 80 ? Math.max(...phrases.map((phrase, i) =>
+    const specificity = best >= 80 ? Math.max(...phrases.map((phrase, i) =>
       scores[i] === best ? tokens(phrase).size : 0)) : 0;
     return {route, index, score: best, specificity};
   }).filter(item => item.score > 0);
